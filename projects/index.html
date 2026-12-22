@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects | Jhon Castro</title>
+<meta name="description" content="Projects by Jhon Castro, M.S. Applied Economics at USF: a risk study of a 500,000-hand poker record, an AI and research-production study on virtual power plants, and generative fractal portraits.">
+<link rel="canonical" href="https://flushroyale.github.io/projects/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects | Jhon Castro">
+<meta property="og:description" content="Risk, research and art, each answered with data you can open.">
+<meta property="og:url" content="https://flushroyale.github.io/projects/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="projects.css">
+</head>
+<body>
+<nav class="top pad" aria-label="Site"><a class="me" href="/">Jhon Castro</a><a href="/projects/" aria-current="page">Projects</a><a href="/#experience">CV</a><a href="/#contact">Contact</a></nav>
+
+<header class="hero pad">
+  <div>
+    <div class="kick">Projects</div>
+    <h1>I build things to test what I think I know.</h1>
+    <p>Risk, research and art. Each project starts with a question and ends with something you can open.</p>
+  </div>
+  <svg id="koch" viewBox="0 0 400 300" role="img" aria-label="A Koch snowflake drawn in code"></svg>
+</header>
+
+<main class="cards" id="list"></main>
+
+<footer class="pad"><a href="/">Home</a><a href="/#experience">CV</a><a href="https://github.com/flushRoyale">GitHub</a><span>Jhon Castro, 2026</span></footer>
+
+<script src="charts.js"></script>
+<script>
+{
+  var P = [
+    { href: "poker-variance-lab/", n: "500k", t: "Signal or luck? Poker Variance Lab", q: "How much of a 500,000-hand poker record is skill, and how much capital did that edge need?", m: "Python, SQL, Monte Carlo · 2026" },
+    { href: "beyond-refusal/", n: "110/110", t: "Beyond Refusal (with Ian Dougherty)", q: "Does AI make economic research cheaper to get right? Tested on a virtual power plant model built twice.", m: "R, Python · ECON 630 · Dec 2026" },
+    { href: "ai-art/", n: "√", t: "Fractal portraits after Francis Bacon", q: "The same head painted with a tree, a Koch curve and a Julia set.", m: "p5.js · generative art · 2026" }
+  ];
+  document.getElementById("list").innerHTML = P.map(function (p) {
+    return '<a href="' + p.href + '"><span class="n">' + p.n + '</span><h2>' + p.t + '</h2><p>' + p.q + '</p><span class="meta">' + p.m + '</span></a>';
+  }).join("");
+  document.getElementById("koch").innerHTML =
+    '<path d="' + kochPath(200, 165, 125, 4) + '" fill="none" stroke="#fff" stroke-width="1.4"/>' +
+    '<path d="' + kochPath(200, 165, 64, 3) + '" fill="#14161a"/>' +
+    '<path d="' + kochPath(200, 165, 28, 2) + '" fill="#fff"/>';
+}
+</script>
+</body>
+</html>
