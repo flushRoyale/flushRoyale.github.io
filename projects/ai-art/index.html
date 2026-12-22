@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fractal portraits after Bacon | Jhon Castro</title>
-<meta name="description" content="Generative portraits in p5.js inspired by Francis Bacon: the same smeared head painted three times with a recursive tree, a Koch curve and a Julia set. By Jhon Castro.">
+<meta name="description" content="Generative portraits in p5.js inspired by Francis Bacon, from a curve (y = x⁶) to animated Koch-curve self-portraits. Five pieces you can run live. By Jhon Castro.">
 <link rel="canonical" href="https://flushroyale.github.io/projects/ai-art/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
@@ -25,10 +25,20 @@
     <div class="kick">Generative art · p5.js · 2026</div>
     <h1>Fractal portraits after Francis Bacon</h1>
     <p>I’m a beginner at code who learned by drawing: graphs of x⁶ first, then recursion. These portraits paint the same smeared head again and again, each time with a different fractal, in the spirit of Bacon’s studies for a self-portrait.</p>
-    <div class="links"><a class="btn solid" href="https://flushroyale.github.io/ai-art/sqrt-bacon-v2/">Run it live</a><a class="btn" href="https://github.com/flushRoyale/ai-art">Code</a></div>
+    <div class="links"><a class="btn solid" href="https://flushroyale.github.io/ai-art/">See all five, live</a><a class="btn" href="https://github.com/flushRoyale/ai-art">Code</a></div>
   </div>
   <svg id="koch" viewBox="0 0 400 320" role="img" aria-label="A Koch snowflake drawn in code"></svg>
 </header>
+
+<section class="sec pad" style="background:#14161a;color:#fff">
+  <figure style="margin:0"><a href="https://flushroyale.github.io/ai-art/test-1/"><img src="test-1.jpg" width="562" height="1000" alt="A red and black poster: a head made of jagged white, red and black Koch-curve outlines, a white bar across the eyes and a red mouth, with a strip at the bottom explaining the Koch step." style="max-height:80vh;width:auto;margin:0 auto"></a></figure>
+  <div>
+    <h2>Test 1: the algorithm as a portrait</h2>
+    <p>My favorite. 28 nine-sided head outlines start as plain lines; the animation then applies the Koch step one level at a time: split every segment into thirds and raise a triangle on the middle third. By depth 4 each outline has 2,304 segments, 64,512 in all.</p>
+    <p>The strip at the bottom shows the math as it happens. Keys 1 and 2 export a looping GIF sized for an Instagram post or story.</p>
+    <div class="links"><a class="btn" style="border-color:#fff" href="https://flushroyale.github.io/ai-art/test-1/">Run Test 1</a></div>
+  </div>
+</section>
 
 <section class="art pad" style="padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)">
   <figure>
@@ -38,11 +48,20 @@
 </section>
 
 <section class="sec pad">
-  <div><h2>How it works</h2></div>
+  <div><h2>Where it started</h2><p>From one curve to a portrait, in the order I made them.</p></div>
+  <div class="cards" style="background:none;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+    <a href="https://flushroyale.github.io/ai-art/x6-flower/" style="color:var(--ink);min-height:0;padding:0;border:0"><img src="x6-flower.jpg" width="900" height="1125" alt="A six-petal black line flower drawn from the curve y = x to the sixth" loading="lazy"><b>x⁶ flower</b></a>
+    <a href="https://flushroyale.github.io/ai-art/sqrt-bacon/" style="color:var(--ink);min-height:0;padding:0;border:0"><img src="sqrt-bacon.jpg" width="900" height="1125" alt="A smeared figure of pale and red strokes inside a white wire cage on a violet ground" loading="lazy"><b>√ Bacon</b></a>
+    <a href="https://flushroyale.github.io/ai-art/koch-bacon-algorithm/" style="color:var(--ink);min-height:0;padding:0;border:0"><img src="koch-bacon-algorithm.jpg" width="900" height="1125" alt="The first Koch-curve portrait in red, white and black, at depth zero" loading="lazy"><b>Koch Bacon, first version</b></a>
+  </div>
+</section>
+
+<section class="sec pad">
+  <div><h2>How √ Bacon v2 works</h2></div>
   <div>
     <p>One random “portrait” (head, eyes, mouth and smear) is made once from a seed, then painted three times. Only the fractal that fills the head changes, so the three panels read as one person seen three ways.</p>
     <p>The Koch curve is the simplest of the three: split a line in thirds, raise a triangle on the middle third, and repeat on every new segment. Four levels already give the jagged contour lines in the middle panel.</p>
-    <p class="note">Made in the p5.js web editor; each change lives in its own version folder in the repository.</p>
+    <p class="note">Made in p5.js; each change lives in its own version folder in the repository.</p>
   </div>
 </section>
 
