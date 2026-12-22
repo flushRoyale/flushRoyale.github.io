@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jhon Castro | Applied economics and quantitative finance</title>
-<meta name="description" content="Jhon Castro, M.S. candidate in Applied Economics at the University of San Francisco.">
+<title>Jhon Castro | Applied economics, credit and banking</title>
+<meta name="description" content="Jhon Castro, M.S. candidate in Applied Economics at the University of San Francisco, with credit and FP&amp;A experience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -93,7 +93,6 @@
   }
   .hero .role { font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.3; }
   .hero .ask { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
-  .hero .abstract { max-width: 41rem; margin-top: 1.6rem; }
   .hero .contact {
     font-family: var(--sans);
     font-size: 0.95rem;
@@ -117,101 +116,6 @@
   .hero .toc a { color: var(--ink); text-decoration-color: var(--rule); }
   .hero .toc a:hover { text-decoration-color: currentColor; }
 
-  /* ---------- figure 1: timeline ---------- */
-  .fig { margin: 3rem 0 0; }
-  .tl {
-    --lw: 0px;
-    --flag-h: 1.5rem;
-    --axis-h: 1.6rem;
-    --foot-h: 2.2rem;
-    font-family: var(--sans);
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-  @media (min-width: 48rem) { .tl { --lw: 16.5rem; } }
-  .tl-row { display: grid; grid-template-columns: 1fr; }
-  @media (min-width: 48rem) { .tl-row { grid-template-columns: var(--lw) minmax(0, 1fr); } }
-  .tl-flagrow { height: var(--flag-h); }
-  .tl-axisrow { height: var(--axis-h); }
-  .tl-footrow { height: var(--foot-h); }
-  .tl-flagrow .tl-lbl, .tl-axisrow .tl-lbl, .tl-footrow .tl-lbl { display: none; }
-  @media (min-width: 48rem) {
-    .tl-flagrow .tl-lbl, .tl-axisrow .tl-lbl, .tl-footrow .tl-lbl { display: block; }
-  }
-
-  /* Each track draws its own year lines, window, bars, and today line, so nothing crosses the labels. */
-  .tl-trk { position: relative; isolation: isolate; }
-  .tl-data .tl-trk, .tl-axisrow .tl-trk {
-    background-image: linear-gradient(to right, var(--rule-soft) 1px, transparent 1px);
-    background-size: calc(100% / 11) 100%;
-  }
-  .tl-data { border-top: 1px solid var(--rule-soft); }
-  .tl-data .tl-lbl { padding: 0.6rem 0 0.15rem; }
-  .tl-data .tl-trk { height: 34px; }
-  @media (min-width: 48rem) {
-    .tl-data .tl-lbl { padding: 0.7rem 1rem 0.7rem 0; }
-    .tl-data .tl-trk { height: auto; min-height: 34px; }
-  }
-  .tl-lbl { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 0.75rem; line-height: 1.3; }
-  @media (min-width: 48rem) { .tl-lbl { display: block; } .tl-w { display: block; } }
-  .tl-t { color: var(--ink); font-weight: 500; font-size: 0.875rem; }
-  .tl-w { color: var(--muted); }
-
-  .tl-today-flag {
-    position: absolute; bottom: 0; transform: translateX(-50%);
-    color: var(--today); font-weight: 600; white-space: nowrap;
-  }
-  .tl-axis span { position: absolute; top: 0.25rem; transform: translateX(-50%); }
-  @media (max-width: 47.99rem) { .tl-axis .odd { display: none; } }
-
-  .tl-band {
-    position: absolute; top: 0; bottom: 0; z-index: 0;
-    background: var(--window-fill);
-    border-left: 1px solid var(--window); border-right: 1px solid var(--window);
-  }
-  .tl-today { position: absolute; top: 0; bottom: 0; width: 0; z-index: 2; border-left: 2px solid var(--today); }
-  .tl-band-label {
-    position: absolute; top: 0.45rem;
-    white-space: nowrap; color: var(--ink); font-size: 0.8125rem; text-align: right;
-  }
-
-  .seg {
-    position: absolute; top: 50%; margin-top: -7px; height: 14px; z-index: 1; border-radius: 2px;
-    transform-origin: left center;
-    animation: grow 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 80ms + 200ms);
-  }
-  .study .seg { --c: var(--study); }
-  .work .seg { --c: var(--work); }
-  .seg.done { background: var(--c); }
-  .seg.future {
-    background-image: repeating-linear-gradient(135deg, var(--c) 0 2px, transparent 2px 6px);
-    box-shadow: inset 0 0 0 1px var(--c);
-    animation-delay: calc(var(--i) * 80ms + 600ms);
-  }
-  .seg.open { clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 0 100%); }
-  /* Earlier phases of a row are lighter shades of its color; the last phase is solid. */
-  .seg.done.ph, .k.ph {
-    background: var(--c);
-    background: color-mix(in srgb, var(--c) var(--mix), transparent);
-    box-shadow: inset 0 0 0 1px var(--c);
-  }
-  .k.ph { --c: var(--work); }
-  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @media (prefers-reduced-motion: reduce) { .seg { animation: none; } }
-
-  .tl-key {
-    display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem;
-    list-style: none; padding: 0; margin: 0.4rem 0 0.6rem;
-    font-family: var(--sans); font-size: 0.8125rem; color: var(--muted);
-  }
-  .k { display: inline-block; width: 0.95rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 1px; }
-  .k.study { background: var(--study); }
-  .k.work { background: var(--work); }
-  .k.future {
-    background-image: repeating-linear-gradient(135deg, var(--muted) 0 2px, transparent 2px 5px);
-    box-shadow: inset 0 0 0 1px var(--muted);
-  }
   figcaption { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); max-width: 44rem; line-height: 1.5; }
   figcaption strong { color: var(--ink); font-weight: 600; }
 
@@ -220,6 +124,8 @@
   @media (min-width: 56rem) { .sec { grid-template-columns: 11rem minmax(0, 41rem); } }
   .sec > h2 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; margin: 0.3rem 0 0; line-height: 1.4; }
   .entry + .entry, .entry + #projects > .entry:first-child { margin-top: 1.7rem; }
+  #projects + .entry { margin-top: 1.7rem; }
+  .entry h3 + .plain { margin-top: 0.4rem; }
   .entry h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; margin: 0; }
   .entry .meta { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin: 0.15rem 0 0.4rem; }
   .note { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin-top: 1.4rem; }
@@ -316,14 +222,6 @@
   <header class="hero">
     <h1>Jhon Castro</h1>
     <p class="role">M.S. candidate in Applied Economics, University of San Francisco</p>
-    <p class="abstract">
-      I&rsquo;m a first-year M.S. student in Applied Economics at the University of San Francisco, originally from
-      La Paz, Bolivia. From 2022 to 2024 I played poker professionally online, winning 4 big blinds per 100 hands over
-      more than 500,000 hands. I also worked in credit at my family&rsquo;s business and interned in FP&amp;A at
-      Kimberly-Clark. I now research LLM chatbots that explain financial concepts, with a focus on microfinance
-      entrepreneurs, and I work in R and Python. My thinking about risk is heavily influenced by Nassim Nicholas
-      Taleb. Outside of work I print and paint 3D figures.
-    </p>
     <p class="contact">
       <a data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>
       <a data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
@@ -332,23 +230,14 @@
     <nav class="toc" aria-label="On this page">
       <ul>
         <li id="toc-latest" hidden><a href="#latest">Latest</a></li>
-        <li><a href="#research">Research</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <figure class="fig" aria-labelledby="fig1-cap">
-    <div class="tl" id="tl" role="img"
-         aria-label="Timeline of study and work from 2018 to 2028. Bachelor's degree at UCB, 2018 to 2023. FP&amp;A internship at Kimberly-Clark, November 2021 to February 2022. Professional poker player, self-employed, 2022 to 2024. Credit officer at Motoky, 2022 to 2024. Business leadership internship at Piggly Wiggly, November 2025 to March 2026. M.S. in Applied Economics at USF, August 2026 to May 2028, expected. Research assistant at USF, September 2026 to present. Summer 2027 is highlighted."></div>
-    <ul class="tl-key" id="tl-key" aria-hidden="true">
-      <li><i class="k study"></i>Study</li>
-      <li><i class="k work"></i>Work or research</li>
-      <li><i class="k future"></i>Still to come</li>
-    </ul>
-    <figcaption id="fig1-cap"><strong>Figure 1.</strong> Study and work, 2018 to 2028. Hatched bars have not happened yet. The shaded band is summer 2027.</figcaption>
-  </figure>
 
   <main>
 
@@ -360,6 +249,86 @@
           <summary id="updates-more-label">More updates</summary>
           <ul class="updates" id="updates-older"></ul>
         </details>
+      </div>
+    </section>
+
+    <section class="sec" id="experience">
+      <h2>Experience</h2>
+      <div>
+        <article class="entry">
+          <h3>Research Assistant</h3>
+          <p class="meta">University of San Francisco, part-time, September 2026 to present</p>
+          <p>Develop and test LLM-based chatbots that explain financial concepts. Prototype with agentic coding workflows using Claude.</p>
+        </article>
+      <article class="entry">
+          <h3>Business Leadership Intern</h3>
+          <p class="meta">Piggly Wiggly, Wisconsin, November 2025 to March 2026</p>
+          <p>Led the bakery team, overseeing daily operations and inventory rotation.</p>
+        </article>
+      <article class="entry">
+          <h3>Credit Officer</h3>
+          <p class="meta">Motoky (family business), La Paz, Bolivia, 2022 to 2024</p>
+          <p>
+            Managed microfinance credit for clients financing work vehicles and handled the related vehicle sales.
+            Evaluated about 10 clients a week, helped decide who we could lend to, and closed 2 to 5 financed sales a month, depending on the season.
+          </p>
+        </article>
+      <article class="entry">
+          <h3>Professional poker player</h3>
+          <p class="meta">Self-employed, online, 2022 to 2024</p>
+          <p>
+            Won at 4 big blinds per 100 hands (bb/100) over more than 500,000 hands of online poker, playing
+            professionally, and specialized in out-of-position play in multiway pots. Followed a bankroll rule of at
+            least 50 buy-ins (100 big blinds each) per stake, moving down when it fell below 30. Analyzed hand samples to evaluate results and refine strategy. Moved from game-theory-optimal (GTO) play toward exploitative strategy,
+            adapting to opponents&rsquo; tendencies.
+          </p>
+        </article>
+      <article class="entry">
+          <h3>Finance FP&amp;A Intern</h3>
+          <p class="meta">Kimberly-Clark, Bolivia, November 2021 to February 2022</p>
+          <p>Supported planning and budgeting for Peru, Bolivia, and Argentina in Excel and updated the database and cost centers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="education">
+      <h2>Education</h2>
+      <div>
+        <article class="entry">
+          <h3>University of San Francisco</h3>
+          <p class="meta">Master of Science in Applied Economics (STEM-designated), August 2026 to May 2028 (expected)</p>
+          <p>A program with training in econometrics, causal inference, and data science.</p>
+        </article>
+        <article class="entry">
+          <h3>Universidad Cat&oacute;lica Boliviana &ldquo;San Pablo&rdquo;</h3>
+          <p class="meta">La Paz, Bolivia, 2018 to 2023</p>
+          <p>
+            Bachelor&rsquo;s in Business Creation and Development (Licenciatura), School of Production and
+            Competitiveness. Bilingual program with about half of the courses taught in English.
+          </p>
+        </article>
+        <article class="entry">
+          <h3>Training and honors</h3>
+          <ul class="plain">
+            <li><b>J.P. Morgan (Forage):</b> Investment Banking virtual experience.</li>
+            <li><b>HarvardX:</b> Data Science: Probability; Data Science: Visualization.</li>
+            <li><b>AI Saturdays La Paz (Saturdays.AI):</b> Machine Learning track, September 2021.</li>
+            <li><b>LinuxFoundationX:</b> Blockchain: Understanding Its Uses and Implications.</li>
+            <li><b>Falling Walls Lab Bolivia, 2020:</b> finalist, pitched a 3D-printing business concept.</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>Skills and languages</h3>
+          <ul class="plain">
+            <li><b>Excel:</b> planning and budgeting at Kimberly-Clark.</li>
+            <li><b>R:</b> data visualization, regression, and time-series analysis.</li>
+            <li><b>Python:</b> machine learning basics (decision trees and random forests) and small projects.</li>
+            <li><b>Git:</b> basic version control.</li>
+            <li><b>Probability and risk:</b> bankroll and risk-of-ruin management from poker; HarvardX probability.</li>
+            <li><b>LLM tooling:</b> prototyping chatbots with agentic coding workflows using Claude.</li>
+            <li><b>Languages:</b> Spanish (native) and English (C1, Pearson Test of English General).</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -385,125 +354,30 @@
           </p>
         </article>
         <div id="projects"></div>
+        <article class="entry">
+          <h3>How I think about risk</h3>
+          <p>
+            I&rsquo;m heavily influenced by Nassim Nicholas Taleb, and the idea that changed my play most was ruin. Ruin is
+            permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
+          </p>
+          <p style="margin-top: 1rem;">
+            His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck,
+            which assumptions fail in the tails, and what being wrong would cost. I want to keep asking the same questions in finance.
+          </p>
+          <figure class="fig2" id="fig2" aria-labelledby="fig2-cap" hidden>
+            <div class="f2" id="f2" role="img"></div>
+            <figcaption id="fig2-cap"><strong>Figure 2.</strong> <span id="fig2-text"></span></figcaption>
+          </figure>
+          <div id="t2-box" hidden>
+            <p class="tcap" id="t2-cap"></p>
+            <div class="tbl-wrap" role="region" aria-labelledby="t2-cap" tabindex="0">
+              <table class="t2" id="t2" aria-labelledby="t2-cap"></table>
+            </div>
+          </div>
+        </article>
         <p class="note" id="gh-soon">Python and R notebooks are moving to GitHub. The link will appear here.</p>
         <p class="note" id="gh-live" hidden>More code and notebooks are on <a data-site="github" href="#" rel="noopener">GitHub</a>.</p>
       </div>
-    </section>
-
-    <section class="sec" id="experience">
-      <h2>Experience</h2>
-      <div>
-        <article class="entry">
-          <h3>Research Assistant</h3>
-          <p class="meta">University of San Francisco, part-time, September 2026 to present</p>
-          <p>Develop and test LLM-based chatbots that explain financial concepts. Prototype with agentic coding workflows using Claude.</p>
-        </article>
-        <article class="entry">
-          <h3>Professional poker player</h3>
-          <p class="meta">Self-employed, online, 2022 to 2024</p>
-          <p>
-            Won at 4 big blinds per 100 hands (bb/100) over more than 500,000 hands of online poker, playing
-            professionally, and specialized in out-of-position play in multiway pots. Followed a bankroll rule of at
-            least 50 buy-ins (100 big blinds each) per stake, moving down when it fell below 30. Analyzed hand samples to evaluate results and refine strategy. Moved from game-theory-optimal (GTO) play toward exploitative strategy,
-            adapting to opponents&rsquo; tendencies.
-          </p>
-        </article>
-        <article class="entry">
-          <h3>Credit Officer</h3>
-          <p class="meta">Motoky (family business), La Paz, Bolivia, 2022 to 2024</p>
-          <p>
-            Managed microfinance credit for clients financing work vehicles and handled the related vehicle sales.
-            Evaluated about 10 clients a week and closed 2 to 5 financed sales a month, depending on the season.
-          </p>
-        </article>
-        <article class="entry">
-          <h3>Business Leadership Intern</h3>
-          <p class="meta">Piggly Wiggly, Wisconsin, November 2025 to March 2026</p>
-          <p>Led the bakery team, overseeing daily operations and inventory rotation.</p>
-        </article>
-        <article class="entry">
-          <h3>Finance FP&amp;A Intern</h3>
-          <p class="meta">Kimberly-Clark, Bolivia, November 2021 to February 2022</p>
-          <p>Supported planning and budgeting for Peru, Bolivia, and Argentina in Excel and updated the database and cost centers.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="sec" id="risk">
-      <h2>How I think about risk</h2>
-      <div>
-        <p>
-          I&rsquo;m heavily influenced by Nassim Nicholas Taleb, and the idea that changed my play most was ruin. Ruin is
-          permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
-        </p>
-        <p style="margin-top: 1rem;">
-          His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck,
-          which assumptions fail in the tails, and what being wrong would cost. Poker gave me a large sample to study,
-          more than 500,000 hands, and I moved from game-theory-optimal play toward exploitative play. I want to keep
-          asking the same questions in finance.
-        </p>
-        <figure class="fig2" id="fig2" aria-labelledby="fig2-cap" hidden>
-          <div class="f2" id="f2" role="img"></div>
-          <figcaption id="fig2-cap"><strong>Figure 2.</strong> <span id="fig2-text"></span></figcaption>
-        </figure>
-        <div id="t2-box" hidden>
-          <p class="tcap" id="t2-cap"></p>
-          <div class="tbl-wrap" role="region" aria-labelledby="t2-cap" tabindex="0">
-            <table class="t2" id="t2" aria-labelledby="t2-cap"></table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="tools">
-      <h2>Tools and methods</h2>
-      <div>
-        <table>
-          <caption><strong>Table 1.</strong> Tools and methods I use.</caption>
-          <thead>
-            <tr><th scope="col">Tool or method</th><th scope="col">What I use it for</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">R</th><td>Data visualization, regression, and time-series analysis with standard packages.</td></tr>
-            <tr><th scope="row">Python</th><td>Machine learning basics: decision trees and random forests, plus small projects.</td></tr>
-            <tr><th scope="row">Git</th><td>Basic version control: pushing to and pulling from the main branch.</td></tr>
-            <tr><th scope="row">Excel</th><td>Planning and budgeting at Kimberly-Clark.</td></tr>
-            <tr><th scope="row">Game theory, probability, and risk</th><td>Game-theory-optimal (GTO) and exploitative strategy, plus bankroll and risk-of-ruin management, from poker; HarvardX probability.</td></tr>
-            <tr><th scope="row">LLM tooling</th><td>Prototyping chatbots with agentic coding workflows using Claude.</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Languages: Spanish (native) and English (C1, Pearson Test of English General).</p>
-      </div>
-    </section>
-
-    <section class="sec" id="education">
-      <h2>Education</h2>
-      <div>
-        <article class="entry">
-          <h3>University of San Francisco</h3>
-          <p class="meta">Master of Science in Applied Economics, August 2026 to May 2028 (expected)</p>
-          <p>A program with training in econometrics, causal inference, and data science.</p>
-        </article>
-        <article class="entry">
-          <h3>Universidad Cat&oacute;lica Boliviana &ldquo;San Pablo&rdquo;</h3>
-          <p class="meta">La Paz, Bolivia, 2018 to 2023</p>
-          <p>
-            Bachelor&rsquo;s degree (Licenciatura), School of Production and
-            Competitiveness. Bilingual program with about half of the courses taught in English.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="sec" id="training">
-      <h2>Training and honors</h2>
-      <ul class="plain">
-        <li><b>HarvardX:</b> Data Science: Probability; Data Science: Visualization.</li>
-        <li><b>AI Saturdays La Paz (Saturdays.AI):</b> Machine Learning track, September 2021.</li>
-        <li><b>J.P. Morgan (Forage):</b> Investment Banking virtual experience.</li>
-        <li><b>LinuxFoundationX:</b> Blockchain: Understanding Its Uses and Implications.</li>
-        <li><b>Falling Walls Lab Bolivia, 2020:</b> finalist, pitched a 3D-printing business concept.</li>
-      </ul>
     </section>
 
     <section class="sec" id="contact">
@@ -511,13 +385,14 @@
       <p class="contact-line">
         Email is the fastest way to reach me:
         <a data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>. You can also find me on
-        <a data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>.
+        <a data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a> and
+        <a data-site="github" href="#" rel="noopener">GitHub</a>. I&rsquo;m based in the San Francisco Bay Area.
       </p>
     </section>
 
   </main>
 
-  <footer>Last updated November 2026.</footer>
+  <footer>Last updated December 2026.</footer>
 </div>
 
 <script>
@@ -658,135 +533,6 @@
     }
     document.getElementById("latest").hidden = false;
     document.getElementById("toc-latest").hidden = false;
-  })();
-</script>
-<script>
-  (function () {
-    // ---------- Figure 1: timeline ----------
-    var root = document.getElementById("tl");
-    if (!root) return;
-
-    var D = function (y, m, d) { return Date.UTC(y, m - 1, d || 1); };
-    var START = D(2018, 1, 1), END = D(2029, 1, 1), SPAN = END - START;
-    var NOW = Date.now();
-    var pct = function (t) { return Math.max(0, Math.min(100, ((t - START) / SPAN) * 100)); };
-    var nowPct = Math.min(97, Math.max(3, pct(NOW)));
-
-    // End dates are the first day of the month after the last month worked or studied.
-    // A row can be split into phases, oldest first: phases: [{ name, when, to }, ..., { name, when }].
-    // Every phase but the last needs its end date (to). Earlier phases are drawn as lighter shades.
-    var rows = [
-      { kind: "study", title: "Bachelor\u2019s degree, UCB", when: "Feb 2018 to Jan 2023", from: D(2018, 2), to: D(2023, 2) },
-      { kind: "work", title: "FP&A intern, Kimberly-Clark", when: "Nov 2021 to Feb 2022", from: D(2021, 11), to: D(2022, 3) },
-      { kind: "work", title: "Professional poker, self-employed", when: "2022 to 2024", from: D(2022, 1), to: D(2025, 1) },
-      { kind: "work", title: "Credit officer, Motoky", when: "2022 to 2024", from: D(2022, 1), to: D(2025, 1) },
-      { kind: "work", title: "Business leadership intern, Piggly Wiggly", when: "Nov 2025 to Mar 2026", from: D(2025, 11), to: D(2026, 4) },
-      { kind: "study", title: "M.S. Applied Economics, USF", when: "Aug 2026 to May 2028 (expected)", from: D(2026, 8), to: D(2028, 6) },
-      { kind: "work", title: "Research assistant, USF", when: "Sep 2026 to present", from: D(2026, 9), to: null }
-    ];
-    var WIN_FROM = D(2027, 5, 15), WIN_TO = D(2027, 9, 1);
-    var MIX = [25, 55, 75];  // strength of each earlier phase's shade, in percent of the row's color
-    var mix = function (j) { return MIX[Math.min(j, MIX.length - 1)] + "%"; };
-
-    function row(cls) {
-      var r = el("div", "tl-row " + cls);
-      r.appendChild(el("div", "tl-lbl"));
-      return r;
-    }
-    function addBand(trk) {
-      var b = el("i", "tl-band");
-      b.style.left = pct(WIN_FROM) + "%";
-      b.style.width = pct(WIN_TO) - pct(WIN_FROM) + "%";
-      trk.appendChild(b);
-    }
-    function addToday(trk) {
-      var t = el("i", "tl-today");
-      t.style.left = nowPct + "%";
-      trk.appendChild(t);
-    }
-    function addSeg(trk, cls, a, b, i) {
-      var s = el("span", "seg " + cls);
-      s.style.left = pct(a) + "%";
-      s.style.width = Math.max(0.9, pct(b) - pct(a)) + "%";
-      s.style.setProperty("--i", i);
-      trk.appendChild(s);
-      return s;
-    }
-
-    // "Today" flag
-    var flagRow = row("tl-flagrow");
-    var flagTrk = el("div", "tl-trk");
-    var flag = el("span", "tl-today-flag", "Today");
-    flag.style.left = nowPct + "%";
-    flagTrk.appendChild(flag);
-    flagRow.appendChild(flagTrk);
-    root.appendChild(flagRow);
-
-    // Year axis, with each label centered in its year
-    var axisRow = row("tl-axisrow");
-    var axTrk = el("div", "tl-trk tl-axis");
-    for (var y = 2018; y <= 2028; y++) {
-      var lab = el("span", y % 2 ? "odd" : "", String(y));
-      lab.style.left = pct(D(y, 7, 2)) + "%";
-      axTrk.appendChild(lab);
-    }
-    addToday(axTrk);
-    axisRow.appendChild(axTrk);
-    root.appendChild(axisRow);
-
-    // Data rows
-    rows.forEach(function (r, i) {
-      var phases = r.phases && r.phases.length ? r.phases : null;
-      var phaseText = phases ? phases.map(function (p) { return lowerFirst(p.name) + ", " + p.when; }).join("; ") : "";
-      var rw = el("div", "tl-row tl-data " + r.kind);
-      rw.title = r.title + ": " + r.when + (phases ? " (" + phaseText + ")" : "");
-      var lbl = el("div", "tl-lbl");
-      lbl.appendChild(el("span", "tl-t", r.title));
-      lbl.appendChild(el("span", "tl-w", r.when));
-      var trk = el("div", "tl-trk");
-      addBand(trk);
-      var to = r.to === null ? NOW : r.to;
-      var parts = phases || [null], from = r.from;
-      parts.forEach(function (p, j) {
-        var last = j === parts.length - 1;
-        var end = last ? to : p.to;
-        var doneTo = Math.min(end, NOW);
-        if (doneTo > from) {
-          var s = addSeg(trk, "done" + (last ? (r.to === null ? " open" : "") : " ph"), from, doneTo, i);
-          if (!last) s.style.setProperty("--mix", mix(j));
-        }
-        from = end;
-      });
-      if (to > NOW) addSeg(trk, "future", Math.max(r.from, NOW), to, i);
-      addToday(trk);
-      rw.appendChild(lbl);
-      rw.appendChild(trk);
-      root.appendChild(rw);
-
-      // Phases also go in the key and in the figure's text equivalent.
-      if (phases) {
-        var key = document.getElementById("tl-key");
-        phases.forEach(function (p, j) {
-          var last = j === phases.length - 1;
-          var li = el("li");
-          var k = el("i", "k " + (last ? r.kind : "ph"));
-          if (!last) k.style.setProperty("--mix", mix(j));
-          li.appendChild(k);
-          li.appendChild(document.createTextNode(p.name + " phase"));
-          key.appendChild(li);
-        });
-        root.setAttribute("aria-label", root.getAttribute("aria-label") + " " + r.title + " is split into phases: " + phaseText + ".");
-      }
-    });
-
-    // Window label under the figure
-    var footRow = row("tl-footrow");
-    var footTrk = el("div", "tl-trk");
-    var bandLabel = el("span", "tl-band-label", "Summer 2027");
-    bandLabel.style.right = 100 - pct(WIN_TO) + "%";
-    footTrk.appendChild(bandLabel);
-    footRow.appendChild(footTrk);
-    root.appendChild(footRow);
   })();
 </script>
 <script>
