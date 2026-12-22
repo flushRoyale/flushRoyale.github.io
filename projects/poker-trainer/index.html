@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Cash Trainer | Jhon Castro</title>
+<meta name="description" content="A live no-limit hold'em cash-game trainer by Jhon Castro: flop, turn and river drills, full hands, opponent tendencies and tough spots, graded only by rules with a stated source. React and TypeScript, with a public demo.">
+<link rel="canonical" href="https://flushroyale.github.io/projects/poker-trainer/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Live Cash Trainer: drills for the hands I misread">
+<meta property="og:description" content="Flop, turn and river drills graded only by rules with a stated source. Try the public demo.">
+<meta property="og:url" content="https://flushroyale.github.io/projects/poker-trainer/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../projects.css">
+<style>
+  .board { display: flex; gap: 12px; justify-content: center; }
+  .card { width: clamp(64px, 9vw, 104px); aspect-ratio: 5 / 7; background: #fff; border-radius: 10px; display: grid; place-items: center;
+    font: 900 clamp(26px, 3.6vw, 44px) "Archivo", sans-serif; color: #14161a; box-shadow: 0 8px 0 rgba(0,0,0,.18); }
+  .card.r { color: #c8102e; }
+  .ask { text-align: center; margin-top: 18px; font-weight: 700; }
+  .picks { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .picks button { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; font: 700 15px "Public Sans", sans-serif; cursor: pointer; }
+  .picks button[aria-pressed="true"] { background: #fff; color: #c8102e; }
+  .picks button:focus-visible { outline: 3px solid #14161a; outline-offset: 2px; }
+  .verdict { text-align: center; min-height: 1.6em; margin-top: 10px; }
+</style>
+</head>
+<body>
+<nav class="top pad" aria-label="Site"><a class="me" href="/">Jhon Castro</a><a href="/projects/">Projects</a><a href="/#experience">CV</a><a href="/#contact">Contact</a></nav>
+
+<header class="hero pad">
+  <div>
+    <div class="kick">Personal tool · React, TypeScript · 2026</div>
+    <h1>A trainer for the hands I misread.</h1>
+    <p>Live cash games test things online poker hid from me: straights a two-card hand already makes, boards that change on the turn, and knowing when a read on one player justifies leaving my baseline. So I built drills for exactly those spots.</p>
+    <div class="links"><a class="btn solid" href="https://flushroyale.github.io/poker-trainer-demo/">Try the demo</a></div>
+  </div>
+  <div>
+    <div class="board" aria-label="Flop: eight of spades, six of hearts, four of diamonds"><div class="card">8♠</div><div class="card r">6♥</div><div class="card r">4♦</div></div>
+    <p class="ask">Which two-card hands already make a straight here?</p>
+    <div class="picks" id="picks"></div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+  </div>
+</header>
+
+<section class="big" aria-label="Key facts">
+  <div><strong>6</strong><span>drill modes: flop, turn, river, full hand, player tendencies, tough spots</span></div>
+  <div><strong>210</strong><span>automated tests run before every build (plus content validation)</span></div>
+  <div><strong>0</strong><span>answers graded from an unapproved rule: every rule needs a stated source and scope</span></div>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>Never grade on a guess</h2>
+    <p>Strategy lives in editable files, and a drill only marks an answer right or wrong when it follows a rule I approved, with its source and the situations it covers. Everything else is shown as practice, labelled “illustrative”.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Flop</b><span>Texture tags: straight, suits, paired, high card, and every two-card straight on the board.</span></li>
+    <li><b>Turn</b><span>What became possible, which draws arrived, what stayed open.</span></li>
+    <li><b>River</b><span>Arrived or missed, best five cards, pot odds.</span></li>
+    <li><b>Full hand</b><span>Preflop to river with seats, stacks, the pot and legal actions.</span></li>
+    <li><b>Player</b><span>The narrowest supported read on an opponent, and what would invalidate it.</span></li>
+    <li><b>Tough spots</b><span>Close decisions with the arithmetic separated from the uncertainty.</span></li>
+  </ol>
+</section>
+
+<section class="sec pad">
+  <div><h2>Built to learn from my own mistakes</h2></div>
+  <div>
+    <p>Random boards with a streak counter, boards I type in after a session, a “confident and wrong” review queue, and progress shown with real denominators, so a 3-for-3 day doesn’t look like mastery.</p>
+    <p class="note">The public demo saves progress only in your browser. The source code is private; the demo leaves out third-party study material.</p>
+  </div>
+</section>
+
+<footer class="pad"><a href="/projects/">← All projects</a><a href="/">Home</a><span>Jhon Castro, 2026</span></footer>
+
+<script>
+{
+  // On 8-6-4 the only two-card straight is 7-5 (4-5-6-7-8); the others each need one more card.
+  var OPTIONS = [["7-5", true], ["T-9", false], ["9-7", false], ["5-3", false]];
+  var box = document.getElementById("picks"), out = document.getElementById("verdict");
+  box.innerHTML = OPTIONS.map(function (o, i) { return '<button type="button" aria-pressed="false" data-i="' + i + '">' + o[0] + '</button>'; }).join("");
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    box.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    var ok = OPTIONS[+b.dataset.i][1];
+    out.textContent = ok ? "Yes: 7-5 makes 4-5-6-7-8. It’s the only two-card straight on this flop." : "No straight yet: it needs one more card. Only 7-5 is already a straight here.";
+  });
+}
+</script>
+</body>
+</html>
