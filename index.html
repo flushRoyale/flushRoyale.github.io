@@ -15,6 +15,8 @@
 <meta property="og:url" content="https://flushroyale.github.io/">
 <meta property="profile:first_name" content="Jhon">
 <meta property="profile:last_name" content="Castro">
+<meta property="og:image" content="https://flushroyale.github.io/assets/jhon-castro.jpg">
+<meta property="og:image:alt" content="Jhon Castro">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
@@ -25,6 +27,7 @@
     "@type": "Person",
     "name": "Jhon Castro",
     "alternateName": "Jhon Pool Castro",
+    "image": "https://flushroyale.github.io/assets/jhon-castro.jpg",
     "url": "https://flushroyale.github.io/",
     "affiliation": {"@type": "CollegeOrUniversity", "name": "University of San Francisco"},
     "sameAs": [
@@ -123,6 +126,8 @@
   .hero .role { font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.3; }
   .hero .ask { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
   .hero .bio { max-width: 41rem; margin-top: 1.1rem; }
+  .hero .portrait { display: block; width: clamp(6.5rem, 16vw, 10.5rem); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover; margin: 0 0 1.2rem; box-shadow: 0 0 0 1px var(--rule); }
+  @media (min-width: 48rem) { .hero .portrait { float: right; margin: 0.3rem 0 1rem 2rem; } }
   .hero .contact {
     font-family: var(--sans);
     font-size: 0.95rem;
@@ -250,6 +255,7 @@
 <div class="page">
 
   <header class="hero">
+    <img class="portrait" src="assets/jhon-castro.jpg" width="600" height="600" alt="Jhon Castro, smiling, in a dark jacket against a dark grey background">
     <h1>Jhon Castro</h1>
     <p class="role">M.S. candidate in Applied Economics, University of San Francisco</p>
     <p class="bio">I&rsquo;m from La Paz, Bolivia, where I worked as a microfinance credit officer and as an FP&amp;A intern at Kimberly-Clark; now I study applied economics at USF and build LLM chatbots that explain credit, interest and risk.</p>
