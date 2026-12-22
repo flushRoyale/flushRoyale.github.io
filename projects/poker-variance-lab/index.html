@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signal or luck? Poker Variance Lab | Jhon Castro</title>
+<meta name="description" content="A risk study of a 500,000-hand professional poker record: confidence intervals for the win rate, Monte Carlo drawdowns, risk of ruin and a SQL analysis of the poker AI Pluribus. By Jhon Castro.">
+<link rel="canonical" href="https://flushroyale.github.io/projects/poker-variance-lab/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Signal or luck? What a poker win rate can and can't prove">
+<meta property="og:description" content="500,000 hands prove the edge is real, not its size. Python, SQL and Monte Carlo, read through Taleb.">
+<meta property="og:url" content="https://flushroyale.github.io/projects/poker-variance-lab/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body>
+<nav class="top pad" aria-label="Site"><a class="me" href="/">Jhon Castro</a><a href="/projects/">Projects</a><a href="/#experience">CV</a><a href="/#contact">Contact</a></nav>
+
+<header class="hero pad">
+  <div>
+    <div class="kick">Personal project · Python, SQL · 2026</div>
+    <h1>500,000 hands prove the edge. Not its size.</h1>
+    <p>From 2022 to 2024 I played online poker professionally: 500,000+ hands at about 4 big blinds per 100 hands (bb/100, the poker version of a return). This project asks what a risk manager would ask: how much was skill, how much was luck, and how much capital did that edge need?</p>
+    <div class="links"><a class="btn solid" href="https://github.com/flushRoyale/poker-variance-lab">Code and full results</a></div>
+  </div>
+  <figure style="margin:0">
+    <svg id="hero" height="230" role="img" aria-label="95% interval for the true win rate: about 2.1 to 5.9 bb/100 if the standard deviation is 70, 1.2 to 6.8 if 100, and 0.4 to 7.6 if 130. All stay above zero."></svg>
+    <figcaption style="font-size:14px;opacity:.9">95% interval for my true win rate (bb/100) under three guesses for its volatility (SD). Every interval stays above zero.</figcaption>
+  </figure>
+</header>
+
+<section class="big" aria-label="Key results">
+  <div><strong>1.2–6.8</strong><span>bb/100: 95% interval for the true win rate (base case, SD 100)</span></div>
+  <div><strong>~40</strong><span>buy-ins: typical worst drawdown of the same winning player, in 2,000 simulated careers</span></div>
+  <div><strong>177 of 2,000</strong><span>simulated careers went broke with 30 buy-ins and no moving down in stakes</span></div>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>Short runs are mostly noise</h2>
+    <p>Chance that a player with a true 4 bb/100 edge is ahead after a given number of hands. Drag to play more hands.</p>
+    <div class="slider"><label for="hands">Hands played: <span id="hl">10,000</span></label><input type="range" id="hands" min="0" max="4" step="1" value="2"><div class="out" id="out">65.5%</div></div>
+    <p class="note">Uncertainty shrinks with the square root of the sample: twice the precision needs four times the hands. That is why 10,000 hands say little on their own.</p>
+  </div>
+  <div class="rows" id="rows" aria-label="Chance of being ahead by number of hands"></div>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>Survival comes before returns</h2>
+    <p>With a 30 buy-in bankroll and no moving down, 177 of 2,000 simulated careers went broke. The group’s average still looks excellent (+185 buy-ins), but that average belongs to no one who went broke.</p>
+    <p class="quote">My actual rule: at least 50 buy-ins per stake, moving down below 30. In the base case it cuts the chance of ruin from 1.5% to 0.18% over 500,000 hands, on exactly the same luck.</p>
+    <p class="note">A buy-in is 100 big blinds. Base case SD = 100 bb/100; my original hand database was lost, so the SD is a range, not a measurement.</p>
+  </div>
+  <div>
+    <h2>Not knowing your edge is a risk too</h2>
+    <p>Risk of ruin, with the edge known exactly vs averaged over the uncertainty above.</p>
+    <div class="rows" id="ror" aria-label="Risk of ruin with known and uncertain edge"></div>
+  </div>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>Even the best player at the table lost</h2>
+    <p>I loaded the 10,000 public hands the poker AI Pluribus played against elite professionals (Brown &amp; Sandholm, <i>Science</i>, 2019) into a SQL database. In raw chips, the superhuman AI finished at −7.1 bb/100.</p>
+    <p>Its 95% interval runs from −24.4 to +10.2, wide enough to hold both a big loss and the published, luck-adjusted estimate of +4.8: a real edge hidden by noise.</p>
+  </div>
+  <figure style="margin:0"><svg id="plu" height="160" role="img" aria-label="Pluribus raw result: −7.1 bb/100, interval −24.4 to +10.2; published luck-adjusted estimate +4.8"></svg></figure>
+</section>
+
+<section class="sec pad">
+  <div><h2>Why this matters outside poker</h2></div>
+  <div>
+    <p>The same questions apply to any trading or lending book. Win rate is expected return, standard deviation is volatility, downswings are drawdowns, and bankroll rules are position sizing.</p>
+    <p>Each part applies one idea from Nassim Taleb’s <i>Incerto</i>, turned into a number or a chart: noise over short windows, ruin as permanent, and the danger of a clean story about the moment I “got better”.</p>
+    <p class="note">Methods: standard errors from the central limit theorem, Monte Carlo careers in Python, SQLite for the Pluribus hands. Full numbers, figures and code in the <a href="https://github.com/flushRoyale/poker-variance-lab">repository</a>.</p>
+  </div>
+</section>
+
+<footer class="pad"><a href="/projects/">← All projects</a><a href="/">Home</a><span>Jhon Castro, 2026</span></footer>
+
+<script src="../charts.js"></script>
+<script>
+{
+  var AH = [["100", 51.6], ["1,000", 55], ["10,000", 65.5], ["100,000", 89.7], ["500,000", 99.8]];
+  function rows(k) {
+    document.getElementById("rows").innerHTML = AH.map(function (r, i) {
+      return '<div><span>' + r[0] + ' hands</span><i class="' + (i === k ? "hit" : "") + '" style="width:' + r[1] + '%"></i><b>' + r[1] + '%</b></div>';
+    }).join("");
+    document.getElementById("hl").textContent = AH[k][0];
+    document.getElementById("out").textContent = AH[k][1] + "%";
+  }
+  var sl = document.getElementById("hands");
+  sl.addEventListener("input", function () { rows(+sl.value); });
+  rows(2);
+
+  var ROR = [["50 buy-ins, known edge", 1.8, false], ["50 buy-ins, uncertain", 4.8, true], ["100 buy-ins, known edge", 0.03, false], ["100 buy-ins, uncertain", 1.1, true]];
+  document.getElementById("ror").innerHTML = ROR.map(function (r) {
+    return '<div><span>' + r[0] + '</span><i class="' + (r[2] ? "hit" : "") + '" style="width:' + Math.max(1, r[1] / 5 * 100) + '%"></i><b>' + r[1] + '%</b></div>';
+  }).join("");
+
+  var se = function (sd) { return 1.96 * sd / Math.sqrt(5000); };
+  var IV = [70, 100, 130].map(function (sd) { return { lab: "SD " + sd, lo: +(4 - se(sd)).toFixed(1), hi: +(4 + se(sd)).toFixed(1), mid: 4, strong: sd === 100 }; });
+  var hero = document.getElementById("hero"), plu = document.getElementById("plu");
+  function draw() {
+    intervalChart(hero, { min: -2, max: 10, step: 2, left: 64, rows: IV, ink: "#fff", faint: "rgba(255,255,255,.55)", mut: "rgba(255,255,255,.9)", grid: "rgba(255,255,255,.2)", dot: "#c8102e" });
+    intervalChart(plu, { min: -30, max: 15, step: 5, left: 84, rows: [{ lab: "Pluribus", lo: -24.4, hi: 10.2, mid: -7.1, mark: 4.8, markLabel: "published +4.8" }], ink: "var(--ink)", faint: "var(--ink)", mut: "var(--mut)", grid: "var(--line)", dot: "var(--bg)", markColor: "#c8102e" });
+  }
+  onResize(hero, draw); onResize(plu, draw);
+}
+</script>
+</body>
+</html>

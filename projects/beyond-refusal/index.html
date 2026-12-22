@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond Refusal: AI and research production | Jhon Castro</title>
+<meta name="description" content="ECON 630 final project by Jhon Castro and Ian Dougherty: how AI changes the cost of producing reliable economic research, tested on a virtual power plant model built twice, in R and in Python.">
+<link rel="canonical" href="https://flushroyale.github.io/projects/beyond-refusal/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beyond Refusal: AI, human capital, and the economics of research production">
+<meta property="og:description" content="A virtual power plant model built twice, in R and Python, with AI agents: both agree 110/110.">
+<meta property="og:url" content="https://flushroyale.github.io/projects/beyond-refusal/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body>
+<nav class="top pad" aria-label="Site"><a class="me" href="/">Jhon Castro</a><a href="/projects/">Projects</a><a href="/#experience">CV</a><a href="/#contact">Contact</a></nav>
+
+<header class="hero pad">
+  <div>
+    <div class="kick">ECON 630, University of San Francisco · with Ian Dougherty · R, Python · December 2026</div>
+    <h1>Does AI make economic research cheaper to get right?</h1>
+    <p>We tested it on a real question: is a household worth more inside a virtual power plant (VPP), where many home batteries trade power together? Two models, built separately in R and in Python with AI coding agents, had to agree before we believed either.</p>
+    <div class="links"><a class="btn solid" href="https://flushroyale.github.io/compsci-refusal-study/story/">Read the story</a><a class="btn" href="https://flushroyale.github.io/compsci-refusal-study/final-paper/">Paper</a><a class="btn" href="https://github.com/flushRoyale/compsci-refusal-study">Code</a></div>
+  </div>
+  <div class="rows" id="hero" aria-label="Value per household per year of joining a VPP" style="color:#fff"></div>
+</header>
+
+<section class="big" aria-label="Key results">
+  <div><strong>$125</strong><span>a year per household in San Francisco from joining a VPP, with no export credit</span></div>
+  <div><strong>$306</strong><span>a year per household in New York, the comparison market</span></div>
+  <div><strong>110 / 110</strong><span>total costs where the R and Python models agree (test T7, Dec 14)</span></div>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>The value is market access</h2>
+    <p>The value shrinks as a household gets paid more for exporting power on its own, and disappears when it already gets the full wholesale price. In our model the value comes from access to the market, not from coordinating the batteries.</p>
+    <p>Holding a bigger battery reserve (40% vs 20%) raised average cost and barely helped on the worst day.</p>
+  </div>
+  <div class="rows" id="alpha" aria-label="Value per household by export credit"></div>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>The pivot was part of the evidence</h2>
+    <p>The project began as a study of AI refusals (a regular vs an “abliterated” open model, one with its refusals removed). We changed direction in one evening; how fast that was possible is itself a finding about AI and research.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Dec 1–5</b><span>Part 1: regular vs abliterated Qwen model. Only a pilot was run.</span></li>
+    <li><b>Dec 11</b><span>Pivot to virtual power plants in one evening.</span></li>
+    <li><b>Dec 12</b><span>Specification frozen; two independent models: R (me) and Python (Ian).</span></li>
+    <li><b>Dec 14</b><span>Test T7 passed: 110 of 110 costs agree. Ian adds Program A.</span></li>
+    <li><b>Dec 15</b><span>Talk given from the story page.</span></li>
+  </ol>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>Who gets the value</h2>
+    <p>With a $500 upfront payment (Program A, computed by Ian in Python and checked in R), the home gets 40% of ten-year value in San Francisco and 16% in New York; the aggregator keeps the rest and carries the price risk.</p>
+  </div>
+  <div>
+    <p class="quote">Caveat: these are wholesale values, not household bills. California homes are already paid for exports through net billing, usually above the wholesale price, and New York’s 10 kW-per-device rule would keep our 5 kW batteries out. New York is a price comparison only.</p>
+    <p class="note">Real 2026 day-ahead prices (CAISO for San Francisco, NYISO for New York); simulated household demand and solar. Every decision and step is logged in the <a href="https://flushroyale.github.io/compsci-refusal-study/report/">project report</a>.</p>
+  </div>
+</section>
+
+<footer class="pad"><a href="/projects/">← All projects</a><a href="/">Home</a><span>Jhon Castro and Ian Dougherty, 2026</span></footer>
+
+<script>
+{
+  var A = [["No export credit", 125, 306], ["Half wholesale", 81, 200], ["Full wholesale", 0, 0]];
+  document.getElementById("alpha").innerHTML = '<p style="margin:0 0 6px"><b>San Francisco</b> (red bar) and <b>New York</b> (plain bar), $ per household per year</p>' + A.map(function (r) {
+    return '<div><span>' + r[0] + '</span><i class="hit" style="width:' + Math.max(1, r[1] / 306 * 100) + '%"></i><b>$' + r[1] + '</b></div>' +
+           '<div><span></span><i style="width:' + Math.max(1, r[2] / 306 * 100) + '%"></i><b>$' + r[2] + '</b></div>';
+  }).join("");
+  document.getElementById("hero").innerHTML = '<p style="margin:0 0 8px;font-weight:700">Value of joining, $ per household per year</p>' +
+    [["San Francisco", 125], ["New York", 306]].map(function (r) {
+      return '<div><span>' + r[0] + '</span><i style="width:' + (r[1] / 306 * 100) + '%;background:#fff"></i><b>$' + r[1] + '</b></div>';
+    }).join("") + '<p style="margin:10px 0 0;font-size:14px;opacity:.9">With no export credit for a home on its own. R and Python give the same numbers.</p>';
+}
+</script>
+</body>
+</html>

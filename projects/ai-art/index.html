@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fractal portraits after Bacon | Jhon Castro</title>
+<meta name="description" content="Generative portraits in p5.js inspired by Francis Bacon: the same smeared head painted three times with a recursive tree, a Koch curve and a Julia set. By Jhon Castro.">
+<link rel="canonical" href="https://flushroyale.github.io/projects/ai-art/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fractal portraits after Francis Bacon">
+<meta property="og:description" content="Generative portraits in p5.js: a recursive tree, a Koch curve and a Julia set.">
+<meta property="og:url" content="https://flushroyale.github.io/projects/ai-art/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body>
+<nav class="top pad" aria-label="Site"><a class="me" href="/">Jhon Castro</a><a href="/projects/">Projects</a><a href="/#experience">CV</a><a href="/#contact">Contact</a></nav>
+
+<header class="hero pad">
+  <div>
+    <div class="kick">Generative art · p5.js · 2026</div>
+    <h1>Fractal portraits after Francis Bacon</h1>
+    <p>I’m a beginner at code who learned by drawing: graphs of x⁶ first, then recursion. These portraits paint the same smeared head again and again, each time with a different fractal, in the spirit of Bacon’s studies for a self-portrait.</p>
+    <div class="links"><a class="btn solid" href="https://flushroyale.github.io/ai-art/sqrt-bacon-v2/">Run it live</a><a class="btn" href="https://github.com/flushRoyale/ai-art">Code</a></div>
+  </div>
+  <svg id="koch" viewBox="0 0 400 320" role="img" aria-label="A Koch snowflake drawn in code"></svg>
+</header>
+
+<section class="art pad" style="padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)">
+  <figure>
+    <img src="sqrt-bacon-v2.jpg" width="1320" height="640" alt="Three dark violet panels of the same head with a red mouth and a pale smear across the eyes: the first built from branching lines, the second from jagged Koch contour lines, the third from a flesh-coloured Julia set.">
+    <figcaption>√ Bacon v2: three studies for a self-portrait. i. a recursive tree (each branch is 1/√2 the length of its parent), ii. a Koch curve, iii. a Julia set (z = z² + c, coloured like flesh). Press r in the live version for a new portrait.</figcaption>
+  </figure>
+</section>
+
+<section class="sec pad">
+  <div><h2>How it works</h2></div>
+  <div>
+    <p>One random “portrait” (head, eyes, mouth and smear) is made once from a seed, then painted three times. Only the fractal that fills the head changes, so the three panels read as one person seen three ways.</p>
+    <p>The Koch curve is the simplest of the three: split a line in thirds, raise a triangle on the middle third, and repeat on every new segment. Four levels already give the jagged contour lines in the middle panel.</p>
+    <p class="note">Made in the p5.js web editor; each change lives in its own version folder in the repository.</p>
+  </div>
+</section>
+
+<footer class="pad"><a href="/projects/">← All projects</a><a href="/">Home</a><span>Jhon Castro, 2026</span></footer>
+
+<script src="../charts.js"></script>
+<script>
+{
+  document.getElementById("koch").innerHTML =
+    '<path d="' + kochPath(200, 175, 140, 4) + '" fill="none" stroke="#fff" stroke-width="1.4"/>' +
+    '<path d="' + kochPath(200, 175, 72, 3) + '" fill="#14161a"/>' +
+    '<path d="' + kochPath(200, 175, 32, 2) + '" fill="#fff"/>';
+}
+</script>
+</body>
+</html>
