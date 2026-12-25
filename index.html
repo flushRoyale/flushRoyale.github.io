@@ -150,6 +150,9 @@
   }
   .hero .toc a { color: var(--ink); text-decoration-color: var(--rule); }
   .hero .toc a:hover { text-decoration-color: currentColor; }
+  /* Projects: a red pill in the same row, in the red of the project pages it opens */
+  .hero .toc a.to-projects { background: #c8102e; color: #fff; text-decoration: none; font-weight: 600; padding: 0.15rem 0.8rem; border-radius: 999px; }
+  .hero .toc a.to-projects:hover { background: #a50d26; }
 
   figcaption { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); max-width: 44rem; line-height: 1.5; }
   figcaption strong { color: var(--ink); font-weight: 600; }
@@ -270,7 +273,7 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="projects/">Projects</a></li>
+        <li><a class="to-projects" href="projects/">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
