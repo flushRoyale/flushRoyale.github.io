@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfil Credit Bolivia | Jhon Castro</title>
+<meta name="description" content="Perfil Credit Bolivia by Jhon Castro: an MVP where a market vendor in El Alto shares verified QR sales, costs and debts with one lender, confirmed with a PIN, and the lender gets a cash-flow analysis and a credit memo. TypeScript and PostgreSQL, synthetic data.">
+<link rel="canonical" href="https://flushroyale.github.io/projects/perfil-credit-bolivia/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Perfil Credit Bolivia: underwriting a market stall, with the merchant's permission">
+<meta property="og:description" content="Consent with a PIN, DSCR and a stress test against the lender's policy, a five-page credit memo, and an access log the merchant can read. Try the online demo.">
+<meta property="og:url" content="https://flushroyale.github.io/projects/perfil-credit-bolivia/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../projects.css">
+<style>
+  .shot { margin: 0; }
+  .shot img { border-radius: 10px; box-shadow: 0 10px 0 rgba(0,0,0,.18); background: #fff; }
+  .shot figcaption { font-size: 14px; margin-top: 10px; opacity: .9; }
+  .memo img { max-height: 70vh; width: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; }
+</style>
+</head>
+<body>
+<nav class="top pad" aria-label="Site"><a class="me" href="/">Jhon Castro</a><a href="/projects/">Projects</a><a href="/#experience">CV</a><a href="/#contact">Contact</a></nav>
+
+<header class="hero pad">
+  <div>
+    <div class="kick">Personal project · TypeScript, PostgreSQL · 2026</div>
+    <h1>Underwriting a market stall, with the merchant’s permission.</h1>
+    <p>Market vendors in El Alto, Bolivia, sell thousands of bolivianos a month by QR, but have no payslips or financial statements. In this MVP a merchant shares her own records with one lender, for one application, confirmed with her PIN, and the lender gets what it needs to underwrite.</p>
+    <div class="links"><a class="btn solid" href="https://flushroyale.github.io/perfil-alto-mvp/">Open the demo</a><a class="btn" href="https://flushroyale.github.io/perfil-alto-mvp/memo.pdf">Credit memo (PDF)</a><a class="btn" href="https://github.com/flushRoyale/perfil-alto-mvp">Code</a></div>
+  </div>
+  <figure class="shot">
+    <a href="https://flushroyale.github.io/perfil-alto-mvp/en/lender-application.html"><img src="dashboard.jpg" width="1280" height="658" alt="The lender's underwriting dashboard: the tool recommends approving Bs 10,000, with a monthly payment of Bs 916.80, a debt service coverage ratio of 1.98 and a download button for the credit memo."></a>
+    <figcaption>The lender’s dashboard for the sample applicant (synthetic data).</figcaption>
+  </figure>
+</header>
+
+<section class="big" aria-label="Key facts">
+  <div><strong>1.98</strong><span>debt service coverage for the sample applicant, against a policy floor of 1.25</span></div>
+  <div><strong>565</strong><span>automated tests, including the whole story end to end in English and Spanish</span></div>
+  <div><strong>0</strong><span>credit scores: the memo is the lender’s own internal assessment of its own applicant</span></div>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>From a QR history to a credit memo</h2>
+    <p>The demo follows one synthetic merchant, Juana, who runs a prepared-food stall, and one fictional lender, Banco A.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Profile</b><span>Twelve months of QR sales verified by the bank, plus her declared costs, household expenses, debts and assets. Every value says where it came from.</span></li>
+    <li><b>Consent</b><span>She picks what to share and confirms with her PIN and a one-time code. She gets a signed receipt and can revoke with her PIN alone.</span></li>
+    <li><b>Underwriting</b><span>Monthly income statement and cash flow, DSCR, debt-to-income, revenue volatility, seasonality and a sales −20% stress test, each checked against the lender’s policy.</span></li>
+    <li><b>Credit memo</b><span>Five pages for the credit committee: the 5 Cs, the financial spread with every assumption, proposed terms and the consent record.</span></li>
+    <li><b>Access log</b><span>Juana sees each time the lender opened her data or downloaded the memo.</span></li>
+    <li><b>Portfolio</b><span>A simulated book of 50 loans with risk tiers and expected loss = PD × LGD × EAD.</span></li>
+  </ol>
+</section>
+
+<section class="sec pad">
+  <div>
+    <h2>Why I built it</h2>
+    <p>Before USF I was a credit officer at my family’s microfinance business in La Paz. This project asks how far a lender could get with data the merchant chooses to share, and how to keep her in control of it: the database itself refuses to show the lender any row she didn’t consent to, and every read is logged before it happens.</p>
+    <p>The interface is in Spanish for the Bolivian market, with an English mode; the memo is in English.</p>
+  </div>
+  <figure class="shot memo">
+    <a href="https://flushroyale.github.io/perfil-alto-mvp/memo.pdf"><img src="memo-page-1.jpg" width="900" height="1273" loading="lazy" alt="Page 1 of the credit memo: applicant details, the recommendation to approve Bs 10,000 over 12 months, and a table of key figures against the lender's policy."></a>
+  </figure>
+</section>
+
+<section class="sec pad">
+  <div><h2>What it is not</h2></div>
+  <div>
+    <p>An MVP on synthetic data, not a launched product: every person, number and institution is made up, and “Banco A” is fictional. Legal and regulatory points, including the no-score framing under Bolivia’s financial regulator, are pending review by a lawyer. It hasn’t had a security audit.</p>
+    <p class="note">The online demo is a static snapshot of the real pages: buttons move to the next step and nothing is sent. The code shows how to run the full app locally.</p>
+  </div>
+</section>
+
+<footer class="pad"><a href="/projects/">← All projects</a><a href="/">Home</a><span>Jhon Castro, 2026</span></footer>
+</body>
+</html>
