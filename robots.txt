@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+# Search engines and AI assistants are welcome.
+# Plain-text summary for AI assistants: https://jhonpoolcastro.com/llms.txt
 Sitemap: https://jhonpoolcastro.com/sitemap.xml
