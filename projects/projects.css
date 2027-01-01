@@ -23,6 +23,7 @@ img { max-width: 100%; height: auto; display: block; }
 .top a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }  /* 44px tap targets */
 .top a:hover { text-decoration: underline; }
 .top .me { margin-right: auto; font: 800 18px "Archivo", sans-serif; }
+@media (max-width: 30rem) { .top { gap: 0 16px; } .top .me { flex-basis: 100%; min-height: 36px; } }  /* name on its own line, links together below */
 
 /* hero */
 .hero { background: var(--red); color: #fff; padding-top: clamp(20px, 4vw, 48px); padding-bottom: clamp(32px, 5vw, 72px);
@@ -66,10 +67,12 @@ input[type=range] { width: 100%; accent-color: var(--red); height: 44px; }
 .out { font: 900 clamp(44px, 6vw, 68px)/1 "Archivo", sans-serif; color: var(--red); }
 
 /* project cards on the list page */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); background: var(--dark); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); background: var(--dark); }
+@media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cards a { color: #fff; text-decoration: none; padding: 28px max(3vw, 16px); border-right: 1px solid #2a2d33; border-bottom: 1px solid #2a2d33; display: flex; flex-direction: column; gap: 10px; min-height: 280px; }
 .cards a:hover { background: #1f2228; }
 .cards .n { font: 900 44px/1 "Archivo", sans-serif; color: #ff3b55; }
+.cards .nl { font-size: 13px; line-height: 1.4; color: #9aa0a8; margin-top: -4px; }
 .cards h2 { font: 800 25px/1.12 "Archivo", sans-serif; margin: 0; }
 .cards p { margin: 0; color: #c9ccd2; font-size: 15px; }
 .cards .meta { margin-top: auto; font-size: 14px; color: #9aa0a8; }
