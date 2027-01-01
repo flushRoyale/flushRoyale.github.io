@@ -72,6 +72,19 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
  <p>Upload a list of your loans. In a minute you'll see what your average yearly loss hides: how bad a bad year can get, how much depends on a few large borrowers, and what to ask your credit team.</p>
  <p class="mut small">Your file stays on your computer. Nothing is uploaded anywhere.</p>
 
+ <div class="box" style="margin-top:14px">
+  <p style="margin:0 0 6px"><b>In one minute, for a credit committee</b> (simulated loan book: 3% default probability, 45% loss given default):</p>
+  <ul style="margin:0">
+   <li>The same 1.35% average yearly loss is consistent with a 1-in-1,000 year of 8.8% or of 15.5% of the book, depending on how much defaults cluster in bad years.</li>
+   <li>A capital model built for the milder case can pass the standard backtest for decades: it first has an 80% chance of being caught after 167 years of data.</li>
+   <li>Priced for the milder case, the loan earns about 6% on the capital the tail really needs, not the 12% target.</li>
+  </ul>
+ </div>
+ <details id="walkthrough" style="margin-top:10px">
+  <summary>Watch a 20-second walkthrough (example book of 2,000 made-up loans)</summary>
+  <img src="walkthrough.gif" width="800" height="411" loading="lazy" style="width:100%;height:auto;border-radius:8px;margin-top:8px" alt="Screen recording: loading the example book of 2,000 small business loans, making a quick guess, and getting the answer: the average year costs 1.3% of the book and a 1-in-100 year 5.5% to 8.2%, with bars for 1-in-10, 1-in-100 and 1-in-1,000 years">
+ </details>
+
  <section id="start">
   <div class="row" style="margin-top:18px">
    <button type="button" class="main" id="pick">Choose a CSV of loans</button>
@@ -342,5 +355,6 @@ $("again").addEventListener("click", () => { $("result").hidden = true; $("start
 $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(summaryText()); $("copyMsg").textContent = "Copied. Paste it into an email or message."; } catch { $("copyMsg").textContent = "Couldn't copy here. Select the text on the page instead."; } });
 }
 </script>
+<script>if (location.hash === "#walkthrough") document.getElementById("walkthrough").open = true;</script>
 </body>
 </html>

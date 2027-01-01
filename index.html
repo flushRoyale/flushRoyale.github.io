@@ -112,6 +112,14 @@
     border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 0.9rem; }
   .toc a:hover { border-color: var(--muted); }
 
+  /* ---------- sample credit work ---------- */
+  .samples { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .sample { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; background: var(--bg); }
+  .sample:hover { border-color: var(--muted); }
+  .sample img { width: 100%; height: 190px; object-fit: cover; object-position: top; background: #fff; border-bottom: 1px solid var(--rule); }
+  .sample span { padding: 12px 16px 14px; font-size: 0.9rem; color: var(--muted); }
+  .sample b { color: var(--ink); }
+
   /* ---------- project cards ---------- */
   .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
@@ -170,6 +178,9 @@
   .skills li { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; font-size: 0.95rem; }
   .skills b { display: block; font-weight: 600; margin-bottom: 2px; }
   .skills span { color: var(--muted); }
+
+  .tight { max-width: 52rem; }
+  .tight + .tight { margin-top: 8px; }
 
   /* ---------- risk, contact, footer ---------- */
   .risk { border-left: 4px solid var(--brand); padding: 4px 0 4px 20px; max-width: 46rem; }
@@ -262,7 +273,7 @@
       <p class="proof"><span class="us">US experience:</span> Business Leadership Intern in Wisconsin (2025&ndash;26) and Research Assistant at USF (now).<br>Before that, in Bolivia: Credit Officer (vehicle lending, 2022&ndash;24) and financial planning and analysis (FP&amp;A) Intern at Kimberly-Clark (budgeting for three countries).</p>
       <p class="btns">
         <a class="btn solid" href="assets/Jhon_Castro_CV.pdf">Resume (PDF)</a>
-        <a class="btn" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">Email me</a>
+        <a class="btn" data-site="email" data-subject="Hello from your website" href="mailto:jhonpoolcastro.jcs@gmail.com?subject=Hello%20from%20your%20website">Email me</a>
         <a class="btn" data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
         <a class="btn" data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>
       </p>
@@ -284,6 +295,24 @@
   </nav>
 
   <main>
+
+    <section id="sample" aria-labelledby="sample-title">
+      <div class="sh-row"><h2 class="sh" id="sample-title">Sample credit work</h2><a href="projects/perfil-credit-bolivia/">How it was built &rarr;</a></div>
+      <div class="samples">
+        <a class="sample" href="https://flushroyale.github.io/perfil-credit-bolivia/memo.pdf">
+          <img src="projects/perfil-credit-bolivia/memo-page-1.jpg" width="900" height="1273" loading="lazy" alt="Page 1 of a five-page credit memo for a synthetic market-vendor applicant: applicant details, the recommendation and key figures against the lender's policy">
+          <span><b>Credit memo (PDF, 5 pages)</b> for a synthetic market-vendor applicant: the 5 Cs, the financial spread with every assumption, proposed terms.</span>
+        </a>
+        <a class="sample" href="https://flushroyale.github.io/perfil-credit-bolivia/en/lender-application.html">
+          <img src="projects/perfil-credit-bolivia/dashboard.jpg" width="1280" height="658" loading="lazy" alt="The lender's underwriting dashboard for the synthetic applicant: debt service coverage 1.98 against a policy floor of 1.25, and a recommendation to approve">
+          <span><b>Underwriting dashboard (live demo):</b> debt service coverage 1.98&times; against a policy floor of 1.25, debt-to-income and a sales &minus;20% stress test.</span>
+        </a>
+        <a class="sample" href="projects/us-credit-memo/">
+          <img src="assets/og/us-credit-memo.png" width="1200" height="630" loading="lazy" alt="Sample credit memo for a fictional US small business">
+          <span><b>US small-business credit memo (sample):</b> a fictional Wisconsin bakery asking for a term loan, with the spread, covenants and stress tests.</span>
+        </a>
+      </div>
+    </section>
 
     <section id="work" aria-labelledby="work-title">
       <div class="sh-row"><h2 class="sh" id="work-title">Projects</h2><a href="projects/">Project pages with charts and results &rarr;</a></div>
@@ -311,7 +340,7 @@
 <text x="154" y="86" text-anchor="end" class="lbl">the average, as data arrive</text></svg>
           </div>
           <p class="d">The same average loan loss can hide very different bad years: loss tails, concentration, a small-business borrower and pricing, with a tool for lenders. Part 2 of my study of Taleb&rsquo;s <i>Statistical Consequences of Fat Tails</i>.</p>
-          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#e38c00"></i>SQL</span><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></span><span class="pc-links"><a href="projects/fat-tails/lending/">Tool</a><a href="projects/fat-tails/lending/writeup/">Write-up</a><a href="projects/fat-tails/">Part 1</a><a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails" rel="noopener">Code</a></span></div>
+          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#e38c00"></i>SQL</span><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></span><span class="pc-links"><a href="projects/fat-tails/lending/">Tool</a><a href="projects/fat-tails/lending/#walkthrough">Walkthrough</a><a href="projects/fat-tails/lending/writeup/">Write-up</a><a href="projects/fat-tails/">Part 1</a><a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails" rel="noopener">Code</a></span></div>
         </li>
         <li class="pc">
           <div class="pc-top">
@@ -395,32 +424,19 @@
           <h3>Universidad Cat&oacute;lica Boliviana &ldquo;San Pablo&rdquo; <span class="org">&middot; La Paz, Bolivia</span></h3>
           <p>Bachelor&rsquo;s in Business Creation and Development (Licenciatura), School of Production and Competitiveness. Bilingual program with about half of the courses taught in English.</p></div></li>
         <li><p class="when">Training and honors</p><div>
-          <ul class="plain">
-            <li><b>Forage:</b> J.P. Morgan Investment Banking virtual job simulation.</li>
-            <li><b>HarvardX:</b> Data Science: Probability; Data Science: Visualization.</li>
-            <li><b>AI Saturdays La Paz (Saturdays.AI):</b> Machine Learning track, September 2021; presented a Demo Day project on how machine learning can support better productivity decisions in the textile industry.</li>
-            <li><b>LinuxFoundationX:</b> Blockchain: Understanding Its Uses and Implications.</li>
-            <li><b>Falling Walls Lab Bolivia, 2020:</b> finalist, pitched a 3D-printing business concept.</li>
-          </ul></div></li>
+          <p>Forage virtual job simulation: J.P. Morgan Investment Banking &middot; HarvardX: Data Science: Probability and Visualization &middot; AI Saturdays La Paz: Machine Learning track (2021), with a Demo Day project on machine learning for productivity decisions in the textile industry &middot; LinuxFoundationX: Blockchain &middot; Falling Walls Lab Bolivia 2020: finalist, pitched a 3D-printing business concept.</p></div></li>
       </ol>
     </section>
 
     <section id="skills">
       <h2 class="sh">Skills and languages</h2>
-      <ul class="skills">
-        <li><b>Excel</b><span>Planning and budgeting at Kimberly-Clark.</span></li>
-        <li><b>R</b><span>Data visualization, regression, and time-series analysis, and a linear-programming model (the VPP study).</span></li>
-        <li><b>Python</b><span>Data analysis, statistics and Monte Carlo simulation (pandas, statsmodels), with tests; machine learning basics (decision trees and random forests).</span></li>
-        <li><b>SQL</b><span>Queries and analysis in the poker variance study (the 10,000 public Pluribus hands) and the fat-tail detector, on SQLite, DuckDB and PostgreSQL.</span></li>
-        <li><b>Git and GitHub</b><span>Pull requests, with tests that run automatically on every push.</span></li>
-        <li><b>Probability and risk</b><span>Confidence intervals, Monte Carlo drawdowns and risk of ruin (poker variance study); HarvardX probability.</span></li>
-        <li><b>AI coding agents</b><span>I build with Claude Code and Codex. I write the spec and the expected test values, the agents write most of the code, and I check every result against tests or a second, independent model.</span></li>
-        <li><b>Languages</b><span>Spanish (native) and English (C1, Pearson Test of English General).</span></li>
-      </ul>
+      <p class="tight"><b>Tools:</b> Excel (planning and budgeting), R (regression, time series, a linear-programming model), Python (pandas, statsmodels, Monte Carlo, with tests), SQL (SQLite, DuckDB, PostgreSQL), Git and GitHub. I build with AI coding agents (Claude Code and Codex): I write the spec and the expected test values, the agents write most of the code, and I check every result against tests or a second, independent model.</p>
+      <p class="tight"><b>Languages:</b> Spanish (native), English (C1, Pearson Test of English General).</p>
+      <p class="note">Full history and dates: <a href="assets/Jhon_Castro_CV.pdf">resume (PDF)</a> and <a data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>.</p>
     </section>
 
     <section id="interests">
-      <h2 class="sh">Outside work</h2>
+      <h2 class="sh">Poker and interests</h2>
       <ul class="skills">
         <li><b>Poker</b><span>I played online poker professionally from 2022 to 2024: more than 500,000 hands, under strict bankroll rules. It taught me variance, sample size and risk of ruin, and it led to my <a href="projects/poker-variance-lab/">Poker Variance Lab</a>.</span></li>
         <li><b>Generative art</b><span><a href="projects/ai-art/">Fractal portraits after Francis Bacon</a>, drawn in code with p5.js.</span></li>
@@ -432,6 +448,7 @@
       <h2 class="sh">How I think about risk</h2>
       <div class="risk">
         <p>I&rsquo;m heavily influenced by Nassim Nicholas Taleb, and the idea that changed my play most was ruin. Ruin is permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.</p>
+        <p>In lending the same ideas decide most of the outcome: a loan book has to be sized for its bad year, not its average one; a few large borrowers, or one shock they all share, can do more damage than many small defaults; and collateral and covenant headroom are the bankroll that keeps a lender in the game.</p>
         <p>His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck, which assumptions fail in the tails, and what being wrong would cost. I want to keep asking the same questions in finance.</p>
         <figure class="fig2" id="fig2" aria-labelledby="fig2-cap" hidden>
           <div class="f2" id="f2" role="img"></div>
@@ -451,7 +468,7 @@
       <div class="contact-box">
         <p>Email is the fastest way to reach me. I&rsquo;m based in the San Francisco Bay Area.</p>
         <p class="btns">
-          <a class="btn solid" style="border-color:#c8102e;background:#c8102e;color:#fff" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>
+          <a class="btn solid" style="border-color:#c8102e;background:#c8102e;color:#fff" data-site="email" data-subject="Hello from your website" href="mailto:jhonpoolcastro.jcs@gmail.com?subject=Hello%20from%20your%20website">jhonpoolcastro.jcs@gmail.com</a>
           <a class="btn line" data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
           <a class="btn line" data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>
         </p>
@@ -479,7 +496,17 @@
   //   title: "...", summary: "up to 60 words", link: "https://..." or "#anchor" or null,
   //   body: "optional, up to 700 words; a blank line starts a new paragraph" or null,
   //   pinned: [] or ["trading"] or ["finance"] }
-  var UPDATES = [];
+  var UPDATES = [
+    { date: "2027-01-01", lane: "Project", title: "Part 2 for lenders: Can I trust the average loss?",
+      summary: "A browser tool for lenders and a write-up: the same average loan loss can hide very different bad years (simulated loan books, backtests, concentration and pricing).",
+      link: "projects/fat-tails/lending/", body: null, pinned: [] },
+    { date: "2026-12-27", lane: "Project", title: "Perfil Credit Bolivia: public demo and code",
+      summary: "A consent-based underwriting prototype for market vendors, with an online demo in English and Spanish and a five-page credit memo (synthetic data).",
+      link: "projects/perfil-credit-bolivia/", body: null, pinned: [] },
+    { date: "2026-12-15", lane: "Research", title: "Presented the VPP value study in class",
+      summary: "With a classmate: two separately built models (R and Python) on real 2026 California and New York prices. Joining a virtual power plant is worth about $125 a year to a San Francisco household with no export credit.",
+      link: "projects/vpp-value-study/", body: null, pinned: [] }
+  ];
 
   // ---------- Projects ----------
   // The project cards are plain HTML in <section id="work">: copy one <li class="pc"> to add a project.
@@ -513,7 +540,7 @@
       a.hidden = !v;
       if (!v) continue;
       if (key === "email") {
-        a.href = "mailto:" + v;
+        a.href = "mailto:" + v + (a.dataset.subject ? "?subject=" + encodeURIComponent(a.dataset.subject) : "");
         if (a.textContent.indexOf("@") >= 0) a.textContent = v;
       } else {
         a.href = v;

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample credit memo: a US small-business term loan (fictional) | Jhon Castro</title>
+<meta name="description" content="A sample credit memo by Jhon Castro for a fictional Wisconsin bakery asking for a $350,000 term loan: financial spread, debt service coverage, covenants, collateral, stress tests and a recommendation. All numbers are synthetic.">
+<link rel="canonical" href="https://flushroyale.github.io/projects/us-credit-memo/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sample credit memo: a US small-business term loan (fictional)">
+<meta property="og:description" content="Spread, DSCR, covenants, collateral and stress tests for a fictional Wisconsin bakery. Synthetic numbers.">
+<meta property="og:url" content="https://flushroyale.github.io/projects/us-credit-memo/">
+<meta property="og:image" content="https://flushroyale.github.io/assets/og/us-credit-memo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../projects.css?v=20270101b">
+<style>
+  .memo-t { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 16px; }
+  .memo-t th, .memo-t td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .memo-t th:first-child { text-align: left; white-space: normal; }
+  .memo-t thead th { font-size: 13px; color: var(--mut); border-bottom: 2px solid var(--ink); }
+  .scroll { overflow-x: auto; }
+  .flag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--red); font-weight: 700; font-size: 15px; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { max-width: 24ch; }
+  .hero p { max-width: 64ch; }
+  ul.tight li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<nav class="top pad" aria-label="Site"><a class="me" href="/">Jhon Castro</a><a href="/projects/">Projects</a><a href="/#experience">Experience</a><a href="/assets/Jhon_Castro_CV.pdf">Resume</a><a href="/#contact">Contact</a></nav>
+
+<header class="hero pad">
+  <div>
+    <div class="kick">Sample credit memo · fictional borrower · synthetic numbers · January 2027</div>
+    <h1>Example Bakery Co.: a $350,000 equipment and refinance term loan.</h1>
+    <p>A two-location wholesale and retail bakery in Wisconsin asks for a 7-year loan to buy ovens and a delivery van and to refinance a 12% equipment note. This is the memo I would write for a credit committee. The business and every number are invented.</p>
+    <div class="links"><span class="flag">Recommendation: approve with conditions</span></div>
+  </div>
+</header>
+
+<section class="big pad" aria-label="Key figures">
+  <div><strong>2.10&times;</strong><span>debt service coverage after owner distributions, FY2026 (policy minimum 1.25&times;)</span></div>
+  <div><strong>1.3&times;</strong><span>total debt to EBITDA after the loan (covenant maximum 3.0&times;)</span></div>
+  <div><strong>1.44&times;</strong><span>coverage if sales fall 20%, with distributions suspended</span></div>
+</section>
+
+<section class="sec pad">
+  <div><h2>Request and purpose</h2></div>
+  <div>
+    <p><b>Amount and terms:</b> $350k term loan, 7 years, fixed 8.5%, monthly payments of about $5,543. Annual debt service including the line of credit: about $71k.</p>
+    <p><b>Use of funds:</b> $220k for two deck ovens and a refrigerated delivery van (wholesale growth), $130k to refinance an equipment note at 12%.</p>
+    <p><b>Borrower:</b> family-owned LLC, founded 2014, two retail locations and wholesale accounts with regional grocery stores. The owner-manager guarantees the loan personally.</p>
+  </div>
+</section>
+
+<section class="sec pad">
+  <div><h2>Financial spread</h2><p class="note">Fiscal years ending December, $ thousands. Synthetic.</p></div>
+  <div class="scroll">
+    <table class="memo-t">
+      <thead><tr><th>Year</th><th>Revenue</th><th>Gross margin</th><th>Operating costs</th><th>EBITDA</th><th>Owner distributions</th></tr></thead>
+      <tbody><tr><th>2024</th><td>$1,420k</td><td>42%</td><td>$430k</td><td>$166k</td><td>$90k</td></tr><tr><th>2025</th><td>$1,610k</td><td>43%</td><td>$470k</td><td>$222k</td><td>$100k</td></tr><tr><th>2026</th><td>$1,780k</td><td>44%</td><td>$505k</td><td>$278k</td><td>$110k</td></tr></tbody>
+    </table>
+    <p>Revenue grew 25% in two years, mostly from wholesale. Gross margin improved from 42% to 44% as volume spread fixed baking costs. Cash available for debt service in FY2026: EBITDA $278k minus maintenance capex $20k minus distributions $110k = $148k, against $71k of debt service: <b>2.10&times;</b>.</p>
+  </div>
+</section>
+
+<section class="sec pad">
+  <div><h2>Stress tests</h2><p class="note">Costs of goods move with sales; operating costs are fixed in the short run.</p></div>
+  <div class="scroll">
+    <table class="memo-t">
+      <thead><tr><th>Scenario</th><th>EBITDA</th><th>Coverage</th><th>Passes 1.25&times;?</th></tr></thead>
+      <tbody>
+        <tr><th>Base case, FY2026</th><td>$278k</td><td>2.10&times;</td><td>yes</td></tr>
+        <tr><th>Rate +2 points (if repriced)</th><td>$278k</td><td>1.95&times;</td><td>yes</td></tr>
+        <tr><th>Sales &minus;20%, distributions unchanged</th><td>$122k</td><td>-0.12&times;</td><td>no</td></tr>
+        <tr><th>Sales &minus;20%, distributions suspended</th><td>$122k</td><td>1.44&times;</td><td>yes</td></tr>
+      </tbody>
+    </table>
+    <p>Operating leverage is the main risk: a 20% sales drop cuts EBITDA by 56%. Coverage stays above 1.25&times; only if the owner stops distributions, so the memo makes that a condition. Sales can fall about 8% before coverage after distributions reaches 1.25&times;.</p>
+  </div>
+</section>
+
+<section class="sec pad">
+  <div><h2>Collateral</h2><p class="note">Orderly liquidation values (advance rates) are assumptions.</p></div>
+  <div class="scroll">
+    <table class="memo-t">
+      <thead><tr><th>Asset</th><th>Value</th><th>Advance rate</th><th>Lendable value</th></tr></thead>
+      <tbody><tr><th>New ovens and delivery van (cost $220k)</th><td>$220k</td><td>50%</td><td>$110k</td></tr><tr><th>Existing equipment (net book $180k)</th><td>$180k</td><td>40%</td><td>$72k</td></tr><tr><th>Accounts receivable</th><td>$95k</td><td>70%</td><td>$66k</td></tr><tr><th>Inventory (flour, butter, packaging)</th><td>$40k</td><td>30%</td><td>$12k</td></tr><tr><th><b>Total</b></th><td></td><td></td><td><b>$260k</b></td></tr></tbody>
+    </table>
+    <p>Collateral covers about 74% of the loan, a shortfall of $90k. The loan relies on cash flow first; the shortfall is covered by the owner's personal guarantee, or the bank could use the SBA 7(a) program, which guarantees up to 75% of loans above $150,000.</p>
+  </div>
+</section>
+
+<section class="sec pad">
+  <div><h2>The five Cs</h2></div>
+  <div>
+    <ul class="tight">
+      <li><b>Character:</b> twelve years in business, clean payment history on the equipment note and the line of credit (synthetic).</li>
+      <li><b>Capacity:</b> 2.10&times; coverage after distributions, 3.66&times; before; thin under stress unless distributions stop.</li>
+      <li><b>Capital:</b> debt to EBITDA 1.3&times; after the loan; the owner has reinvested part of each year's earnings.</li>
+      <li><b>Collateral:</b> about 74% coverage at liquidation values, plus a personal guarantee.</li>
+      <li><b>Conditions:</b> flour and butter prices are volatile; the largest grocery customer buys about 35% of wholesale volume (concentration).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec pad">
+  <div><h2>Recommendation</h2></div>
+  <div>
+    <p><b>Approve</b> $350k for 7 years at 8.5% fixed, secured by a first lien on the financed equipment and a blanket lien on business assets, with the owner's personal guarantee.</p>
+    <ul class="tight">
+      <li>Covenants: debt service coverage at least 1.25&times; and total debt to EBITDA at most 3.0&times;, tested on annual statements.</li>
+      <li>Owner distributions limited whenever coverage falls below 1.50&times;.</li>
+      <li>Annual financial statements within 120 days; a quarterly sales report for the largest wholesale customer.</li>
+    </ul>
+    <p class="note">What this memo cannot see: the real contract terms with the grocery customer, the lease renewal dates, and the owner's personal finances behind the guarantee. Those are the first questions for the borrower.</p>
+  </div>
+</section>
+
+<footer class="pad"><a href="/projects/">&larr; All projects</a><a href="/">Home</a><span>Jhon Castro, 2027 &middot; fictional borrower, synthetic numbers</span></footer>
+</body>
+</html>
