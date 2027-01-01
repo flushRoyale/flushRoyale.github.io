@@ -80,6 +80,7 @@
   .banner h1 { font-size: clamp(2.5rem, 7.4vw, 4.5rem); line-height: 1; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; }
   .banner .tagline { font-size: clamp(1.15rem, 2.8vw, 1.65rem); font-weight: 700; line-height: 1.25; }
   .banner .role { color: #ffe3e7; font-size: 1.05rem; margin-top: 6px; }
+  .banner .ask { display: inline-block; max-width: 38rem; margin-top: 14px; padding: 6px 14px; border-radius: 8px; background: rgba(0, 0, 0, 0.22); font-weight: 600; }
   .banner .bio { color: #ffe3e7; max-width: 38rem; margin-top: 14px; }
   .banner .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
@@ -124,7 +125,9 @@
 
   /* the little animations (same as the GitHub profile cards) */
   .anim { width: 132px; height: auto; color: var(--brand); overflow: visible; }
-  .anim .lbl { font: 11px var(--sans); fill: var(--muted); }
+  .anim .lbl { display: none; }
+  .anim [stroke="#8b949e"] { stroke: var(--muted); }
+  .anim [fill="#8b949e"] { fill: var(--muted); }
   .anim .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 6s ease-in-out infinite; }
   .anim .late { animation-delay: .6s; }
   .anim .grow { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: grow 6s ease-out infinite; }
@@ -240,7 +243,8 @@
       <h1>Jhon Castro</h1>
       <p class="tagline">Credit risk, measured in the tails.</p>
       <p class="role">M.S. candidate in Applied Economics, University of San Francisco</p>
-      <p class="bio">I&rsquo;m from La Paz, Bolivia, where I worked as a microfinance credit officer and as an FP&amp;A intern at Kimberly-Clark; now I study applied economics at USF and build LLM chatbots that explain credit, interest and risk.</p>
+      <p class="ask">Looking for a Summer 2027 internship in commercial or corporate banking, credit analysis or M&amp;A.</p>
+      <p class="bio">I&rsquo;m from La Paz, Bolivia, where I worked as a microfinance credit officer and as a financial planning and analysis (FP&amp;A) intern at Kimberly-Clark; now I study applied economics at USF and build large language model (LLM) chatbots that explain credit, interest and risk.</p>
       <p class="btns">
         <a class="btn solid" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">Email me</a>
         <a class="btn" data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
@@ -257,6 +261,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#risk">Risk</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -275,7 +280,7 @@
             </div>
             <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><rect class="grow" style="animation-delay:0.00s" x="0" y="34" width="11" height="38" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.12s" x="17" y="20" width="11" height="52" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.24s" x="34" y="42" width="11" height="30" rx="2" fill="#8b949e"/><rect class="grow" style="animation-delay:0.36s" x="51" y="11" width="11" height="61" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.48s" x="68" y="25" width="11" height="47" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.60s" x="85" y="16" width="11" height="56" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.72s" x="102" y="48" width="11" height="24" rx="2" fill="#8b949e"/><rect class="grow" style="animation-delay:0.84s" x="119" y="14" width="11" height="58" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.96s" x="136" y="22" width="11" height="50" rx="2" fill="currentColor"/><line x1="-4" x2="154" y1="40" y2="40" stroke="#8b949e" stroke-dasharray="5 4" stroke-width="1.5"/><text x="154" y="34" text-anchor="end" class="lbl">policy</text></svg>
           </div>
-          <p class="d">Consent-based underwriting for market vendors in El Alto, Bolivia. The vendor shares verified QR sales, costs and debts with one lender, with a PIN; the lender gets DSCR, debt-to-income, a &minus;20% stress test and a five-page credit memo.</p>
+          <p class="d">Consent-based underwriting for market vendors in El Alto, Bolivia. The vendor shares verified QR sales, costs and debts with one lender, with a PIN; the lender gets DSCR, debt-to-income, a sales &minus;20% stress test and a five-page credit memo. Synthetic data.</p>
           <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span class="lang"><i style="background:#336790"></i>PostgreSQL</span></span><span class="pc-links"><a href="https://flushroyale.github.io/perfil-credit-bolivia/" rel="noopener">Demo</a><a href="https://github.com/flushRoyale/perfil-credit-bolivia" rel="noopener">Code</a></span></div>
         </li>
         <li class="pc">
@@ -283,7 +288,7 @@
             <div>
               <h3><a class="pc-main" href="projects/fat-tails/lending/">Can I trust the average loss?</a></h3>
               <p class="n">167 years</p>
-              <p class="nl">of backtests before a thin-tailed capital model is caught (simulated)</p>
+              <p class="nl">of backtests before a wrong, thin-tailed capital model is caught, in a simulated loan book</p>
             </div>
             <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><path class="draw" d="M2.5,65.2 L5.1,63.3 L7.6,63.6 L10.2,62.7 L12.8,62.0 L15.3,62.8 L17.8,63.3 L20.4,61.2 L22.9,61.6 L25.5,62.0 L28.0,10.0 L30.6,14.4 L33.1,16.9 L35.7,20.1 L38.2,22.7 L40.8,25.4 L43.3,27.4 L45.9,28.2 L48.4,30.0 L51.0,31.2 L53.5,32.5 L56.1,34.0 L58.6,34.9 L61.2,35.9 L63.7,37.1 L66.3,38.2 L68.8,38.3 L71.4,39.2 L73.9,39.8 L76.5,39.8 L79.0,40.3 L81.6,39.8 L84.1,40.5 L86.7,40.8 L89.2,41.4 L91.8,40.7 L94.3,40.7 L96.9,41.3 L99.4,42.0 L102.0,42.5 L104.5,40.9 L107.1,41.4 L109.6,41.8 L112.2,35.2 L114.7,35.8 L117.3,36.4 L119.8,37.0 L122.4,37.5 L124.9,38.0 L127.5,37.8 L130.0,38.2 L132.6,37.9 L135.1,38.0 L137.7,32.8 L140.2,33.3 L142.8,33.9 L145.3,34.0 L147.9,33.0 L150.4,33.0 L153.0,33.5" stroke="currentColor" fill="none" stroke-width="2.5" pathLength="1"/>
 <text x="154" y="86" text-anchor="end" class="lbl">the average, as data arrive</text></svg>
@@ -308,7 +313,7 @@
             <div>
               <h3><a class="pc-main" href="projects/poker-variance-lab/">Signal or luck? Poker Variance Lab</a></h3>
               <p class="n">500,000+</p>
-              <p class="nl">hands in the record tested</p>
+              <p class="nl">hands of my own online play, tested for skill vs. luck</p>
             </div>
             <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><path d="M0,70 L156,7.4" stroke="#8b949e" stroke-dasharray="4 4" fill="none" stroke-width="1.5"/>
 <path class="draw" d="M0.0,70.0 L2.6,65.8 L5.2,67.8 L7.8,64.4 L10.4,57.1 L13.0,53.3 L15.6,41.8 L18.2,46.7 L20.8,45.1 L23.4,48.8 L26.0,53.0 L28.6,53.1 L31.2,50.6 L33.8,46.7 L36.4,42.3 L39.0,26.2 L41.6,19.4 L44.2,29.0 L46.8,26.6 L49.4,29.7 L52.0,32.1 L54.6,22.2 L57.2,22.7 L59.8,34.7 L62.4,31.5 L65.0,32.4 L67.6,39.2 L70.2,44.3 L72.8,47.4 L75.4,46.5 L78.0,48.3 L80.6,46.8 L83.2,33.4 L85.8,37.7 L88.4,42.1 L91.0,42.7 L93.6,34.3 L96.2,37.9 L98.8,27.2 L101.4,34.9 L104.0,40.8 L106.6,40.1 L109.2,44.8 L111.8,47.9 L114.4,43.8 L117.0,37.9 L119.6,36.1 L122.2,36.8 L124.8,26.8 L127.4,23.0 L130.0,23.5 L132.6,14.3 L135.2,19.3 L137.8,17.1 L140.4,11.6 L143.0,10.6 L145.6,13.4 L148.2,10.0 L150.8,12.6 L153.4,15.5" stroke="currentColor" fill="none" stroke-width="2.5" pathLength="1"/></svg>
@@ -319,7 +324,7 @@
         <li class="pc">
           <div class="pc-top">
             <div>
-              <h3><a class="pc-main" href="projects/beyond-refusal/">VPP value study (with a classmate)</a></h3>
+              <h3><a class="pc-main" href="projects/vpp-value-study/">VPP value study (with a classmate)</a></h3>
               <p class="n">110/110</p>
               <p class="nl">rows where two separately built models agree</p>
             </div>
@@ -327,16 +332,16 @@
 <path class="draw late" d="M0.0,45.0 L7.5,42.4 L15.0,38.1 L22.5,31.7 L30.0,24.5 L37.5,19.1 L45.0,18.0 L52.5,22.4 L60.0,31.1 L67.5,41.5 L75.0,50.6 L82.5,56.3 L90.0,58.7 L97.5,59.3 L105.0,59.9 L112.5,61.9 L120.0,64.6 L127.5,66.1 L135.0,64.2 L142.5,57.8 L150.0,47.6" stroke="#8b949e" fill="none" stroke-width="1.8" stroke-dasharray="1" pathLength="1"/>
 <text x="150" y="86" text-anchor="end" class="lbl">R and Python: 110/110</text></svg>
           </div>
-          <p class="d">Do virtual power plants create value for households? One model in R and one in Python, built separately, on real 2026 CAISO and NYISO prices.</p>
+          <p class="d">Do virtual power plants create value for households? One model in R and one in Python, built separately, on real 2026 electricity prices from the California and New York grid operators.</p>
           <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#198CE7"></i>R</span></span><span class="pc-links"><a href="https://github.com/flushRoyale/vpp-value-study" rel="noopener">Code</a></span></div>
         </li>
         <li class="pc more">
           <h3><a class="pc-main" href="projects/">All projects &rarr;</a></h3>
-          <p class="d">Also a live-poker trainer graded only by rules with a stated source, and fractal portraits after Francis Bacon drawn in code.</p>
+          <p class="d">Seven project pages with charts, results and code.</p>
         </li>
       </ul>
-      <p class="note" id="gh-soon">Python and R notebooks are moving to GitHub. The link will appear here.</p>
-      <p class="note" id="gh-live" hidden>More code and notebooks are on <a data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>.</p>
+      <p class="note" id="gh-soon" hidden>Python and R notebooks are moving to GitHub. The link will appear here.</p>
+      <p class="note" id="gh-live">More code and notebooks are on <a data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>.</p>
     </section>
 
     <section id="latest" hidden>
@@ -353,7 +358,7 @@
       <ol class="rows">
         <li><p class="when">Sep 2026 &ndash; present</p><div>
           <h3>Research Assistant <span class="org">&middot; University of San Francisco, part-time</span></h3>
-          <p>Develop and test LLM-based chatbots that explain financial concepts. Prototype with agentic coding workflows using Claude.</p></div></li>
+          <p>Develop and test LLM-based chatbots that explain financial concepts such as compound interest, credit, and risk to people from different socio-economic backgrounds. The research question is how a large language model could affect the lives of microfinance entrepreneurs; the project is at an early stage and has no results to report yet.</p></div></li>
         <li><p class="when">Nov 2025 &ndash; Mar 2026</p><div>
           <h3>Business Leadership Intern <span class="org">&middot; Piggly Wiggly, Wisconsin</span></h3>
           <p>Led the bakery team, overseeing daily operations and inventory rotation.</p></div></li>
@@ -363,18 +368,6 @@
         <li><p class="when">Nov 2021 &ndash; Feb 2022</p><div>
           <h3>Finance FP&amp;A Intern <span class="org">&middot; Kimberly-Clark, Bolivia</span></h3>
           <p>Supported planning and budgeting for Peru, Bolivia, and Argentina in Excel and updated the database and cost centers.</p></div></li>
-      </ol>
-    </section>
-
-    <section id="research">
-      <h2 class="sh">Research</h2>
-      <ol class="rows">
-        <li><p class="when">Since Sep 2026 &middot; in progress</p><div>
-          <h3>LLM chatbots for financial literacy <span class="org">&middot; University of San Francisco</span></h3>
-          <p>The research question is how a large language model could affect the lives of microfinance entrepreneurs. I develop and test chatbots that explain financial concepts such as compound interest, credit, and risk to people from different socio-economic backgrounds, and I prototype with agentic coding tools, including Claude. The project is at an early stage and I have no results to report yet. I am preparing broader testing.</p></div></li>
-        <li><p class="when">2021</p><div>
-          <h3>Productivity in the textile industry and machine learning <span class="org">&middot; AI Saturdays La Paz (Saturdays.AI)</span></h3>
-          <p>Presented at the program&rsquo;s Demo Day on how machine learning can support better productivity decisions in the textile industry.</p></div></li>
       </ol>
     </section>
 
@@ -391,7 +384,7 @@
           <ul class="plain">
             <li><b>J.P. Morgan (Forage):</b> Investment Banking virtual experience.</li>
             <li><b>HarvardX:</b> Data Science: Probability; Data Science: Visualization.</li>
-            <li><b>AI Saturdays La Paz (Saturdays.AI):</b> Machine Learning track, September 2021.</li>
+            <li><b>AI Saturdays La Paz (Saturdays.AI):</b> Machine Learning track, September 2021; presented a Demo Day project on how machine learning can support better productivity decisions in the textile industry.</li>
             <li><b>LinuxFoundationX:</b> Blockchain: Understanding Its Uses and Implications.</li>
             <li><b>Falling Walls Lab Bolivia, 2020:</b> finalist, pitched a 3D-printing business concept.</li>
           </ul></div></li>
@@ -404,6 +397,7 @@
         <li><b>Excel</b><span>Planning and budgeting at Kimberly-Clark.</span></li>
         <li><b>R</b><span>Data visualization, regression, and time-series analysis, and a linear-programming model (the VPP study).</span></li>
         <li><b>Python</b><span>Data analysis, statistics and Monte Carlo simulation (pandas, statsmodels), with tests; machine learning basics (decision trees and random forests).</span></li>
+        <li><b>SQL</b><span>Queries and analysis in the poker variance study (the 10,000 public Pluribus hands) and the fat-tail detector, on SQLite, DuckDB and PostgreSQL.</span></li>
         <li><b>Git and GitHub</b><span>Pull requests, with tests that run automatically on every push.</span></li>
         <li><b>Probability and risk</b><span>Confidence intervals, Monte Carlo drawdowns and risk of ruin (poker variance study); HarvardX probability.</span></li>
         <li><b>AI coding agents</b><span>I build with Claude Code and Codex. I write the spec and the expected test values, the agents write most of the code, and I check every result against tests or a second, independent model.</span></li>
@@ -434,7 +428,7 @@
       <div class="contact-box">
         <p>Email is the fastest way to reach me. I&rsquo;m based in the San Francisco Bay Area.</p>
         <p class="btns">
-          <a class="btn solid" style="border-color:var(--brand);background:var(--brand);color:#fff" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>
+          <a class="btn solid" style="border-color:#c8102e;background:#c8102e;color:#fff" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>
           <a class="btn line" data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
           <a class="btn line" data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>
         </p>
