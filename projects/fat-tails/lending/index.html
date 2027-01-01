@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I trust the average loss?</title>
+<meta name="description" content="Upload a list of loans and see, in plain English, what the average yearly loss hides: the bad year, concentration in a few borrowers, and questions for your credit team. Runs in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#eeeeee);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e2e2,#333333);--soft:light-dark(#f6f6f4,#1c1c1c);--ok:light-dark(#1a7f37,#56d364);--warn:light-dark(#9a6700,#e3b341);--no:light-dark(#c62828,#ff7b72);--btn:light-dark(#151515,#eeeeee);--btnink:light-dark(#ffffff,#121212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,72px) 20px 64px}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:22px;line-height:1.2;margin:34px 0 8px;font-weight:800}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:1.2em}li{margin:6px 0}
+a{color:inherit}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+button{font:inherit;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+button.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button.link{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;font-weight:400}
+select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:46px;padding:0 10px}
+textarea{width:100%;min-height:4.5em;padding:10px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.box{background:var(--soft);border-radius:10px;padding:18px 20px;margin:18px 0}
+.answer{font-size:clamp(26px,4.4vw,34px);line-height:1.15;font-weight:800;margin:6px 0 10px}
+.answer.ok{color:var(--ok)}.answer.warn{color:var(--warn)}.answer.no{color:var(--no)}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.bars{display:grid;gap:6px;margin:14px 0 4px}
+.brow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.btrack{position:relative;height:22px}
+.bfill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px}
+.bfill.thin{background:var(--ink);opacity:.35}.bfill.fat{background:var(--no)}
+.bval{position:absolute;top:1px;white-space:nowrap;font-size:14px;padding-left:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+</style>
+</head>
+<body>
+<main>
+ <p class="small mut"><a href="../">Part 1: Can I trust the average?</a> · Part 2, for lenders</p>
+ <h1>Can I trust the average loss?</h1>
+ <p>Upload a list of your loans. In a minute you'll see what your average yearly loss hides: how bad a bad year can get, how much depends on a few large borrowers, and what to ask your credit team.</p>
+ <p class="mut small">Your file stays on your computer. Nothing is uploaded anywhere.</p>
+
+ <section id="start">
+  <div class="row" style="margin-top:18px">
+   <button type="button" class="main" id="pick">Choose a CSV of loans</button>
+   <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+  </div>
+  <p class="small" style="margin-top:12px">No file handy? Try an example (made-up loans):
+   <button type="button" class="link" id="exSmall">a lender with 2,000 small business loans</button> or
+   <button type="button" class="link" id="exBig">a lender with 300 loans and a few big clients</button>.</p>
+  <p class="small mut">What the file needs: one row per loan and a column with the amount owed (balance). A default probability (PD) and loss given default (LGD) per loan are optional.</p>
+  <p class="small mut" id="loadMsg" role="status"></p>
+ </section>
+
+ <section id="setup" hidden>
+  <div class="box">
+   <p id="what" style="margin:0"></p>
+   <div class="grid" id="cols"></div>
+  </div>
+  <h2>What kind of loans are these?</h2>
+  <p class="small mut">This sets how much your borrowers tend to struggle at the same time.</p>
+  <div class="opts" id="kind">
+   <button type="button" data-rho="0.05" aria-pressed="false">Consumer or very small loans</button>
+   <button type="button" data-rho="0.12" aria-pressed="true">Small and mid-size business loans</button>
+   <button type="button" data-rho="0.20" aria-pressed="false">Large company loans</button>
+  </div>
+  <h2>First, a quick guess</h2>
+  <p>Think of a really bad year, the kind that comes once in 100 years. Compared with your average year, how much would you lose?</p>
+  <div class="row">
+   <button type="button" data-g="2">About 2 times the average</button>
+   <button type="button" data-g="5">About 5 times</button>
+   <button type="button" data-g="10">10 times or more</button>
+   <button type="button" data-g="0">Not sure</button>
+  </div>
+  <div id="working" hidden><div class="bar"><i id="barFill"></i></div><p class="small mut" id="workMsg" role="status"></p></div>
+  <p class="small" id="setupErr" role="alert" style="color:var(--no)"></p>
+ </section>
+
+ <section id="result" hidden>
+  <p class="mut small" id="resHead"></p>
+  <p class="answer warn" id="answer"></p>
+  <p id="answerSub"></p>
+  <div class="legend"><span><i style="background:var(--ink);opacity:.35"></i>textbook model</span><span><i style="background:var(--no)"></i>if defaults bunch together in bad years</span></div>
+  <div class="bars" id="bars" role="img" aria-label="Yearly loss in an average year, a 1-in-10 year, a 1-in-100 year and a 1-in-1,000 year, under both models"></div>
+
+  <h2>What this means</h2>
+  <ul id="means"></ul>
+
+  <h2>What to do</h2>
+  <ul id="todo"></ul>
+
+  <h2>Questions for your credit team</h2>
+  <ul id="ask"></ul>
+
+  <h2>Your guess</h2>
+  <p id="guess"></p>
+
+  <h2>How sure is this?</h2>
+  <p id="sure"></p>
+
+  <div class="box">
+   <label for="diff">What will you do differently because of this? (optional)
+    <textarea id="diff"></textarea>
+   </label>
+   <div class="row" style="margin-top:10px">
+    <button type="button" class="main" id="copy">Copy this summary</button>
+    <button type="button" id="again">Check another file</button>
+    <span class="small mut" id="copyMsg" role="status"></span>
+   </div>
+  </div>
+
+  <details>
+   <summary>Technical details</summary>
+   <p class="small">Each year, every borrower's health has a part shared with everyone (the economy) and a part of its own. A borrower defaults when its health falls below the level that matches its default probability. The textbook version is the one-factor Gaussian model behind the Basel capital rules (Vasicek). The second version adds a shared "nervousness" factor (a t copula with ν = 10): each borrower still defaults just as often on average, but in some years many default together. The largest loans are simulated one by one; the rest enter as groups by PD and LGD. 20,000 simulated years per model.</p>
+   <div class="scroll"><table id="tech"></table></div>
+  </details>
+ </section>
+
+ <footer class="small mut">
+  <p>Built on N. N. Taleb, <i>Statistical Consequences of Fat Tails</i> (2020), and the standard one-factor credit model. How it was built and tested: <a href="writeup/">the Part 2 write-up</a>. Code: <a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails/tree/part2-lending">GitHub</a>.</p>
+  <p>It can't see what isn't in your file: which borrowers share a town, an industry or a supplier, or a crisis unlike any before.</p>
+ </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="loss.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const p1 = x => (100 * x).toFixed(x < 0.1 ? 1 : 0) + "%";
+const p2 = x => (100 * x).toFixed(2) + "%";
+const times = x => x >= 10 ? Math.round(x) + " times" : x.toFixed(1) + " times";
+const money = x => x.toLocaleString("en-US", { maximumFractionDigits: 0 });
+const NU = 10, YEARS = 20000, INDIVIDUAL = 1000;
+const ROLES = [["balance", "Amount owed (balance)"], ["pd", "Default probability (optional)"], ["lgd", "Loss given default (optional)"], ["name", "Borrower or loan name (optional)"]];
+const PATTERNS = [["balance", /(balance|outstanding|exposure|principal|amount|ead|loan_?amt|loan_?amount)/], ["pd", /(^pd$|prob|default_?rate|pd_)/], ["lgd", /(lgd|loss_?given|severity)/], ["name", /(name|borrower|client|customer|loan_?id|^id$)/]];
+let table = null, fileName = "", roles = {}, rho = 0.12, guess = null, R = null;
+
+function num(s) {
+ if (s == null) return NaN; if (typeof s === "number") return s;
+ let t = String(s).replace(/[\s$€£]/g, ""); if (!t) return NaN;
+ const isPct = t.endsWith("%"); t = t.replace("%", "");
+ if (t.includes(",") && t.includes(".")) t = t.replace(/,/g, "");
+ else if (/^-?\d+,\d{1,2}$/.test(t)) t = t.replace(",", ".");
+ t = t.replace(/,/g, ""); const v = Number(t); return Number.isFinite(v) ? (isPct ? v / 100 : v) : NaN;
+}
+function guessRoles(cols) {
+ const r = {}, used = new Set();
+ for (const [role, pat] of PATTERNS) for (const c of cols) if (!r[role] && !used.has(c) && pat.test(String(c).toLowerCase())) { r[role] = c; used.add(c); }
+ return r;
+}
+
+// ---------------------------------------------------------------- examples (made up, seeded)
+function example(kind) {
+ const u = mulberry32(kind === "small" ? 11 : 12), rows = [];
+ if (kind === "small") {
+  for (let i = 0; i < 2000; i++) {
+   const bal = Math.round(15000 * Math.exp(0.6 * normalGen(u)()));
+   const grade = u(); const pd = grade < 0.5 ? 0.015 : grade < 0.85 ? 0.03 : 0.07;
+   rows.push({ loan_id: "L" + (1000 + i), balance: bal, pd, lgd: 0.45 });
+  }
+ } else {
+  for (let i = 0; i < 300; i++) {
+   const bal = Math.round(50000 * Math.pow(1 - u(), -1 / 1.2));
+   rows.push({ loan_id: "C" + (100 + i), balance: Math.min(bal, 60e6), pd: 0.02, lgd: 0.40 });
+  }
+ }
+ return rows;
+}
+
+// ---------------------------------------------------------------- file
+function loadFile(f) {
+ if (!f) return;
+ $("loadMsg").textContent = `Reading ${f.name}…`;
+ Papa.parse(f, { header: true, skipEmptyLines: true, complete: r => useTable(r.data, r.meta.fields || [], f.name),
+  error: e => { $("loadMsg").textContent = `Couldn't read that file: ${e.message}`; } });
+}
+function useTable(rows, fields, name) {
+ if (!rows.length || !fields.length) { $("loadMsg").textContent = "That file has no rows under a header row. Is it a CSV?"; return; }
+ table = { rows, fields }; fileName = name; roles = guessRoles(fields);
+ $("loadMsg").textContent = ""; showSetup();
+}
+function showSetup() {
+ $("start").hidden = true; $("result").hidden = true; $("setup").hidden = false;
+ $("what").innerHTML = `<b>${esc(fileName)}</b>: ${table.rows.length.toLocaleString("en-US")} loans. Check the columns below.`;
+ $("cols").innerHTML = ROLES.map(([k, lab]) => `<label>${lab}<select data-role="${k}"><option value="">${k === "balance" ? "(choose)" : "(not in the file)"}</option>${table.fields.map(f => `<option${roles[k] === f ? " selected" : ""}>${esc(f)}</option>`).join("")}</select></label>`).join("");
+ $("cols").querySelectorAll("select").forEach(s => s.addEventListener("change", () => { roles[s.dataset.role] = s.value || undefined; }));
+ $("setupErr").textContent = "";
+}
+$("kind").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+ rho = +b.dataset.rho; $("kind").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+}));
+
+function readBook() {
+ if (!roles.balance) throw new Error("Choose the column with the amount owed.");
+ const e = [], pd = [], lgd = [], names = [];
+ let pdMissing = 0, lgdMissing = 0, skipped = 0;
+ for (const r of table.rows) {
+  const b = num(r[roles.balance]);
+  if (!(b > 0)) { skipped++; continue; }
+  let p = roles.pd ? num(r[roles.pd]) : NaN; if (p > 1) p /= 100;
+  let l = roles.lgd ? num(r[roles.lgd]) : NaN; if (l > 1) l /= 100;
+  if (!(p > 0 && p < 1)) { p = 0.03; pdMissing++; }
+  if (!(l > 0 && l <= 1)) { l = 0.45; lgdMissing++; }
+  e.push(b); pd.push(Math.min(Math.max(p, 1e-5), 0.999)); lgd.push(l); names.push(roles.name ? r[roles.name] : "");
+ }
+ if (e.length < 20) throw new Error("Fewer than 20 loans with a positive balance. Is that the right column?");
+ return { exposure: e, pd, lgd, names, pdMissing, lgdMissing, skipped };
+}
+
+document.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => { guess = +b.dataset.g; run(); }));
+
+function run() {
+ let book;
+ try { book = readBook(); } catch (err) { $("setupErr").textContent = err.message; return; }
+ $("working").hidden = false; $("setupErr").textContent = "";
+ const steps = [["thin", "textbook model"], ["t", "bunched defaults"]], out = {};
+ let i = 0;
+ const next = () => {
+  if (i === steps.length) { $("working").hidden = true; R = { book, rho, ...out }; render(); return; }
+  const [model, lab] = steps[i];
+  $("workMsg").textContent = `Simulating ${YEARS.toLocaleString("en-US")} years (${lab})…`;
+  $("barFill").style.width = (50 * i) + "%";
+  setTimeout(() => {
+   const s = simulate(book, { model, nu: NU, rho, years: YEARS, seed: 20270101 + i, individual: INDIVIDUAL });
+   out[model] = summarize(s.loss, s.lossTop); i++; next();
+  }, 30);
+ };
+ next();
+}
+
+// ---------------------------------------------------------------- the answer
+function render() {
+ const { book, thin, t } = R, c = concentration(book.exposure);
+ const el = book.exposure.reduce((s, x, i) => s + x * book.pd[i] * book.lgd[i], 0) / c.total;
+ $("setup").hidden = true; $("result").hidden = false;
+ $("resHead").textContent = `${fileName}: ${c.n.toLocaleString("en-US")} loans, ${money(c.total)} owed in total.`;
+ const r100 = t.q99 / t.mean;
+ $("answer").textContent = `Your average year costs ${p1(thin.mean)} of the book. A 1-in-100 year costs ${p1(thin.q99)} to ${p1(t.q99)}.`;
+ $("answerSub").textContent = `That is ${times(thin.q99 / thin.mean)} to ${times(r100)} the average. The average is what you lose in a typical year of the long run; it is not what to plan for.`;
+ const rows = [["Average year", thin.mean, t.mean], ["1 year in 10", thin.q90, t.q90], ["1 year in 100", thin.q99, t.q99], ["1 year in 1,000", thin.q999, t.q999]];
+ const mx = Math.max(...rows.map(r => r[2]), ...rows.map(r => r[1]));
+ $("bars").innerHTML = rows.map(([lab, a, b]) => `<div class="brow"><span>${lab}</span><div>` +
+   `<div class="btrack"><div class="bfill thin" style="width:${(80 * a / mx).toFixed(1)}%"></div><span class="bval" style="left:${(80 * a / mx).toFixed(1)}%">${p1(a)}</span></div>` +
+   `<div class="btrack"><div class="bfill fat" style="width:${(80 * b / mx).toFixed(1)}%"></div><span class="bval" style="left:${(80 * b / mx).toFixed(1)}%">${p1(b)}</span></div></div></div>`).join("");
+
+ const means = [];
+ means.push(`In most years you will lose less than the average (${p1(thin.shareBelowMean)} to ${p1(t.shareBelowMean)} of years). That's why a few calm years make a book look safer than it is.`);
+ means.push(`A 1-in-100 year would take about ${money(thin.q99 * c.total)} to ${money(t.q99 * c.total)} out of this book, against ${money(thin.mean * c.total)} in an average year.`);
+ if (c.top10 > 0.1) means.push(`Your 10 largest loans are ${p1(c.top10)} of everything you're owed, and about ${p1(t.top10ShareOfBadYear)} of the loss in the worst years. Your book behaves like ${Math.round(c.effective)} equal-sized loans, not ${c.n.toLocaleString("en-US")}.`);
+ else means.push(`No single borrower dominates: your 10 largest loans are ${p1(c.top10)} of the book, and the book behaves like about ${Math.round(c.effective).toLocaleString("en-US")} equal-sized loans. Here the danger is many borrowers struggling at once, not one big default.`);
+ means.push(`Whether the bad year is closer to ${p1(thin.q99)} or ${p1(t.q99)} depends on how much your borrowers struggle together. Ten years of your own history can't settle that: a bank would need well over a century of data to tell the two apart.`);
+ $("means").innerHTML = means.map(m => `<li>${esc(m)}</li>`).join("");
+
+ const todo = [];
+ todo.push(`Plan for the bad year, not the average: keep enough capital or reserves to absorb about ${p1(t.q99)} of the book (${money(t.q99 * c.total)}), not ${p1(thin.mean)}.`);
+ todo.push(`Price each loan for the capital it ties up, not just its expected loss. A loan priced to cover the average loss alone earns nothing for the bad year.`);
+ if (c.top1 > 0.05 || c.top10 > 0.25) todo.push(`Set a limit per borrower. Your largest loan is ${p1(c.top1)} of the book. Bank rules cap one borrower at 15 to 25% of the bank's capital (US national banks: 15%, plus 10% more if fully secured; the Basel large-exposure limit: 25% of Tier 1). With capital near a tenth of the book, that is roughly 1.5 to 2.5% of the book.`);
+ todo.push(`Judge your models by their worst years, not their average error. A model that is right on average can be badly wrong exactly when it matters.`);
+ $("todo").innerHTML = todo.map(m => `<li>${esc(m)}</li>`).join("");
+
+ const ask = [
+  "Which of our borrowers depend on the same thing: an industry, a town, a buyer, a supplier, a currency? Those default together.",
+  "What was our worst year, and what caused it? Would the same thing hit us harder now?",
+  c.top10 > 0.1 ? "What happens to us if our largest borrower stops paying tomorrow? And the largest three?" : "If a third of our borrowers had a bad month at the same time, how many would still pay?",
+  "Are our default probabilities from calm years only? When were they last checked against a bad year?"
+ ];
+ $("ask").innerHTML = ask.map(m => `<li>${esc(m)}</li>`).join("");
+
+ const lo = thin.q99 / thin.mean, hi = r100;
+ $("guess").textContent = guess === 0 ? `You weren't sure. The answer here: a 1-in-100 year is ${times(lo)} to ${times(hi)} your average year.`
+  : (guess >= lo * 0.8 && guess <= hi * 1.25) ? `You guessed about ${guess} times, and the model says ${times(lo)} to ${times(hi)}. Close: your sense of the bad year matches the numbers.`
+  : guess < lo ? `You guessed about ${guess} times, but the model says ${times(lo)} to ${times(hi)}. The bad year is worse than it feels, a common gap when the recent past was calm.`
+  : `You guessed ${guess} times or more, and the model says ${times(lo)} to ${times(hi)}. You may know something the file doesn't (a shared risk among your borrowers). Keep it in mind; a fatter guess is the safer one.`;
+
+ const notes = [];
+ if (book.pdMissing) notes.push(`${book.pdMissing.toLocaleString("en-US")} loans had no default probability, so I used 3% a year for them.`);
+ if (book.lgdMissing) notes.push(`${book.lgdMissing.toLocaleString("en-US")} loans had no loss given default, so I used 45% (a common assumption for loans without strong collateral).`);
+ if (book.skipped) notes.push(`${book.skipped.toLocaleString("en-US")} rows had no positive balance and were skipped.`);
+ notes.push(`The numbers are only as good as the default probabilities in your file, and "how much borrowers struggle together" is set by the loan type you chose, not measured. The range between the two models is the honest answer; the true bad year could be outside it.`);
+ $("sure").textContent = notes.join(" ");
+
+ const tr = (lab, a, b) => `<tr><td>${lab}</td><td>${a}</td><td>${b}</td></tr>`;
+ $("tech").innerHTML = `<tr><th></th><th>Textbook (Vasicek)</th><th>Bunched defaults (t, ν = ${NU})</th></tr>` +
+  tr("Average yearly loss (simulated)", p2(thin.mean), p2(t.mean)) + tr("Expected loss from the file (Σ balance × PD × LGD)", p2(el), p2(el)) +
+  tr("Median year", p2(thin.median), p2(t.median)) + tr("1-in-100 year (99% VaR)", p2(thin.q99), p2(t.q99)) +
+  tr("1-in-1,000 year (99.9% VaR, the Basel level)", p2(thin.q999), p2(t.q999)) + tr("Average of the years beyond it (expected shortfall)", p2(thin.es999), p2(t.es999)) +
+  tr("Share of years below the average", p1(thin.shareBelowMean), p1(t.shareBelowMean)) +
+  tr("Top 10 loans' share of the worst years' loss", p1(thin.top10ShareOfBadYear), p1(t.top10ShareOfBadYear)) +
+  tr("Asset correlation ρ (from loan type)", rho, rho) + tr("Effective number of equal loans (1 / HHI)", Math.round(c.effective).toLocaleString("en-US"), "") +
+  tr("Largest loan / top 10 loans, share of book", `${p1(c.top1)} / ${p1(c.top10)}`, "");
+}
+
+function summaryText() {
+ const lines = [`Can I trust the average loss? ${$("resHead").textContent}`, "", $("answer").textContent, $("answerSub").textContent, "", "What this means:"];
+ document.querySelectorAll("#means li").forEach(li => lines.push("- " + li.textContent));
+ lines.push("", "What to do:"); document.querySelectorAll("#todo li").forEach(li => lines.push("- " + li.textContent));
+ lines.push("", "Questions for the credit team:"); document.querySelectorAll("#ask li").forEach(li => lines.push("- " + li.textContent));
+ const d = $("diff").value.trim(); if (d) lines.push("", "What I'll do differently: " + d);
+ lines.push("", "Simulated with a one-factor credit model, textbook and fat-tailed versions. " + location.href.split("#")[0]);
+ return lines.join("\n");
+}
+
+$("pick").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", e => loadFile(e.target.files[0]));
+$("exSmall").addEventListener("click", () => useTable(example("small"), ["loan_id", "balance", "pd", "lgd"], "Example: 2,000 small business loans (made up)"));
+$("exBig").addEventListener("click", () => useTable(example("big"), ["loan_id", "balance", "pd", "lgd"], "Example: 300 loans with a few big clients (made up)"));
+$("again").addEventListener("click", () => { $("result").hidden = true; $("start").hidden = false; $("file").value = ""; guess = null; });
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(summaryText()); $("copyMsg").textContent = "Copied. Paste it into an email or message."; } catch { $("copyMsg").textContent = "Couldn't copy here. Select the text on the page instead."; } });
+}
+</script>
+</body>
+</html>

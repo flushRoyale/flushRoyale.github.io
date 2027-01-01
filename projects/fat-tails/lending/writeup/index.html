@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I trust the average loss? (Part 2 write-up)</title>
+<meta name="claude:search" content="A research write-up about fat tails in lending: the same average loan loss can hide very different bad years. Simulated loan books, backtests, concentration, a small-business borrower's cash reserve, pricing and capital, and a re-examination of a credit-and-growth study with fat-tail tools. Set like an academic paper on a white page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e9ec);--mut:light-dark(#555b66,#a3a8b2);--line:light-dark(#e4e5e8,#2a2f38);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#7cb7f0);--soft:light-dark(#f7f7f8,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) 20px 80px}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.1;margin:0 0 14px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:44px 0 10px;font-weight:700}
+h3{font-size:19px;margin:28px 0 6px;font-weight:700}
+p,li{max-width:70ch}
+a{color:var(--blue)}
+.byline{color:var(--mut);margin:0 0 6px}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0 8px;font-family:system-ui,sans-serif;font-size:15px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.nav{display:flex;gap:6px 14px;overflow-x:auto;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;margin:18px 0 8px;font:14px system-ui,sans-serif}
+.nav a{flex:none;min-height:36px;display:inline-flex;align-items:center;color:var(--mut);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+h2#abstract{font-size:15px;letter-spacing:0;color:var(--red);margin-top:24px;font-family:system-ui,sans-serif}
+h2#abstract + p{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:none}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:system-ui,sans-serif;font-size:13px;color:var(--mut);border-bottom:2px solid var(--ink)}
+figure{margin:22px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+code{font-size:.9em;overflow-wrap:anywhere}
+strong{font-weight:700}
+ol li,ul li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Can I trust the average loss? Fat tails in lending</h1>
+<p class="byline">Jhon Castro (working draft, Part 2) · January 2027</p>
+<div class="links"><a href="../">Try the lender tool</a><a href="../../paper/">Part 1 paper</a><a href="paper.pdf">PDF</a><a href="part2_lending.md">Markdown source</a></div>
+<nav class="nav" aria-label="Sections"><a href="#abstract">Abstract</a><a href="#1-the-question">1. The question</a><a href="#2-two-models-with-the-same-average">2. Two models with the same average</a><a href="#3-can-the-data-tell-the-difference">3. Can the data tell the difference?</a><a href="#4-concentration">4. Concentration</a><a href="#5-the-small-business-borrower">5. The small-business borrower</a><a href="#6-pricing-and-capital">6. Pricing and capital</a><a href="#7-capital-as-a-bankroll">7. Capital as a bankroll</a><a href="#8-re-examining-my-credit-growth-study">8. Re-examining my credit-growth study</a><a href="#9-what-this-does-not-show">9. What this does not show</a><a href="#10-the-tool">10. The tool</a><a href="#ai-use">AI use</a><a href="#data-and-code">Data and code</a><a href="#references">References</a></nav>
+<h2 id="abstract">Abstract</h2>
+<p>A loan book's average yearly loss is the number everyone quotes, and the least useful one for
+staying in business. This note applies the ideas of Part 1 (averages fail quietly when a few
+observations dominate) to lending. With a standard one-factor credit model and a fat-tailed
+version that keeps the same default probabilities and correlation, it shows that the same
+average loss of 1.35% a year is compatible with a 1-in-1,000 year of 8.8% or of 15.5%; that a
+capital model set for the thin case would need 167 years of backtests to be caught 80% of the
+time; that pricing for the thin case halves the real return on risk capital; and that a small
+business with a comfortable average debt-service coverage empties a two-month cash reserve 55
+times more often when its bad months are rare shocks instead of ordinary noise. A last section
+re-examines my own credit-growth study with fat-tail tools: its one significant coefficient
+loses significance once inference is done the way seven clusters require. All credit results
+are simulated; the growth section uses public World Bank data.</p>
+<h2 id="1-the-question">1. The question</h2>
+<p>Part 1 asked a shop owner whether they could trust their average sale. A lender has the same
+question about losses, with higher stakes: the average loss is paid for by pricing, but the
+bank survives or fails in its worst year. Basel capital rules size a bank's equity for a
+1-in-1,000 year using the one-factor Gaussian model of Vasicek. That model has thin tails in
+one specific sense: borrowers default together only through one shared normal factor. If in
+some years everyone is shaken at once, the same average comes with a much worse bad year.</p>
+<h2 id="2-two-models-with-the-same-average">2. Two models with the same average</h2>
+<p>Each borrower's yearly "health" is a shared part (the economy) plus its own part; it defaults
+when health falls below the level that matches its default probability (PD). The <strong>textbook
+model</strong> (Vasicek) uses normal shocks. The <strong>fat-tailed model</strong> (a t copula) multiplies health by
+a shared "nervousness" factor: every borrower still defaults with the same PD, and the
+correlation is unchanged, so the average loss is identical. Only the clustering of defaults in
+bad years differs. ν sets how fat the tail is: lower ν, more clustering. The base book is a
+plain commercial book: PD 3%, loss given default (LGD) 45%, asset correlation 0.12, so the
+expected loss is 1.35% a year. Each model is simulated for 2,000,000 years.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Textbook (Vasicek)</th>
+<th>t copula, ν = 10</th>
+<th>t copula, ν = 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average yearly loss</td>
+<td>1.35%</td>
+<td>1.35%</td>
+<td>1.35%</td>
+</tr>
+<tr>
+<td>Median year</td>
+<td>1.01%</td>
+<td>0.64%</td>
+<td>0.24%</td>
+</tr>
+<tr>
+<td>Years below the average</td>
+<td>63%</td>
+<td>69%</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>1-in-100 year</td>
+<td>5.7%</td>
+<td>9.3%</td>
+<td>13.4%</td>
+</tr>
+<tr>
+<td>1-in-1,000 year (Basel level)</td>
+<td>8.8%</td>
+<td>15.5%</td>
+<td>22.0%</td>
+</tr>
+<tr>
+<td>1-in-1,000 year ÷ average</td>
+<td>6.5×</td>
+<td>11.5×</td>
+<td>16.3×</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/lending_01_loss_tail.png" alt="Chance that a year's loss is worse than each level. Same average, very different bad years. Simulated."><figcaption>Figure 1. Chance that a year's loss is worse than each level. Same average, very different bad years. Simulated.</figcaption></figure>
+<p>Two things happen at once. The bad year gets worse, and the typical year gets <em>better</em>: with
+ν = 4, three years in four lose less than the average. A fat-tailed book looks calmer most of
+the time, which is exactly what makes it dangerous. How much worse the bad year gets depends on
+ν: 1.2× the Vasicek figure at ν = 50, 1.8× at ν = 10, 2.5× at ν = 4. ν = 10 is used as the
+headline because it is a moderate choice; the range is the honest result.</p>
+<h2 id="3-can-the-data-tell-the-difference">3. Can the data tell the difference?</h2>
+<p><strong>Estimating the average.</strong> With ten years of history, the average loss of a ν = 10 book lands
+anywhere from 0.40 to 1.85 times the truth (90% of samples), against 0.61 to 1.50 for the
+textbook book, and it is below the truth 57% of the time. Taleb's κ puts it in one number: the
+yearly losses need 69 years (ν = 10) or 104 years (ν = 4) to estimate their average as well as
+30 years of a normal variable, against 46 for the textbook model.</p>
+<p><strong>Telling models apart.</strong> Suppose a bank holds capital for its textbook 1-in-100 year, but the
+world is the ν = 10 one. Its "1-in-100" year then comes four times as often. The standard
+backtest (Kupiec's test at 5%) catches the wrong model with 6% probability after 10 years and
+34% after 30; it first reaches 80% after 167 years. With ν = 4 it takes 65 years.</p>
+<figure><img src="figures/lending_03_backtest_power.png" alt="Chance that the standard backtest rejects a thin-tailed capital model when losses are fat-tailed. Simulated."><figcaption>Figure 2. Chance that the standard backtest rejects a thin-tailed capital model when losses are fat-tailed. Simulated.</figcaption></figure>
+<p>A capital model can therefore be wrong in the direction that matters and pass every test a
+career's worth of data can give it. The choice between the two models is a judgment about the
+world, not something the bank's own history can settle.</p>
+<h2 id="4-concentration">4. Concentration</h2>
+<p>Real books mix many small loans with a few large ones. Keeping the total, the PD and the
+correlation fixed, 1,000 loans are sized equally or along a Pareto curve (a "typical" book,
+with sizes at evenly spaced quantiles).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Loan sizes</th>
+<th>Behaves like N equal loans</th>
+<th>Top 10 loans' share</th>
+<th>1-in-1,000 year, textbook</th>
+<th>t, ν = 10</th>
+<th>Top 10's share of the worst years' loss (textbook)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equal</td>
+<td>1,000</td>
+<td>1%</td>
+<td>8.7%</td>
+<td>15.4%</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>Pareto α = 2.5</td>
+<td>661</td>
+<td>6%</td>
+<td>8.8%</td>
+<td>15.8%</td>
+<td>7%</td>
+</tr>
+<tr>
+<td>Pareto α = 1.5</td>
+<td>158</td>
+<td>18%</td>
+<td>9.6%</td>
+<td>16.3%</td>
+<td>29%</td>
+</tr>
+<tr>
+<td>Pareto α = 1.1</td>
+<td>28</td>
+<td>38%</td>
+<td>13.6%</td>
+<td>18.6%</td>
+<td>70%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Moderate concentration barely moves the bad year; the clustering of defaults moves it far more.
+Only when a few names are a large part of the book (α near 1) do they drive the worst years:
+the ten largest loans are 38% of the exposure and 70% of the loss in the worst 0.1% of years.
+Luck matters as well: 1,000 random books drawn with the <em>same</em> policy (Pareto α = 1.5) range
+from 17 to 362 "effective" borrowers (5th to 95th percentile). Two lenders with identical rules
+can end up with very different concentration.</p>
+<h2 id="5-the-small-business-borrower">5. The small-business borrower</h2>
+<p>A shop with average sales of 10,000 a month, a 30% margin and 1,000 of fixed costs is lent an
+amount whose monthly payment it covers 1.5 times on average (DSCR 1.5). The standard stress test,
+sales 20% lower, still gives a DSCR of 1.05: approved. Sales are then simulated in two worlds
+with the same average and the same month-to-month volatility (20%): ordinary noise, or calmer
+months plus rare shock months (2% of months, sales down 50 to 95%: a road blockade, a supplier
+failure, an illness).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Over a 5-year loan</th>
+<th>Ordinary noise</th>
+<th>Rare shocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Months with DSCR below 1</td>
+<td>13%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Months with sales below half the average</td>
+<td>0.6%</td>
+<td>2.1%</td>
+</tr>
+<tr>
+<td>Worst month's DSCR (median loan)</td>
+<td>0.48</td>
+<td>−0.04</td>
+</tr>
+<tr>
+<td>A 1-payment cash reserve runs out</td>
+<td>8%</td>
+<td>55%</td>
+</tr>
+<tr>
+<td>A 2-payment reserve runs out</td>
+<td>0.06%</td>
+<td>3.3%</td>
+</tr>
+<tr>
+<td>A 3-payment reserve runs out</td>
+<td>0.00%</td>
+<td>0.25%</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/lending_05_borrower_reserve.png" alt="Chance that a cash reserve runs out during a 5-year loan. Same average and volatility. Simulated."><figcaption>Figure 3. Chance that a cash reserve runs out during a 5-year loan. Same average and volatility. Simulated.</figcaption></figure>
+<p>The shock world has <em>fewer</em> bad months, and the stress test gives the same answer in both
+worlds because it only uses the average. What differs is the depth of the worst month, and
+that is what empties a reserve. A lender who asks "what is the worst month this business has
+had, and what caused it?" learns more than one who asks for the average coverage.</p>
+<h2 id="6-pricing-and-capital">6. Pricing and capital</h2>
+<p>Price a loan as expected loss plus a 12% return on the capital held for the 1-in-1,000 year.
+Priced with the textbook model, the spread is 224 basis points. If the world is the ν = 10 one,
+the capital the tail really needs is 14.1% of the loan instead of 7.4%, the fair spread is
+304 bps, and the realized return on that capital is 6.3% instead of 12%. With ν = 4 the gap is
+159 bps and the return 4.3%. Pricing for thin tails is a hidden subsidy to borrowers, paid by
+the lender in the year it can least afford it.</p>
+<h2 id="7-capital-as-a-bankroll">7. Capital as a bankroll</h2>
+<p>A bank's equity is a bankroll: profits rebuild it, a bad enough year ends it for good. In a
+stylized bank whose assets are all this loan book, earning 1.2% of assets over the average
+loss and paying out anything above its target equity, the chance of ruin within 30 years is:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Equity, % of assets</th>
+<th>Textbook</th>
+<th>t, ν = 10</th>
+<th>t, ν = 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6%</td>
+<td>5.7%</td>
+<td>40%</td>
+<td>67%</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>0.5%</td>
+<td>15%</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>12%</td>
+<td>0.15%</td>
+<td>8.6%</td>
+<td>30%</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/lending_06_ruin.png" alt="Share of banks ruined within 30 years, by equity. Simulated."><figcaption>Figure 4. Share of banks ruined within 30 years, by equity. Simulated.</figcaption></figure>
+<p>The thin-tailed numbers say 10% equity is plenty; the fat-tailed ones say it is not. This is
+the same lesson as a poker bankroll: ruin is permanent, so the size of the bankroll should be
+set by the tail, not by the average win rate. The model is deliberately simple (independent
+years, a single book, no management reaction) and the levels should not be read as a forecast
+for any real bank; the gap between the columns is the point.</p>
+<h2 id="8-re-examining-my-credit-growth-study">8. Re-examining my credit-growth study</h2>
+<p>My earlier study (github.com/flushRoyale/credit-growth-latam) regressed GDP-per-capita growth
+on the yearly change in private credit / GDP for the USA and six Latin American economies,
+1990–2023 (217 country-years). Its answer: no detectable effect in Latin America; the one
+significant coefficient was for the USA in the two-way fixed-effects model (+0.073,
+cluster-robust p &lt; 0.001), and it fell to +0.053 without 2020–22. The published coefficients
+are reproduced exactly here.</p>
+<p><strong>Are the variables fat-tailed?</strong> Growth is Mediocristan (0 of 6 signals, α ≈ 5.3). The credit
+change is Extremistan with infinite variance (5 of 6 signals, α ≈ 1.2): a handful of years
+(Brazil 1990–94 in hyperinflation, the USA in 2020–22) dominate it. Least squares leans hardest
+on exactly those points.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check (USA effect, two-way FE)</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Published OLS</td>
+<td>+0.073</td>
+</tr>
+<tr>
+<td>Median regression (least absolute deviations)</td>
+<td>+0.058</td>
+</tr>
+<tr>
+<td>OLS without the 10 most extreme credit swings</td>
+<td>+0.019</td>
+</tr>
+<tr>
+<td>OLS without 2020–22</td>
+<td>+0.053</td>
+</tr>
+<tr>
+<td>Median regression without 2020–22</td>
+<td>+0.023</td>
+</tr>
+<tr>
+<td>Leaving out one Latin American country at a time</td>
+<td>+0.066 to +0.078</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/lending_07_credit_growth.png" alt="The USA coefficient across checks. World Bank WDI."><figcaption>Figure 5. The USA coefficient across checks. World Bank WDI.</figcaption></figure>
+<p><strong>Inference with seven countries.</strong> Cluster-robust standard errors assume many clusters; seven
+is far too few, as the original study already warned. A wild cluster bootstrap with Webb
+weights, designed for few clusters, gives p = 0.24 for the USA coefficient (0.33 without
+2020–22), and p = 0.49 for the Latin American one. The sign of the USA estimate is stable, but
+its significance is not: the honest summary of the study becomes "no detectable effect
+anywhere", which is stronger support for its original conclusion than the study itself gave.</p>
+<h2 id="9-what-this-does-not-show">9. What this does not show</h2>
+<ul>
+<li>The credit results are simulations. They show what the <em>same average</em> can hide, not what
+  any real portfolio's tail is. Fitting ν to real loss data (for example US bank charge-off
+  rates) is the obvious next step and needs decades of data, which is itself the point of §3.</li>
+<li>The t copula is one way to fatten the tail. Random loss given default that rises in bad years,
+  or default probabilities that drift with the cycle, would add to it.</li>
+<li>The ruin model treats years as independent and ignores management reacting to losses.</li>
+<li>The borrower example has one made-up shop; its shock rate (2% of months) is an assumption.</li>
+</ul>
+<h2 id="10-the-tool">10. The tool</h2>
+<p>A browser page, <em>Can I trust the average loss?</em>, runs the same two models on a lender's own loan
+list (balance, and optionally PD and LGD per loan). It shows the average, 1-in-10, 1-in-100 and
+1-in-1,000 years under both models, the concentration in the largest borrowers, what to do and
+what to ask the credit team, in plain English. Its engine is a port of the Python model and is
+checked against it in the test suite (same quantiles to sampling error, same t quantiles to
+eight decimals). The file never leaves the browser.</p>
+<h2 id="ai-use">AI use</h2>
+<p>The code and this draft were developed with an AI coding assistant (Claude Code). The author is
+responsible for the content.</p>
+<h2 id="data-and-code">Data and code</h2>
+<p>Everything is on the <code>part2-lending</code> branch of <a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails">https://github.com/flushRoyale/statistical-consequences-of-fat-tails</a>
+(<a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails/tree/part2-lending">https://github.com/flushRoyale/statistical-consequences-of-fat-tails/tree/part2-lending</a>: <code>lending/</code>, <code>experiments/run_lending.py</code>, <code>tests/test_lending.py</code>, <code>web/lending/</code>). Simulations
+are seeded (seed 20270101). World Bank World Development Indicators, CC BY 4.0.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>N. N. Taleb. <em>Statistical Consequences of Fat Tails</em>. STEM Academic Press, 2020. arXiv:2001.10488.</li>
+<li>O. Vasicek. The distribution of loan portfolio value. <em>Risk</em> 15(12):160–162, 2002.</li>
+<li>R. Frey, A. J. McNeil and M. Nyfeler. Copulas and credit models. <em>Risk</em> 14(10):111–114, 2001.</li>
+<li>Basel Committee on Banking Supervision. <em>An Explanatory Note on the Basel II IRB Risk Weight Functions</em>, 2005.</li>
+<li>P. H. Kupiec. Techniques for verifying the accuracy of risk measurement models. <em>Journal of Derivatives</em> 3(2):73–84, 1995.</li>
+<li>M. D. Webb. Reworking wild bootstrap-based inference for clustered errors. <em>Canadian Journal of Economics</em> 56(3):839–858, 2023.</li>
+<li>A. C. Cameron, J. B. Gelbach and D. L. Miller. Bootstrap-based improvements for inference with clustered errors. <em>Review of Economics and Statistics</em> 90(3):414–427, 2008.</li>
+</ol>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.querySelector("main"),{delimiters:[{left:"\(",right:"\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>
