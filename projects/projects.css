@@ -19,8 +19,8 @@ img { max-width: 100%; height: auto; display: block; }
 .pad { padding-left: max(6vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(6vw, 16px, env(safe-area-inset-right, 0px)); }
 
 /* top navigation */
-.top { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; background: var(--red); color: #fff; font: 600 15px "Public Sans", sans-serif; }
-.top a { text-decoration: none; }
+.top { display: flex; gap: 4px 20px; align-items: center; flex-wrap: wrap; padding-top: 2px; padding-bottom: 2px; background: var(--red); color: #fff; font: 600 15px "Public Sans", sans-serif; }
+.top a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }  /* 44px tap targets */
 .top a:hover { text-decoration: underline; }
 .top .me { margin-right: auto; font: 800 18px "Archivo", sans-serif; }
 
@@ -35,6 +35,11 @@ img { max-width: 100%; height: auto; display: block; }
 .btn.solid { background: #fff; color: var(--red); }
 .btn:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .hero svg { width: 100%; }
+/* the black swan made of smaller black swans (same as the GitHub profile header) */
+#swan .ghost { fill: #000; opacity: .16; }
+#swan .b { fill: #0b0b0b; opacity: 0; animation: swan 10s ease-in-out infinite; }
+@keyframes swan { 0% { opacity: 0 } 6%, 78% { opacity: 1 } 90%, 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { #swan .b { animation: none; opacity: 1; } }
 
 /* big numbers */
 .big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
@@ -79,7 +84,9 @@ input[type=range] { width: 100%; accent-color: var(--red); height: 44px; }
 .art figure { margin: 0; }
 .art figcaption { color: #c9ccd2; font-size: 15px; margin-top: 10px; }
 
-footer { padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--mut); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 18px; }
+footer { padding-top: 16px; padding-bottom: 28px; font-size: 14px; color: var(--mut); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+figure > a:has(> img) { display: block; }   /* a linked image: full-size focus outline */
 
 svg text { font-family: "Public Sans", sans-serif; }
 @media (max-width: 760px) {

@@ -37,152 +37,132 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
-  /* ---------- tokens ---------- */
+  /* ---------- tokens (GitHub-like, light and dark) ---------- */
   :root {
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
     color-scheme: light;
-    --bg: #f7f8fa;
-    --ink: #18212b;
-    --muted: #566170;
-    --rule: #d3d9e0;
-    --rule-soft: #e4e8ed;
-    --study: #38598b;
-    --work: #217a62;
-    --window: #c98f00;
-    --window-fill: rgba(214, 154, 0, 0.16);
-    --today: #c23b2e;
-    --link: #1d4f9c;
-    --focus: #1d4f9c;
-    --serif: "STIX Two Text", "Times New Roman", Georgia, serif;
-    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --bg: #ffffff; --ink: #1f2328; --muted: #59636e; --rule: #d1d9e0; --rule-soft: #e5e9ee; --soft: #f6f8fa;
+    --link: #0969da; --focus: #0969da; --brand: #c8102e; --banner: #c8102e;
+    --study: #38598b; --work: #1a7f64; --window: #c98f00; --window-fill: rgba(214, 154, 0, 0.16); --today: #c23b2e;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg: #10161d;
-      --ink: #e7ebf0;
-      --muted: #9aa6b4;
-      --rule: #2c3643;
-      --rule-soft: #222b36;
-      --study: #7ea2d8;
-      --work: #4fbf9f;
-      --window: #e8b030;
-      --window-fill: rgba(232, 176, 48, 0.16);
-      --today: #ff8070;
-      --link: #8fb4ee;
-      --focus: #8fb4ee;
+      --bg: #0d1117; --ink: #f0f6fc; --muted: #9198a1; --rule: #3d444d; --rule-soft: #262c34; --soft: #151b23;
+      --link: #4493f8; --focus: #4493f8; --brand: #ff6b7d;
+      --study: #7ea2d8; --work: #4fbf9f; --window: #e8b030; --window-fill: rgba(232, 176, 48, 0.16); --today: #ff8070;
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #10161d;
-    --ink: #e7ebf0;
-    --muted: #9aa6b4;
-    --rule: #2c3643;
-    --rule-soft: #222b36;
-    --study: #7ea2d8;
-    --work: #4fbf9f;
-    --window: #e8b030;
-    --window-fill: rgba(232, 176, 48, 0.16);
-    --today: #ff8070;
-    --link: #8fb4ee;
-    --focus: #8fb4ee;
+    --bg: #0d1117; --ink: #f0f6fc; --muted: #9198a1; --rule: #3d444d; --rule-soft: #262c34; --soft: #151b23;
+    --link: #4493f8; --focus: #4493f8; --brand: #ff6b7d;
+    --study: #7ea2d8; --work: #4fbf9f; --window: #e8b030; --window-fill: rgba(232, 176, 48, 0.16); --today: #ff8070;
   }
 
   /* ---------- base ---------- */
-  *, *::before, *::after { box-sizing: inherit; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1.125rem;
-    line-height: 1.62;
-    font-kerning: normal;
-    text-rendering: optimizeLegibility;
-  }
-  .page { width: min(100% - 2.5rem, 62rem); margin-inline: auto; padding-block: clamp(2rem, 6vw, 4.5rem) 4rem; }
-  a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+  .page { width: min(100% - 2rem, 1012px); margin-inline: auto; padding: 24px 0 48px; }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
   p { margin: 0; }
   [hidden] { display: none !important; }
+  h2.sh { font-size: 1.25rem; font-weight: 600; margin: 0 0 14px; }
+  .sh-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+  section { margin-top: 48px; scroll-margin-top: 16px; }
 
-  /* ---------- hero ---------- */
-  .hero h1 {
-    font-size: clamp(2.6rem, 7.2vw, 4.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.015em;
-    font-weight: 600;
-    margin: 0 0 0.6rem;
-  }
-  .hero .role { font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.3; }
-  .hero .ask { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
-  .hero .bio { max-width: 41rem; margin-top: 1.1rem; }
-  .hero .portrait { display: block; width: clamp(6.5rem, 16vw, 10.5rem); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover; margin: 0 0 1.2rem; box-shadow: 0 0 0 1px var(--rule); }
-  @media (min-width: 48rem) { .hero .portrait { float: right; margin: 0.3rem 0 1rem 2rem; } }
-  .hero .contact {
-    font-family: var(--sans);
-    font-size: 0.95rem;
-    margin-top: 1.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.75rem;
-  }
-  .hero .toc ul {
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0.9rem 0 0;
-    max-width: 41rem;
-    border-top: 1px solid var(--rule-soft);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.75rem;
-    font-family: var(--sans);
-    font-size: 0.95rem;
-  }
-  .hero .toc a { color: var(--ink); text-decoration-color: var(--rule); }
-  .hero .toc a:hover { text-decoration-color: currentColor; }
-  /* Projects: a red pill in the same row, in the red of the project pages it opens */
-  .hero .toc a.to-projects { background: #c8102e; color: #fff; text-decoration: none; font-weight: 600; padding: 0.15rem 0.8rem; border-radius: 999px; }
-  .hero .toc a.to-projects:hover { background: #a50d26; }
+  /* ---------- banner ---------- */
+  .banner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: center;
+    background: var(--banner); color: #fff; border-radius: 14px; padding: clamp(24px, 5vw, 44px) clamp(22px, 5vw, 48px); }
+  .banner h1 { font-size: clamp(2.5rem, 7.4vw, 4.5rem); line-height: 1; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .banner .tagline { font-size: clamp(1.15rem, 2.8vw, 1.65rem); font-weight: 700; line-height: 1.25; }
+  .banner .role { color: #ffe3e7; font-size: 1.05rem; margin-top: 6px; }
+  .banner .bio { color: #ffe3e7; max-width: 38rem; margin-top: 14px; }
+  .banner .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    border: 2px solid #fff; color: #fff; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .btn.solid { background: #fff; color: #c8102e; }
+  .banner a:focus-visible { outline-color: #fff; }
+  .portrait { width: clamp(120px, 19vw, 188px); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.92); }
+  @media (max-width: 40rem) { .banner { grid-template-columns: minmax(0, 1fr); } .portrait { order: -1; width: 112px; } }
 
-  figcaption { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); max-width: 44rem; line-height: 1.5; }
-  figcaption strong { color: var(--ink); font-weight: 600; }
+  .toc { margin-top: 14px; }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--rule);
+    border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 0.9rem; }
+  .toc a:hover { border-color: var(--muted); }
 
-  /* ---------- sections ---------- */
-  .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem 2.5rem; margin-top: 4rem; }
-  @media (min-width: 56rem) { .sec { grid-template-columns: 11rem minmax(0, 41rem); } }
-  .sec > h2 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; margin: 0.3rem 0 0; line-height: 1.4; }
-  .entry + .entry, .entry + #projects > .entry:first-child { margin-top: 1.7rem; }
-  #projects + .entry { margin-top: 1.7rem; }
-  .entry h3 + .plain { margin-top: 0.4rem; }
-  .entry h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; margin: 0; }
-  .entry .meta { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin: 0.15rem 0 0.4rem; }
-  .note { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin-top: 1.4rem; }
-  .plain { list-style: none; margin: 0; padding: 0; }
-  .plain li + li { margin-top: 0.55rem; }
-  .plain b { font-weight: 600; }
+  /* ---------- project cards ---------- */
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+  .pc { position: relative; display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 12px;
+    padding: 18px 20px 16px 26px; overflow: hidden; background: var(--bg); transition: border-color .15s; }
+  .pc::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--brand); }
+  .pc:hover { border-color: var(--muted); }
+  .pc-top { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 12px; align-items: start; }
+  .pc h3 { font-size: 1.15rem; line-height: 1.3; margin: 0; }
+  .pc-main { color: var(--ink); text-decoration: none; }
+  .pc-main::after { content: ""; position: absolute; inset: 0; }          /* the whole card is the link */
+  .pc:hover .pc-main { text-decoration: underline; }
+  .pc .n { font-size: 1.85rem; font-weight: 800; line-height: 1.1; color: var(--brand); margin-top: 10px; }
+  .pc .nl { font-size: 0.8rem; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+  .pc .d { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+  .pc-foot { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+    align-items: center; font-size: 0.85rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .lang i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .pc-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .pc-links a { position: relative; z-index: 1; font-weight: 600; display: inline-flex; align-items: center; min-height: 28px; }
+  .pc.more { justify-content: center; background: var(--soft); }
+  .pc.more .d { margin-top: 8px; }
+  @media (max-width: 30rem) { .pc-top { grid-template-columns: minmax(0, 1fr); } .pc .anim { display: none; } }
 
-  /* ---------- table 1 ---------- */
-  table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.45; }
-  caption { text-align: left; font-family: var(--sans); font-size: 0.875rem; color: var(--muted); padding-bottom: 0.6rem; }
-  thead th {
-    text-align: left; font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
-    padding: 0.5rem 1rem 0.5rem 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink);
+  /* the little animations (same as the GitHub profile cards) */
+  .anim { width: 132px; height: auto; color: var(--brand); overflow: visible; }
+  .anim .lbl { font: 11px var(--sans); fill: var(--muted); }
+  .anim .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 6s ease-in-out infinite; }
+  .anim .late { animation-delay: .6s; }
+  .anim .grow { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: grow 6s ease-out infinite; }
+  .anim .pop { animation: pop 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 1 } 50%, 85% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+  @keyframes grow { 0% { transform: scaleY(0) } 25%, 85% { transform: scaleY(1) } 100% { transform: scaleY(1); opacity: 0 } }
+  @keyframes pop { 0% { opacity: 0 } 10%, 85% { opacity: .8 } 100% { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) {
+    .anim * { animation: none !important; } .anim .draw { stroke-dashoffset: 0; } .anim .grow { transform: none; } .anim .pop { opacity: .8; }
   }
-  tbody th, tbody td { padding: 0.6rem 1rem 0.6rem 0; vertical-align: top; text-align: left; }
-  tbody th { font-weight: 600; width: 34%; }
-  tbody td { font-weight: 400; }
-  tbody tr:last-child > * { border-bottom: 2px solid var(--ink); }
-  @media (max-width: 40rem) { tbody th { width: 38%; } }
+
+  /* ---------- rows: experience, research, education ---------- */
+  .rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 12px; }
+  .rows > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4px 24px; padding: 16px 20px; }
+  .rows > li + li { border-top: 1px solid var(--rule); }
+  .rows .when { color: var(--muted); font-size: 0.875rem; padding-top: 2px; }
+  .rows h3 { font-size: 1rem; font-weight: 600; margin: 0; line-height: 1.4; }
+  .rows .org { color: var(--muted); font-weight: 400; }
+  .rows p { margin-top: 4px; }
+  @media (max-width: 40rem) { .rows > li { grid-template-columns: minmax(0, 1fr); } }
+  .plain { list-style: none; margin: 6px 0 0; padding: 0; }
+  .plain li + li { margin-top: 4px; }
+
+  /* ---------- skills ---------- */
+  .skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .skills li { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; font-size: 0.95rem; }
+  .skills b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .skills span { color: var(--muted); }
+
+  /* ---------- risk, contact, footer ---------- */
+  .risk { border-left: 4px solid var(--brand); padding: 4px 0 4px 20px; max-width: 46rem; }
+  .risk p + p { margin-top: 12px; }
+  .contact-box { border: 1px solid var(--rule); border-radius: 12px; padding: 20px; background: var(--soft); }
+  .contact-box .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn.line { border-color: var(--rule); color: var(--ink); }
+  .btn.line:hover { background: var(--bg); border-color: var(--muted); }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.8125rem; color: var(--muted); }
+  .note { font-size: 0.875rem; color: var(--muted); margin-top: 12px; }
 
   /* ---------- figure 2 and table 2: win rate with 95% intervals ---------- */
   .fig2 { margin: 2rem 0 0; }
@@ -250,176 +230,215 @@
   details > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
   .update-body p { margin-top: 0.8rem; }
 
-  .contact-line { max-width: 41rem; }
-  footer { margin-top: 4.5rem; font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <header class="hero">
+  <header class="banner">
+    <div>
+      <h1>Jhon Castro</h1>
+      <p class="tagline">Credit risk, measured in the tails.</p>
+      <p class="role">M.S. candidate in Applied Economics, University of San Francisco</p>
+      <p class="bio">I&rsquo;m from La Paz, Bolivia, where I worked as a microfinance credit officer and as an FP&amp;A intern at Kimberly-Clark; now I study applied economics at USF and build LLM chatbots that explain credit, interest and risk.</p>
+      <p class="btns">
+        <a class="btn solid" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">Email me</a>
+        <a class="btn" data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
+        <a class="btn" data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>
+      </p>
+    </div>
     <img class="portrait" src="assets/jhon-castro.jpg" width="600" height="600" alt="Jhon Castro, smiling, in a dark jacket against a dark grey background">
-    <h1>Jhon Castro</h1>
-    <p class="role">M.S. candidate in Applied Economics, University of San Francisco</p>
-    <p class="bio">I&rsquo;m from La Paz, Bolivia, where I worked as a microfinance credit officer and as an FP&amp;A intern at Kimberly-Clark; now I study applied economics at USF and build LLM chatbots that explain credit, interest and risk.</p>
-    <p class="contact">
-      <a data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>
-      <a data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
-      <a data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>
-    </p>
-    <nav class="toc" aria-label="On this page">
-      <ul>
-        <li id="toc-latest" hidden><a href="#latest">Latest</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a class="to-projects" href="projects/">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
   </header>
 
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#work">Projects</a></li>
+      <li id="toc-latest" hidden><a href="#latest">Latest</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
   <main>
 
-    <section class="sec" id="latest" hidden>
-      <h2>Latest</h2>
-      <div>
-        <ul class="updates" id="updates"></ul>
-        <details class="more" id="updates-more" hidden>
-          <summary id="updates-more-label">More updates</summary>
-          <ul class="updates" id="updates-older"></ul>
-        </details>
-      </div>
+    <section id="work" aria-labelledby="work-title">
+      <div class="sh-row"><h2 class="sh" id="work-title">Projects</h2><a href="projects/">Project pages with charts and results &rarr;</a></div>
+      <ul class="grid">
+        <li class="pc">
+          <div class="pc-top">
+            <div>
+              <h3><a class="pc-main" href="projects/perfil-credit-bolivia/">Perfil Credit Bolivia</a></h3>
+              <p class="n">1.98</p>
+              <p class="nl">debt-service coverage of the demo vendor</p>
+            </div>
+            <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><rect class="grow" style="animation-delay:0.00s" x="0" y="34" width="11" height="38" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.12s" x="17" y="20" width="11" height="52" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.24s" x="34" y="42" width="11" height="30" rx="2" fill="#8b949e"/><rect class="grow" style="animation-delay:0.36s" x="51" y="11" width="11" height="61" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.48s" x="68" y="25" width="11" height="47" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.60s" x="85" y="16" width="11" height="56" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.72s" x="102" y="48" width="11" height="24" rx="2" fill="#8b949e"/><rect class="grow" style="animation-delay:0.84s" x="119" y="14" width="11" height="58" rx="2" fill="currentColor"/><rect class="grow" style="animation-delay:0.96s" x="136" y="22" width="11" height="50" rx="2" fill="currentColor"/><line x1="-4" x2="154" y1="40" y2="40" stroke="#8b949e" stroke-dasharray="5 4" stroke-width="1.5"/><text x="154" y="34" text-anchor="end" class="lbl">policy</text></svg>
+          </div>
+          <p class="d">Consent-based underwriting for market vendors in El Alto, Bolivia. The vendor shares verified QR sales, costs and debts with one lender, with a PIN; the lender gets DSCR, debt-to-income, a &minus;20% stress test and a five-page credit memo.</p>
+          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span class="lang"><i style="background:#336790"></i>PostgreSQL</span></span><span class="pc-links"><a href="https://flushroyale.github.io/perfil-credit-bolivia/" rel="noopener">Demo</a><a href="https://github.com/flushRoyale/perfil-credit-bolivia" rel="noopener">Code</a></span></div>
+        </li>
+        <li class="pc">
+          <div class="pc-top">
+            <div>
+              <h3><a class="pc-main" href="projects/fat-tails/lending/">Can I trust the average loss?</a></h3>
+              <p class="n">167 years</p>
+              <p class="nl">of backtests before a thin-tailed capital model is caught (simulated)</p>
+            </div>
+            <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><path class="draw" d="M2.5,65.2 L5.1,63.3 L7.6,63.6 L10.2,62.7 L12.8,62.0 L15.3,62.8 L17.8,63.3 L20.4,61.2 L22.9,61.6 L25.5,62.0 L28.0,10.0 L30.6,14.4 L33.1,16.9 L35.7,20.1 L38.2,22.7 L40.8,25.4 L43.3,27.4 L45.9,28.2 L48.4,30.0 L51.0,31.2 L53.5,32.5 L56.1,34.0 L58.6,34.9 L61.2,35.9 L63.7,37.1 L66.3,38.2 L68.8,38.3 L71.4,39.2 L73.9,39.8 L76.5,39.8 L79.0,40.3 L81.6,39.8 L84.1,40.5 L86.7,40.8 L89.2,41.4 L91.8,40.7 L94.3,40.7 L96.9,41.3 L99.4,42.0 L102.0,42.5 L104.5,40.9 L107.1,41.4 L109.6,41.8 L112.2,35.2 L114.7,35.8 L117.3,36.4 L119.8,37.0 L122.4,37.5 L124.9,38.0 L127.5,37.8 L130.0,38.2 L132.6,37.9 L135.1,38.0 L137.7,32.8 L140.2,33.3 L142.8,33.9 L145.3,34.0 L147.9,33.0 L150.4,33.0 L153.0,33.5" stroke="currentColor" fill="none" stroke-width="2.5" pathLength="1"/>
+<text x="154" y="86" text-anchor="end" class="lbl">the average, as data arrive</text></svg>
+          </div>
+          <p class="d">The same average loan loss can hide very different bad years: loss tails, concentration, a small-business borrower and pricing, with a tool for lenders. Part 2 of my study of Taleb&rsquo;s <i>Statistical Consequences of Fat Tails</i>.</p>
+          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#e38c00"></i>SQL</span><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></span><span class="pc-links"><a href="projects/fat-tails/lending/">Tool</a><a href="projects/fat-tails/lending/writeup/">Write-up</a><a href="projects/fat-tails/">Part 1</a><a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails" rel="noopener">Code</a></span></div>
+        </li>
+        <li class="pc">
+          <div class="pc-top">
+            <div>
+              <h3><a class="pc-main" href="https://github.com/flushRoyale/credit-growth-latam">Does access to credit drive growth?</a></h3>
+              <p class="n">&asymp; 0</p>
+              <p class="nl">effect of credit expansion on growth in Latin America</p>
+            </div>
+            <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><circle class="pop" style="animation-delay:0.00s" cx="51.3" cy="56.9" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.08s" cx="14.6" cy="61.5" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.16s" cx="82.2" cy="41.8" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.24s" cx="78.1" cy="48.6" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.32s" cx="9.5" cy="40.1" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.40s" cx="17.2" cy="47.2" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.48s" cx="66.0" cy="48.3" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.56s" cx="36.6" cy="38.6" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.64s" cx="95.6" cy="62.4" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.72s" cx="61.9" cy="39.1" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.80s" cx="146.5" cy="71.5" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.88s" cx="46.3" cy="53.0" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:0.96s" cx="25.1" cy="53.9" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.04s" cx="123.2" cy="53.1" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.12s" cx="30.4" cy="27.6" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.20s" cx="58.4" cy="35.2" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.28s" cx="84.0" cy="49.5" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.36s" cx="34.1" cy="46.9" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.44s" cx="103.3" cy="34.1" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.52s" cx="89.5" cy="50.3" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.60s" cx="70.2" cy="37.3" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.68s" cx="106.1" cy="68.7" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.76s" cx="39.6" cy="29.7" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.84s" cx="131.8" cy="37.3" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:1.92s" cx="110.5" cy="35.7" r="3" fill="currentColor" opacity="0"/><circle class="pop" style="animation-delay:2.00s" cx="21.2" cy="83.1" r="3" fill="currentColor" opacity="0"/><line x1="0" x2="154" y1="45" y2="45" stroke="#8b949e" stroke-width="2"/><text x="154" y="86" text-anchor="end" class="lbl">effect ≈ 0</text></svg>
+          </div>
+          <p class="d">The US vs. six Latin American economies on World Bank data. Across seven specifications the effect in Latin America is indistinguishable from zero.</p>
+          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span></span><span class="pc-links"><a href="https://github.com/flushRoyale/credit-growth-latam" rel="noopener">Code</a></span></div>
+        </li>
+        <li class="pc">
+          <div class="pc-top">
+            <div>
+              <h3><a class="pc-main" href="projects/poker-variance-lab/">Signal or luck? Poker Variance Lab</a></h3>
+              <p class="n">500,000+</p>
+              <p class="nl">hands in the record tested</p>
+            </div>
+            <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><path d="M0,70 L156,7.4" stroke="#8b949e" stroke-dasharray="4 4" fill="none" stroke-width="1.5"/>
+<path class="draw" d="M0.0,70.0 L2.6,65.8 L5.2,67.8 L7.8,64.4 L10.4,57.1 L13.0,53.3 L15.6,41.8 L18.2,46.7 L20.8,45.1 L23.4,48.8 L26.0,53.0 L28.6,53.1 L31.2,50.6 L33.8,46.7 L36.4,42.3 L39.0,26.2 L41.6,19.4 L44.2,29.0 L46.8,26.6 L49.4,29.7 L52.0,32.1 L54.6,22.2 L57.2,22.7 L59.8,34.7 L62.4,31.5 L65.0,32.4 L67.6,39.2 L70.2,44.3 L72.8,47.4 L75.4,46.5 L78.0,48.3 L80.6,46.8 L83.2,33.4 L85.8,37.7 L88.4,42.1 L91.0,42.7 L93.6,34.3 L96.2,37.9 L98.8,27.2 L101.4,34.9 L104.0,40.8 L106.6,40.1 L109.2,44.8 L111.8,47.9 L114.4,43.8 L117.0,37.9 L119.6,36.1 L122.2,36.8 L124.8,26.8 L127.4,23.0 L130.0,23.5 L132.6,14.3 L135.2,19.3 L137.8,17.1 L140.4,11.6 L143.0,10.6 L145.6,13.4 L148.2,10.0 L150.8,12.6 L153.4,15.5" stroke="currentColor" fill="none" stroke-width="2.5" pathLength="1"/></svg>
+          </div>
+          <p class="d">What a poker win rate can and can&rsquo;t prove: confidence intervals, Monte Carlo drawdowns, risk of ruin, and a SQL analysis of the 10,000 public hands played by the poker AI Pluribus.</p>
+          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#e38c00"></i>SQL</span></span><span class="pc-links"><a href="https://github.com/flushRoyale/poker-variance-lab" rel="noopener">Code</a></span></div>
+        </li>
+        <li class="pc">
+          <div class="pc-top">
+            <div>
+              <h3><a class="pc-main" href="projects/beyond-refusal/">VPP value study (with a classmate)</a></h3>
+              <p class="n">110/110</p>
+              <p class="nl">rows where two separately built models agree</p>
+            </div>
+            <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><path class="draw" d="M0.0,45.0 L7.5,42.4 L15.0,38.1 L22.5,31.7 L30.0,24.5 L37.5,19.1 L45.0,18.0 L52.5,22.4 L60.0,31.1 L67.5,41.5 L75.0,50.6 L82.5,56.3 L90.0,58.7 L97.5,59.3 L105.0,59.9 L112.5,61.9 L120.0,64.6 L127.5,66.1 L135.0,64.2 L142.5,57.8 L150.0,47.6" stroke="currentColor" fill="none" stroke-width="5" opacity=".35" pathLength="1"/>
+<path class="draw late" d="M0.0,45.0 L7.5,42.4 L15.0,38.1 L22.5,31.7 L30.0,24.5 L37.5,19.1 L45.0,18.0 L52.5,22.4 L60.0,31.1 L67.5,41.5 L75.0,50.6 L82.5,56.3 L90.0,58.7 L97.5,59.3 L105.0,59.9 L112.5,61.9 L120.0,64.6 L127.5,66.1 L135.0,64.2 L142.5,57.8 L150.0,47.6" stroke="#8b949e" fill="none" stroke-width="1.8" stroke-dasharray="1" pathLength="1"/>
+<text x="150" y="86" text-anchor="end" class="lbl">R and Python: 110/110</text></svg>
+          </div>
+          <p class="d">Do virtual power plants create value for households? One model in R and one in Python, built separately, on real 2026 CAISO and NYISO prices.</p>
+          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#198CE7"></i>R</span></span><span class="pc-links"><a href="https://github.com/flushRoyale/vpp-value-study" rel="noopener">Code</a></span></div>
+        </li>
+        <li class="pc more">
+          <h3><a class="pc-main" href="projects/">All projects &rarr;</a></h3>
+          <p class="d">Also a live-poker trainer graded only by rules with a stated source, and fractal portraits after Francis Bacon drawn in code.</p>
+        </li>
+      </ul>
+      <p class="note" id="gh-soon">Python and R notebooks are moving to GitHub. The link will appear here.</p>
+      <p class="note" id="gh-live" hidden>More code and notebooks are on <a data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>.</p>
     </section>
 
-    <section class="sec" id="experience">
-      <h2>Experience</h2>
-      <div>
-        <article class="entry">
-          <h3>Research Assistant</h3>
-          <p class="meta">University of San Francisco, part-time, September 2026 to present</p>
-          <p>Develop and test LLM-based chatbots that explain financial concepts. Prototype with agentic coding workflows using Claude.</p>
-        </article>
-      <article class="entry">
-          <h3>Business Leadership Intern</h3>
-          <p class="meta">Piggly Wiggly, Wisconsin, November 2025 to March 2026</p>
-          <p>Led the bakery team, overseeing daily operations and inventory rotation.</p>
-        </article>
-      <article class="entry">
-          <h3>Credit Officer</h3>
-          <p class="meta">Motoky (family business), La Paz, Bolivia, 2022 to 2024</p>
-          <p>
-            Managed microfinance credit for clients financing work vehicles and handled the related vehicle sales.
-            Evaluated about 10 clients a week, helped decide who we could lend to, and closed 2 to 5 financed sales a month, depending on the season.
-          </p>
-        </article>
-      <article class="entry">
-          <h3>Finance FP&amp;A Intern</h3>
-          <p class="meta">Kimberly-Clark, Bolivia, November 2021 to February 2022</p>
-          <p>Supported planning and budgeting for Peru, Bolivia, and Argentina in Excel and updated the database and cost centers.</p>
-        </article>
-      </div>
+    <section id="latest" hidden>
+      <h2 class="sh">Latest</h2>
+      <ul class="updates" id="updates"></ul>
+      <details class="more" id="updates-more" hidden>
+        <summary id="updates-more-label">More updates</summary>
+        <ul class="updates" id="updates-older"></ul>
+      </details>
     </section>
 
-    <section class="sec" id="education">
-      <h2>Education</h2>
-      <div>
-        <article class="entry">
+    <section id="experience">
+      <h2 class="sh">Experience</h2>
+      <ol class="rows">
+        <li><p class="when">Sep 2026 &ndash; present</p><div>
+          <h3>Research Assistant <span class="org">&middot; University of San Francisco, part-time</span></h3>
+          <p>Develop and test LLM-based chatbots that explain financial concepts. Prototype with agentic coding workflows using Claude.</p></div></li>
+        <li><p class="when">Nov 2025 &ndash; Mar 2026</p><div>
+          <h3>Business Leadership Intern <span class="org">&middot; Piggly Wiggly, Wisconsin</span></h3>
+          <p>Led the bakery team, overseeing daily operations and inventory rotation.</p></div></li>
+        <li><p class="when">2022 &ndash; 2024</p><div>
+          <h3>Credit Officer <span class="org">&middot; Motoky (family business), La Paz, Bolivia</span></h3>
+          <p>Managed microfinance credit for clients financing work vehicles and handled the related vehicle sales. Evaluated about 10 clients a week, helped decide who we could lend to, and closed 2 to 5 financed sales a month, depending on the season.</p></div></li>
+        <li><p class="when">Nov 2021 &ndash; Feb 2022</p><div>
+          <h3>Finance FP&amp;A Intern <span class="org">&middot; Kimberly-Clark, Bolivia</span></h3>
+          <p>Supported planning and budgeting for Peru, Bolivia, and Argentina in Excel and updated the database and cost centers.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="research">
+      <h2 class="sh">Research</h2>
+      <ol class="rows">
+        <li><p class="when">Since Sep 2026 &middot; in progress</p><div>
+          <h3>LLM chatbots for financial literacy <span class="org">&middot; University of San Francisco</span></h3>
+          <p>The research question is how a large language model could affect the lives of microfinance entrepreneurs. I develop and test chatbots that explain financial concepts such as compound interest, credit, and risk to people from different socio-economic backgrounds, and I prototype with agentic coding tools, including Claude. The project is at an early stage and I have no results to report yet. I am preparing broader testing.</p></div></li>
+        <li><p class="when">2021</p><div>
+          <h3>Productivity in the textile industry and machine learning <span class="org">&middot; AI Saturdays La Paz (Saturdays.AI)</span></h3>
+          <p>Presented at the program&rsquo;s Demo Day on how machine learning can support better productivity decisions in the textile industry.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="education">
+      <h2 class="sh">Education</h2>
+      <ol class="rows">
+        <li><p class="when">Aug 2026 &ndash; May 2028 (expected)</p><div>
           <h3>University of San Francisco</h3>
-          <p class="meta">Master of Science in Applied Economics (STEM-designated), August 2026 to May 2028 (expected)</p>
-          <p>A program with training in econometrics, causal inference, and data science.</p>
-        </article>
-        <article class="entry">
-          <h3>Universidad Cat&oacute;lica Boliviana &ldquo;San Pablo&rdquo;</h3>
-          <p class="meta">La Paz, Bolivia, 2018 to 2023</p>
-          <p>
-            Bachelor&rsquo;s in Business Creation and Development (Licenciatura), School of Production and
-            Competitiveness. Bilingual program with about half of the courses taught in English.
-          </p>
-        </article>
-        <article class="entry">
-          <h3>Training and honors</h3>
+          <p>Master of Science in Applied Economics (STEM-designated). A program with training in econometrics, causal inference, and data science.</p></div></li>
+        <li><p class="when">2018 &ndash; 2023</p><div>
+          <h3>Universidad Cat&oacute;lica Boliviana &ldquo;San Pablo&rdquo; <span class="org">&middot; La Paz, Bolivia</span></h3>
+          <p>Bachelor&rsquo;s in Business Creation and Development (Licenciatura), School of Production and Competitiveness. Bilingual program with about half of the courses taught in English.</p></div></li>
+        <li><p class="when">Training and honors</p><div>
           <ul class="plain">
             <li><b>J.P. Morgan (Forage):</b> Investment Banking virtual experience.</li>
             <li><b>HarvardX:</b> Data Science: Probability; Data Science: Visualization.</li>
             <li><b>AI Saturdays La Paz (Saturdays.AI):</b> Machine Learning track, September 2021.</li>
             <li><b>LinuxFoundationX:</b> Blockchain: Understanding Its Uses and Implications.</li>
             <li><b>Falling Walls Lab Bolivia, 2020:</b> finalist, pitched a 3D-printing business concept.</li>
-          </ul>
-        </article>
-        <article class="entry">
-          <h3>Skills and languages</h3>
-          <ul class="plain">
-            <li><b>Excel:</b> planning and budgeting at Kimberly-Clark.</li>
-            <li><b>R:</b> data visualization, regression, and time-series analysis, and a linear-programming model (the VPP study).</li>
-            <li><b>Python:</b> data analysis, statistics and Monte Carlo simulation (pandas, statsmodels), with tests; machine learning basics (decision trees and random forests).</li>
-            <li><b>Git and GitHub:</b> pull requests, with tests that run automatically on every push.</li>
-            <li><b>Probability and risk:</b> confidence intervals, Monte Carlo drawdowns and risk of ruin (poker variance study); HarvardX probability.</li>
-            <li><b>AI coding agents:</b> I build with Claude Code and Codex. I write the spec and the expected test values, the agents write most of the code, and I check every result against tests or a second, independent model.</li>
-            <li><b>Languages:</b> Spanish (native) and English (C1, Pearson Test of English General).</li>
-          </ul>
-        </article>
-      </div>
+          </ul></div></li>
+      </ol>
     </section>
 
-    <section class="sec" id="research">
-      <h2>Research and projects</h2>
-      <div>
-        <article class="entry">
-          <h3>LLM chatbots for financial literacy</h3>
-          <p class="meta">University of San Francisco, since September 2026, in progress</p>
-          <p>
-            The research question is how a large language model could affect the lives of microfinance entrepreneurs.
-            I develop and test chatbots that explain financial concepts such as compound interest, credit, and risk
-            to people from different socio-economic backgrounds, and I prototype with agentic coding tools, including
-            Claude. The project is at an early stage and I have no results to report yet. I am preparing broader testing.
-          </p>
-        </article>
-        <article class="entry">
-          <h3>Productivity in the textile industry and machine learning</h3>
-          <p class="meta">AI Saturdays La Paz (Saturdays.AI), 2021</p>
-          <p>
-            Presented at the program&rsquo;s Demo Day on how machine learning can support better productivity
-            decisions in the textile industry.
-          </p>
-        </article>
-        <div id="projects"></div>
-        <article class="entry">
-          <h3>How I think about risk</h3>
-          <p>
-            I&rsquo;m heavily influenced by Nassim Nicholas Taleb, and the idea that changed my play most was ruin. Ruin is
-            permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
-          </p>
-          <p style="margin-top: 1rem;">
-            His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck,
-            which assumptions fail in the tails, and what being wrong would cost. I want to keep asking the same questions in finance.
-          </p>
-          <figure class="fig2" id="fig2" aria-labelledby="fig2-cap" hidden>
-            <div class="f2" id="f2" role="img"></div>
-            <figcaption id="fig2-cap"><strong>Figure 2.</strong> <span id="fig2-text"></span></figcaption>
-          </figure>
-          <div id="t2-box" hidden>
-            <p class="tcap" id="t2-cap"></p>
-            <div class="tbl-wrap" role="region" aria-labelledby="t2-cap" tabindex="0">
-              <table class="t2" id="t2" aria-labelledby="t2-cap"></table>
-            </div>
+    <section id="skills">
+      <h2 class="sh">Skills and languages</h2>
+      <ul class="skills">
+        <li><b>Excel</b><span>Planning and budgeting at Kimberly-Clark.</span></li>
+        <li><b>R</b><span>Data visualization, regression, and time-series analysis, and a linear-programming model (the VPP study).</span></li>
+        <li><b>Python</b><span>Data analysis, statistics and Monte Carlo simulation (pandas, statsmodels), with tests; machine learning basics (decision trees and random forests).</span></li>
+        <li><b>Git and GitHub</b><span>Pull requests, with tests that run automatically on every push.</span></li>
+        <li><b>Probability and risk</b><span>Confidence intervals, Monte Carlo drawdowns and risk of ruin (poker variance study); HarvardX probability.</span></li>
+        <li><b>AI coding agents</b><span>I build with Claude Code and Codex. I write the spec and the expected test values, the agents write most of the code, and I check every result against tests or a second, independent model.</span></li>
+        <li><b>Languages</b><span>Spanish (native) and English (C1, Pearson Test of English General).</span></li>
+      </ul>
+    </section>
+
+    <section id="risk">
+      <h2 class="sh">How I think about risk</h2>
+      <div class="risk">
+        <p>I&rsquo;m heavily influenced by Nassim Nicholas Taleb, and the idea that changed my play most was ruin. Ruin is permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.</p>
+        <p>His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck, which assumptions fail in the tails, and what being wrong would cost. I want to keep asking the same questions in finance.</p>
+        <figure class="fig2" id="fig2" aria-labelledby="fig2-cap" hidden>
+          <div class="f2" id="f2" role="img"></div>
+          <figcaption id="fig2-cap"><strong>Figure 2.</strong> <span id="fig2-text"></span></figcaption>
+        </figure>
+        <div id="t2-box" hidden>
+          <p class="tcap" id="t2-cap"></p>
+          <div class="tbl-wrap" role="region" aria-labelledby="t2-cap" tabindex="0">
+            <table class="t2" id="t2" aria-labelledby="t2-cap"></table>
           </div>
-        </article>
-        <p class="note" id="gh-soon">Python and R notebooks are moving to GitHub. The link will appear here.</p>
-        <p class="note"><a href="projects/">See every project page, with charts and results &rarr;</a></p>
-        <p class="note" id="gh-live" hidden>More code and notebooks are on <a data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>.</p>
+        </div>
       </div>
     </section>
 
-    <section class="sec" id="contact">
-      <h2>Contact</h2>
-      <p class="contact-line">
-        Email is the fastest way to reach me:
-        <a data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>. You can also find me on
-        <a data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a> and
-        <a data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>. I&rsquo;m based in the San Francisco Bay Area.
-      </p>
+    <section id="contact">
+      <h2 class="sh">Contact</h2>
+      <div class="contact-box">
+        <p>Email is the fastest way to reach me. I&rsquo;m based in the San Francisco Bay Area.</p>
+        <p class="btns">
+          <a class="btn solid" style="border-color:var(--brand);background:var(--brand);color:#fff" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">jhonpoolcastro.jcs@gmail.com</a>
+          <a class="btn line" data-site="linkedin" href="https://www.linkedin.com/in/jhon-pool-castro" rel="noopener">LinkedIn</a>
+          <a class="btn line" data-site="github" href="https://github.com/flushRoyale" rel="noopener">GitHub</a>
+        </p>
+      </div>
     </section>
 
   </main>
@@ -445,24 +464,8 @@
   //   pinned: [] or ["trading"] or ["finance"] }
   var UPDATES = [];
 
-  // ---------- Projects: shown under "Research and projects" ----------
-  // One object per project, in the order you want them shown. Empty list shows nothing.
-  // { title: "...", meta: "Course or context, year", summary: "one or two sentences",
-  //   link: "https://github.com/flushRoyale/repo-name" or null }
-  var PROJECTS = [
-    { title: "Perfil Credit Bolivia: underwriting market vendors with their permission",
-      meta: "Personal project, TypeScript and PostgreSQL, 2026",
-      summary: "An MVP where a market vendor in El Alto shares verified QR sales, costs and debts with one lender, confirmed with a PIN. The lender gets DSCR, debt-to-income, revenue volatility and a sales −20% stress test against its credit policy, plus a five-page credit memo; the vendor sees every access. Synthetic data, with an online demo in English and Spanish.",
-      link: "projects/perfil-credit-bolivia/" },
-    { title: "Signal or luck? What a poker win rate can and can't prove",
-      meta: "Personal project, Python and SQL, 2026",
-      summary: "A risk study of my 500,000+ hand online poker record: confidence intervals for the win rate, Monte Carlo drawdowns, and risk of ruin when the true edge is uncertain. It adds a SQL analysis of the 10,000 public hands played by the poker AI Pluribus, which lost 7.1 bb/100 in raw chips: a real edge hidden by noise.",
-      link: "https://github.com/flushRoyale/poker-variance-lab" },
-    { title: "Can I trust the average? Fat tails in business data",
-      meta: "Personal project, Python, SQL and JavaScript, 2027",
-      summary: "I reproduced the core claims of Taleb's Statistical Consequences of Fat Tails by simulation, then turned them into a tool: upload a spreadsheet and get a plain-English answer on whether its averages can be trusted, what to use instead, and what to ask the people who run the business. Python, SQL and browser versions agree on 776,000 real retail transactions; a paper draft covers the method and where it failed.",
-      link: "projects/fat-tails/" }
-  ];
+  // ---------- Projects ----------
+  // The project cards are plain HTML in <section id="work">: copy one <li class="pc"> to add a project.
 
   // ---------- Poker results: Figure 2 and Table 2 ----------
   // null hides both. Otherwise numbers come straight from the tracker, in bb/100:
@@ -501,28 +504,6 @@
     }
     document.getElementById("gh-live").hidden = !SITE.github;
     document.getElementById("gh-soon").hidden = !!SITE.github;
-  })();
-</script>
-<script>
-  (function () {
-    // ---------- Projects ----------
-    var box = document.getElementById("projects");
-    PROJECTS.forEach(function (p) {
-      var art = el("article", "entry");
-      var h = el("h3");
-      if (p.link) {
-        var a = el("a", null, p.title);
-        a.href = p.link;
-        a.rel = "noopener";
-        h.appendChild(a);
-      } else {
-        h.textContent = p.title;
-      }
-      art.appendChild(h);
-      if (p.meta) art.appendChild(el("p", "meta", p.meta));
-      if (p.summary) art.appendChild(el("p", null, p.summary));
-      box.appendChild(art);
-    });
   })();
 </script>
 <script>
