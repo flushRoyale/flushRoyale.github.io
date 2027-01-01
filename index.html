@@ -81,7 +81,8 @@
   .banner .tagline { font-size: clamp(1.15rem, 2.8vw, 1.65rem); font-weight: 700; line-height: 1.25; }
   .banner .role { color: #ffe3e7; font-size: 1.05rem; margin-top: 6px; }
   .banner .ask { display: inline-block; max-width: 38rem; margin-top: 14px; padding: 6px 14px; border-radius: 8px; background: rgba(0, 0, 0, 0.22); font-weight: 600; }
-  .banner .proof { color: #fff; font-weight: 600; font-size: 0.95rem; margin-top: 10px; }
+  .banner .proof { color: #fff; font-weight: 600; font-size: 0.95rem; margin-top: 10px; line-height: 1.5; max-width: 40rem; }
+  .banner .proof .us { display: inline-block; background: #fff; color: #c8102e; border-radius: 6px; padding: 0 7px; margin-right: 4px; font-weight: 700; }
   .banner .bio { color: #ffe3e7; max-width: 38rem; margin-top: 14px; }
   .banner .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
@@ -91,7 +92,19 @@
   .banner a:focus-visible { outline-color: #fff; }
   .portrait { width: clamp(120px, 19vw, 188px); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover;
     border: 4px solid rgba(255, 255, 255, 0.92); }
-  @media (max-width: 40rem) { .banner { grid-template-columns: minmax(0, 1fr); } .portrait { order: -1; width: 112px; } }
+  /* phones: the whole banner fits in the first screen (small photo beside the name, bio in Experience below) */
+  @media (max-width: 40rem) {
+    .banner { display: block; position: relative; padding: 22px 20px 20px; }
+    .portrait { position: absolute; top: 20px; right: 18px; width: 68px; border-width: 3px; }
+    .banner h1 { font-size: 2.35rem; padding-right: 76px; margin-bottom: 8px; }
+    .banner .tagline { font-size: 1.1rem; padding-right: 60px; }
+    .banner .role { font-size: 0.95rem; }
+    .banner .ask { font-size: 0.9rem; margin-top: 10px; padding: 6px 10px; }
+    .banner .bio { display: none; }
+    .banner .proof { font-size: 0.85rem; margin-top: 8px; }
+    .banner .btns { gap: 8px; margin-top: 14px; }
+    .banner .btn { padding: 0 14px; font-size: 0.9rem; }
+  }
 
   .toc { margin-top: 14px; }
   .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
@@ -245,8 +258,8 @@
       <p class="tagline">Credit risk, measured in the tails.</p>
       <p class="role">M.S. candidate in Applied Economics, University of San Francisco</p>
       <p class="ask">Looking for a Summer 2027 internship in commercial or corporate banking, credit analysis or M&amp;A.</p>
-      <p class="bio">I&rsquo;m from La Paz, Bolivia, where I worked as a microfinance credit officer and as a financial planning and analysis (FP&amp;A) intern at Kimberly-Clark; now I study applied economics at USF and build large language model (LLM) chatbots that explain credit, interest and risk.</p>
-      <p class="proof">Previous experience: Credit Officer (vehicle lending, 2022&ndash;24) and FP&amp;A Intern (budgeting for three countries).</p>
+      <p class="bio">I study applied economics at USF and build large language model (LLM) chatbots that explain credit, interest and risk.</p>
+      <p class="proof"><span class="us">US experience:</span> Business Leadership Intern in Wisconsin (2025&ndash;26) and Research Assistant at USF (now).<br>Before that, in Bolivia: Credit Officer (vehicle lending, 2022&ndash;24) and financial planning and analysis (FP&amp;A) Intern at Kimberly-Clark (budgeting for three countries).</p>
       <p class="btns">
         <a class="btn solid" href="assets/Jhon_Castro_CV.pdf">Resume (PDF)</a>
         <a class="btn" data-site="email" href="mailto:jhonpoolcastro.jcs@gmail.com">Email me</a>
@@ -264,6 +277,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#interests">Poker and interests</a></li>
       <li><a href="#risk">Risk</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -402,6 +416,15 @@
         <li><b>Probability and risk</b><span>Confidence intervals, Monte Carlo drawdowns and risk of ruin (poker variance study); HarvardX probability.</span></li>
         <li><b>AI coding agents</b><span>I build with Claude Code and Codex. I write the spec and the expected test values, the agents write most of the code, and I check every result against tests or a second, independent model.</span></li>
         <li><b>Languages</b><span>Spanish (native) and English (C1, Pearson Test of English General).</span></li>
+      </ul>
+    </section>
+
+    <section id="interests">
+      <h2 class="sh">Outside work</h2>
+      <ul class="skills">
+        <li><b>Poker</b><span>I played online poker professionally from 2022 to 2024: more than 500,000 hands, under strict bankroll rules. It taught me variance, sample size and risk of ruin, and it led to my <a href="projects/poker-variance-lab/">Poker Variance Lab</a>.</span></li>
+        <li><b>Generative art</b><span><a href="projects/ai-art/">Fractal portraits after Francis Bacon</a>, drawn in code with p5.js.</span></li>
+        <li><b>Reading on probability and risk</b><span>For fun, not for class: how rare, extreme events change what averages can tell you.</span></li>
       </ul>
     </section>
 
