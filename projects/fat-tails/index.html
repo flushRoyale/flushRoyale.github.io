@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I trust the average?</title>
+<meta name="claude:search" content="A simple page that checks a spreadsheet of sales or orders and says in plain English whether averages can be trusted for it, what to use instead, and what to ask the people who run the business. You upload a CSV, make a quick guess, and get a short answer you can copy. Plain white page with black text, like a short memo or a quick checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#eeeeee);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e2e2,#333333);--soft:light-dark(#f6f6f4,#1c1c1c);--ok:light-dark(#1a7f37,#56d364);--warn:light-dark(#9a6700,#e3b341);--no:light-dark(#c62828,#ff7b72);--btn:light-dark(#151515,#eeeeee);--btnink:light-dark(#ffffff,#121212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,72px) 20px 64px}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:22px;line-height:1.2;margin:34px 0 8px;font-weight:800}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:1.2em}li{margin:6px 0}
+a{color:inherit}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+button{font:inherit;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+button.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button.link{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;font-weight:400}
+select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:46px;padding:0 10px}
+textarea{width:100%;min-height:4.5em;padding:10px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.box{background:var(--soft);border-radius:10px;padding:18px 20px;margin:18px 0}
+.answer{font-size:clamp(26px,4.4vw,34px);line-height:1.15;font-weight:800;margin:6px 0 10px}
+.answer.ok{color:var(--ok)}.answer.warn{color:var(--warn)}.answer.no{color:var(--no)}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <h1>Can I trust the average?</h1>
+ <p>Upload a spreadsheet of sales, orders or anything you count. In a minute you'll know whether averages work for your numbers, what to use instead, and what to ask the people who run the business.</p>
+ <p class="mut small">Your file stays on your computer. Nothing is uploaded anywhere.</p>
+
+ <section id="start">
+  <div class="row" style="margin-top:18px">
+   <button type="button" class="main" id="pick">Choose a CSV file</button>
+   <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+  </div>
+  <p class="small" style="margin-top:12px">No file handy? Try an example (made-up data):
+   <button type="button" class="link" id="exShop">a bakery</button> or
+   <button type="button" class="link" id="exWhole">an online wholesaler</button>.</p>
+  <p class="small mut" id="loadMsg" role="status"></p>
+ </section>
+
+ <section id="setup" hidden>
+  <div class="box">
+   <p id="what" style="margin:0"></p>
+   <button type="button" class="link small" id="change">Change columns</button>
+   <div class="grid" id="cols" hidden></div>
+  </div>
+  <h2>First, a quick guess</h2>
+  <p>Before you see anything: do a few big orders (or big days) make up a large part of your total?</p>
+  <div class="row">
+   <button type="button" id="gYes">Yes, a few big ones</button>
+   <button type="button" id="gNo">No, it's pretty even</button>
+   <button type="button" id="gUnsure">Not sure</button>
+  </div>
+  <div id="working" hidden><div class="bar"><i id="barFill"></i></div><p class="small mut" id="workMsg" role="status"></p></div>
+  <p class="small" id="setupErr" role="alert" style="color:var(--no)"></p>
+ </section>
+
+ <section id="result" hidden>
+  <p class="mut small" id="resHead"></p>
+  <p class="answer" id="answer"></p>
+  <p id="answerSub"></p>
+
+  <h2>What this means</h2>
+  <ul id="means"></ul>
+
+  <h2>What to do instead</h2>
+  <ul id="todo"></ul>
+
+  <h2>Questions to ask the people who run it</h2>
+  <ul id="ask"></ul>
+
+  <h2>Your guess</h2>
+  <p id="guess"></p>
+
+  <h2>How sure is this?</h2>
+  <p id="sure"></p>
+
+  <div class="box">
+   <label for="diff">What will you do differently because of this? (optional)
+    <textarea id="diff"></textarea>
+   </label>
+   <div class="row" style="margin-top:10px">
+    <button type="button" class="main" id="copy">Copy this summary</button>
+    <button type="button" id="again">Check another file</button>
+    <span class="small mut" id="copyMsg" role="status"></span>
+   </div>
+  </div>
+
+  <details>
+   <summary>Technical details</summary>
+   <p class="small">Each level is tested with six measures of how much the biggest values dominate, compared with what ordinary, well-behaved data of the same size would give. "Steady" means thin tails (Mediocristan) and "a few big ones decide" means fat tails (Extremistan), in the sense of N. N. Taleb's work. α is the tail exponent: the lower it is, the more a few values dominate.</p>
+   <div class="scroll"><table id="tech"></table></div>
+   <ul class="small" id="techFind"></ul>
+  </details>
+ </section>
+
+ <footer class="small mut">
+  <p>Built on N. N. Taleb, <i>Statistical Consequences of Fat Tails</i> (2020). The method, how it was tested, and where it fails: <a href="paper/">the write-up</a>. To see why averages break, <a href="explorer/">play with the fat tails explorer</a>. Code: <a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails">GitHub</a>.</p>
+  <p>It can't see what isn't in your file: a disaster that hasn't happened yet, or sales you missed because something sold out.</p>
+ </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = x => Math.round(100 * x) + "%";
+const fmt = n => Number(n).toLocaleString("en-US");
+const pad = n => String(n).padStart(2, "0");
+const MONTH = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const ROLES = [["measure", "The number to check"], ["times", "Multiply by (e.g. price, for money)"], ["date", "Date"], ["item", "Product or item"], ["customer", "Customer"], ["order", "Order or ticket"], ["clock", "Time of day (if separate)"]];
+const PATTERNS = [["date", /(^date$|_date$|^day$|datetime|timestamp|time_hour|invoicedate)/], ["clock", /^(time|hour_minute|clock|time_of_day)$/], ["order", /(invoice|ticket|order|transaction|receipt|basket)/], ["customer", /(customer|client|account|member)/], ["item", /(article|item|product|sku|stock_?code)/], ["measure", /(quantity|qty|units|amount|sales|revenue|volume|demand)/]];
+const fat = r => !!r && r.startsWith("extremistan");
+let table = null, fileName = "", roles = {}, guess = null, P = null, worker = null;
+
+// ---------------------------------------------------------------- reading the file (same number and date rules as the Python version)
+function num(s) {
+ if (s == null) return NaN; if (typeof s === "number") return s;
+ let t = String(s).replace(/[\s$€£%]/g, ""); if (!t) return NaN;
+ if (t.includes(",") && t.includes(".")) t = t.replace(/,/g, "");
+ else if (/^-?\d+,\d{1,2}$/.test(t)) t = t.replace(",", ".");
+ t = t.replace(/,/g, ""); const v = Number(t); return Number.isFinite(v) ? v : NaN;
+}
+function dateParser(sample) {
+ const dayFirst = sample.some(s => { const m = /^(\d{1,2})\/(\d{1,2})\/\d{2,4}/.exec(String(s).trim()); return m && +m[1] > 12; });
+ return s => {
+  if (s == null) return null; const t = String(s).trim(); let m;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(t))) return { day: `${m[1]}-${pad(m[2])}-${pad(m[3])}`, minute: m[4] != null ? +m[4] * 60 + +m[5] : null };
+  if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(t))) { const y = m[3].length === 2 ? "20" + m[3] : m[3]; return { day: `${y}-${pad(dayFirst ? m[2] : m[1])}-${pad(dayFirst ? m[1] : m[2])}`, minute: m[4] != null ? +m[4] * 60 + +m[5] : null }; }
+  return null;
+ };
+}
+function guessRoles(cols) {
+ const r = {}, used = new Set();
+ for (const c of cols) { const n = String(c).toLowerCase(); for (const [role, pat] of PATTERNS) if (!r[role] && !used.has(c) && pat.test(n)) { r[role] = c; used.add(c); break; } }
+ return r;
+}
+function loadFile(f) {
+ if (!f) return;
+ let rows = [], fields = null;
+ $("loadMsg").textContent = `Reading ${f.name}…`;
+ Papa.parse(f, { header: true, skipEmptyLines: true, chunkSize: 1 << 20,
+  chunk: r => { fields ||= r.meta.fields; rows = rows.concat(r.data); $("loadMsg").textContent = `Reading ${f.name}: ${Math.round(100 * r.meta.cursor / f.size)}%`; },
+  complete: () => useTable(rows, fields || [], f.name),
+  error: e => { $("loadMsg").textContent = `Couldn't read that file: ${e.message}`; } });
+}
+function useTable(rows, fields, name) {
+ if (!rows.length || !fields.length) { $("loadMsg").textContent = "That file has no rows under a header row. Is it a CSV?"; return; }
+ if (fields[0] === "" || /^unnamed/i.test(fields[0])) { const v = rows.slice(0, 200).map(r => num(r[fields[0]])); if (v.every((x, i) => !i || x > v[i - 1])) fields = fields.slice(1); }
+ table = { rows, fields }; fileName = name; roles = guessRoles(fields);
+ $("loadMsg").textContent = ""; showSetup();
+}
+
+// ---------------------------------------------------------------- setup: columns and the guess
+function describeRoles() {
+ if (!roles.measure) return `Which number should be checked? Pick it below.`;
+ const by = [roles.date && `by <b>${esc(roles.date)}</b>`, roles.item && `per <b>${esc(roles.item)}</b>`, roles.customer && `and <b>${esc(roles.customer)}</b>`].filter(Boolean).join(" ");
+ return `${esc(fileName)}: checking <b>${esc(roles.measure)}</b>${roles.times ? ` × <b>${esc(roles.times)}</b>` : ""} ${by}.`;
+}
+function showSetup() {
+ $("start").hidden = true; $("setup").hidden = false; $("result").hidden = true; $("setupErr").textContent = "";
+ $("what").innerHTML = describeRoles();
+ $("cols").innerHTML = ROLES.map(([k, lab]) => `<label for="c_${k}">${lab}<select id="c_${k}"><option value="">none</option>${table.fields.map(c => `<option value="${esc(c)}"${roles[k] === c ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>`).join("");
+ $("cols").hidden = !!roles.measure;
+ for (const [k] of ROLES) $("c_" + k).addEventListener("change", e => { roles[k] = e.target.value || undefined; $("what").innerHTML = describeRoles(); });
+ $("setup").scrollIntoView({ block: "start" });
+}
+function buildRows() {
+ const dp = roles.date ? dateParser(table.rows.slice(0, 500).map(r => r[roles.date])) : null;
+ const clk = s => { const m = /^(\d{1,2}):(\d{2})/.exec(String(s ?? "").trim()); return m ? +m[1] * 60 + +m[2] : null; };
+ const str = v => { const t = v == null ? "" : String(v).trim(); return t === "" || /^(nan|na|null)$/i.test(t) ? null : t; };
+ const rows = table.rows.map(r => {
+  let m = num(r[roles.measure]); if (roles.times) m *= num(r[roles.times]);
+  const d = dp ? dp(r[roles.date]) : null;
+  return { m, item: roles.item ? str(r[roles.item]) : null, customer: roles.customer ? str(r[roles.customer]) : null, date: d ? d.day : null, minute: roles.clock ? clk(r[roles.clock]) : d ? d.minute : null };
+ });
+ if (!roles.clock) { const s = new Set(); for (const r of rows) if (r.minute != null) { s.add(r.minute); if (s.size > 24) break; } if (s.size <= 24) rows.forEach(r => r.minute = null); }
+ return rows;
+}
+const GUESS_BTNS = ["gYes", "gNo", "gUnsure"];
+function run(g) {
+ guess = g;
+ if (!roles.measure) { $("cols").hidden = false; $("setupErr").textContent = "Pick the number to check first."; return; }
+ const rows = buildRows();
+ if (rows.filter(r => Number.isFinite(r.m)).length < 50) { $("cols").hidden = false; $("setupErr").textContent = `There are fewer than 50 numbers in "${roles.measure}". Is it the right column?`; return; }
+ $("setupErr").textContent = ""; $("working").hidden = false; $("barFill").style.width = "2%"; $("workMsg").textContent = "Checking…";
+ GUESS_BTNS.forEach(b => $(b).disabled = true);
+ const done = () => { GUESS_BTNS.forEach(b => $(b).disabled = false); $("working").hidden = true; };
+ try { worker ||= new Worker("engine.js"); }
+ catch { done(); $("setupErr").textContent = "This page has to be opened from a web address, not as a file on your computer."; return; }
+ worker.onmessage = e => {
+  const m = e.data;
+  if (m.type === "progress") { $("barFill").style.width = Math.round(100 * m.p) + "%"; $("workMsg").textContent = m.msg + "…"; return; }
+  done();
+  if (m.type === "error") { $("setupErr").textContent = "Something went wrong while checking: " + m.message; return; }
+  P = m.profile; window.fatTailProfile = P; showResult();
+ };
+ worker.onerror = () => { done(); worker = null; $("setupErr").textContent = "The check couldn't start. Open this page from a web address, not as a file on your computer."; };
+ worker.postMessage({ rows, roles, times: roles.times || null });
+}
+
+// ---------------------------------------------------------------- the answer, in plain words
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function list(a, word) { return a.length < 3 ? a.join(` ${word} `) : a.slice(0, -1).join(", ") + `, ${word} ` + a[a.length - 1]; }
+function words() {
+ const L = P.levels, F = P.facts, unit = roles.order ? "order" : "entry", units = roles.order ? "orders" : "entries";
+ const itemWord = roles.item ? String(roles.item).toLowerCase().replace(/[_-]/g, " ") : "item";
+ const out = { means: [], todo: [], ask: [] };
+ const levels = [["one_row", `single ${units}`], ["per_customer", "customers"], ["item_day", `single ${itemWord}s day to day`], ["total_day", "your daily total"]].filter(([k]) => L[k]);
+ const bad = levels.filter(([k]) => fat(L[k])), lumpy = levels.filter(([k]) => L[k] === "gray_zone"), good = levels.filter(([k]) => L[k] === "mediocristan");
+ if (!bad.length && !lumpy.length) { out.answer = "Yes. Averages work for these numbers."; out.tone = "ok"; out.sub = "Nothing here is dominated by a few big values, at least not in this file."; }
+ else if (!bad.length) { out.answer = "Mostly. Averages are a rough guide here."; out.tone = "warn"; out.sub = "Nothing here is dominated by a few big values, but some things vary more than usual."; }
+ else if (L.total_day === "mediocristan") { out.answer = `Yes for ${list(good.map(x => x[1]), "and")}, no for ${list(bad.map(x => x[1]), "or")}.`; out.tone = "warn"; out.sub = "A few big values decide a lot in the detail, but they even out in the daily total."; }
+ else { out.answer = "No. A few big values decide the total here."; out.tone = "no"; out.sub = "Plan around the big ones, not around the average."; }
+
+ if (L.one_row) out.means.push(fat(L.one_row) ? `Single ${units}: a handful of very large ones make up much of the total, so the average ${unit} size is misleading.` : L.one_row === "gray_zone" ? `Single ${units} vary more than usual, so the average ${unit} is only a rough guide.` : `Single ${units} are all roughly the same size.`);
+ if (F.customers) out.means.push(`Customers: your top 1% bring ${pct(F.customers.top1Share)} of the total.`);
+ if (L.item_day) { const k = P.item_mix; out.means.push(fat(L.item_day) ? `Day to day, single ${itemWord}s jump around a lot (${k[0]} of your ${k[1]} biggest).` : k[0] ? `Day to day, most ${itemWord}s are steady, but ${k[0]} of your ${k[1]} biggest jump around a lot.` : `Day to day, each of your biggest ${itemWord}s sells about the same amount, apart from the season.`); }
+ if (L.total_day) out.means.push(fat(L.total_day) ? "Even the daily total has big surprise days." : L.total_day === "gray_zone" ? "The daily total has some unusually big days." : "The business as a whole is steady from day to day.");
+ if (F.season && F.season.ratio >= 1.5) out.means.push(`Your busiest month (${MONTH[F.season.busiest]}) is ${F.season.ratio.toFixed(1)}× your quietest (${MONTH[F.season.quietest]}).`);
+
+ if (fat(L.one_row)) out.todo.push(`Plan with the typical ${unit} (the median), and give your biggest ${units} a plan of their own.`);
+ else if (L.one_row === "gray_zone") out.todo.push(`Describe a typical ${unit} with the median, not the average.`);
+ if (fat(L.per_customer)) out.todo.push("Forecast your biggest customers separately from everyone else.");
+ if (fat(L.item_day)) out.todo.push(`Stock ${itemWord}s for a busy day, not an average one, and keep a buffer.`);
+ else if (P.item_mix[0]) out.todo.push(`Stock the jumpy ${itemWord}s for a busy day, not an average one.`);
+ if (F.intermittent) out.todo.push(`${esc(F.intermittent[0].item)} sells on only ${pct(1 - F.intermittent[0].zeroShare)} of days: plan it order by order, not as a daily average.`);
+ if (L.total_day === "mediocristan") out.todo.push("For the overall budget, normal averages and forecasts are fine. Compare like with like: the same month and weekday.");
+ else if (L.total_day) out.todo.push("Keep a buffer (cash, stock, staff) for surprise days, and don't rely on a single forecast number.");
+ if (F.reversed && F.reversed.top10) out.todo.push("Decide whether cancelled or corrected entries should count before you analyse any further.");
+
+ if (F.reversed && F.reversed.top10) out.ask.push(`${F.reversed.top10} of your 10 biggest entries ${F.reversed.top10 === 1 ? "was" : "were"} cancelled or reversed. Are big orders often withdrawn, or were they typed by mistake?`);
+ if (F.customers && fat(L.per_customer)) out.ask.push("Do your biggest customers order with notice? If they do, you can plan for them. If not, they are your main risk.");
+ if (F.customers && F.customers.noIdShare > 0.05) out.ask.push(`${pct(F.customers.noIdShare)} of rows have no customer. Who are they: walk-ins, guests, missing data?`);
+ if (F.sellout) out.ask.push(`${esc(F.sellout.item)} often stops selling hours before the end of the day (on ${pct(F.sellout.share)} of days). Is it selling out? If so, you're missing sales this file can't show.`);
+ if (F.spikes && F.spikes.length) out.ask.push(`Your biggest days compared with normal were ${F.spikes.slice(0, 3).map(s => `${s.weekday} ${s.date}`).join(", ")}. What happened then, and will it happen again?`);
+ if (F.fees) out.ask.push(`Codes like ${F.fees.codes.slice(0, 3).map(esc).join(", ")} look like fees or postage, not products. Should they be left out?`);
+ if (P.flags.includes("correlated")) out.ask.push(`Your ${itemWord}s tend to spike on the same days. What's the common cause?`);
+ if (P.flags.includes("mixing")) out.ask.push("Each group is steady on its own; the spikes come from mixing big and small ones. Do you know which group an order belongs to before it arrives?");
+ if (F.season && F.season.ratio >= 1.5 && out.ask.length < 4) out.ask.push(`Is the ${MONTH[F.season.busiest]} peak planned for (staff, stock, cash)?`);
+ out.ask = out.ask.slice(0, 5);
+ if (!out.ask.length) out.ask.push("Has anything unusual ever happened that isn't in this file? Steady data can't show a disaster that hasn't happened yet.");
+ return out;
+}
+function guessLine() {
+ const f = fat(P.levels.one_row);
+ if (guess === "yes") return f ? "You said a few big ones make up a large part. The data agree." : "You said a few big ones make up a large part. The data don't show it. You may know something this file can't show (a rare big order, a past crisis), so keep it in mind rather than dropping it.";
+ if (guess === "no") return f ? "You said it's pretty even. The data show a few big ones matter a lot. That's the most common blind spot: the big ones are rare, so they're easy to forget." : "You said it's pretty even. The data agree.";
+ return f ? "You weren't sure. The data show a few big ones matter a lot." : "You weren't sure. The data look even.";
+}
+function sureLine() {
+ const days = P.sizes.total_day || P.sizes.item_day, rows = P.sizes.one_row || P.rows;
+ if (days && days < 90) return `Only ${fmt(days)} days of data: treat this as a first hint, not an answer.`;
+ if (rows < 1000) return `Only ${fmt(rows)} rows: treat this as a first hint, not an answer.`;
+ return `Based on ${fmt(rows)} ${roles.order ? "order lines" : "rows"}${days ? ` over ${fmt(days)} days` : ""}. ${days && days < 365 ? "That's less than a year, so the seasons may not be fully seen." : "That's enough for a solid first read."} Steady data can't rule out a rare big event that hasn't happened yet.`;
+}
+function showResult() {
+ const w = words();
+ $("setup").hidden = true; $("result").hidden = false;
+ $("resHead").innerHTML = describeRoles();
+ $("answer").textContent = w.answer; $("answer").className = "answer " + w.tone; $("answerSub").textContent = w.sub;
+ $("means").innerHTML = w.means.map(x => `<li>${x}</li>`).join("");
+ $("todo").innerHTML = w.todo.map(x => `<li>${x}</li>`).join("");
+ $("ask").innerHTML = w.ask.map(x => `<li>${x}</li>`).join("");
+ $("guess").textContent = guessLine(); $("sure").textContent = sureLine();
+ const SH = { mediocristan: "steady (Mediocristan)", gray_zone: "lumpy (gray zone)", extremistan_finite_variance: "a few big ones decide (Extremistan, 2<α≤4)", extremistan_infinite_variance: "a few big ones decide (Extremistan, 1<α≤2)", extremistan_no_mean: "a few big ones decide (Extremistan, α≤1)" };
+ const NAMES = { one_row: "One row", per_customer: "Total per customer", item_day: "One item per day", total_day: "Whole business per day" };
+ $("tech").innerHTML = `<tbody>${Object.entries(P.levels).filter(([, v]) => v).map(([k, v]) => `<tr><td>${NAMES[k]}</td><td>${SH[v]}</td><td>${fmt(P.sizes[k] || 0)}</td></tr>`).join("")}</tbody>`;
+ $("techFind").innerHTML = P.findings.map(f => `<li>${esc(f.text)}</li>`).join("");
+ $("diff").value = ""; $("copyMsg").textContent = "";
+ $("result").scrollIntoView({ block: "start" });
+}
+function summaryText() {
+ const w = words(), strip = s => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+ const list = a => a.map(x => "- " + strip(x)).join("\n");
+ const diff = $("diff").value.trim();
+ return [`Can I trust the average? ${fileName}`, strip(describeRoles()), "", w.answer, w.sub, "", "What this means:", list(w.means), "", "What to do instead:", list(w.todo), "", "Questions to ask:", list(w.ask), "", "My guess: " + guessLine(), "How sure: " + sureLine(), diff ? "\nWhat I'll do differently: " + diff : ""].join("\n").trim();
+}
+
+// ---------------------------------------------------------------- examples (made-up data)
+function rngOf(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function poisson(r, lam) { let L = Math.exp(-lam), k = 0, p = 1; do { k++; p *= r(); } while (p > L); return k - 1; }
+function exShop() {
+ const r = rngOf(11), items = ["Baguette", "Croissant", "Pain au chocolat", "Muffin", "Cookie", "Tart"], base = [40, 20, 15, 9, 11, 5], out = [];
+ let t = 1000;
+ for (let k = 0; k < 365; k++) {
+  const d = new Date(2025, 0, 1 + k), dow = d.getDay(), day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const mult = ([6, 7].includes(d.getMonth()) ? 1.6 : 1) * (["0-1", "4-1", "6-14", "7-15", "11-24", "4-8"].includes(`${d.getMonth()}-${d.getDate()}`) ? 2.2 : 1) * (dow === 0 || dow === 6 ? 1.3 : 1);
+  items.forEach((it, i) => { for (let j = poisson(r, base[i] * mult); j > 0; j--) { const h = i === 1 || i === 2 ? 7 + Math.floor(r() * 4) : 7 + Math.floor(r() * 12); out.push({ date: day, time: `${pad(h)}:${pad(Math.floor(r() * 60))}`, ticket: String(t++), article: it, quantity: String(1 + Math.floor(r() * 2)) }); } });
+ }
+ useTable(out, ["date", "time", "ticket", "article", "quantity"], "bakery example (made-up)");
+}
+function exWhole() {
+ const r = rngOf(23), cust = Array.from({ length: 400 }, (_, i) => ({ id: "C" + (1000 + i), size: 1 + Math.pow(1 - r(), -1 / 1.2) })), out = [];
+ let inv = 5000;
+ for (let k = 0; k < 300; k++) {
+  const d = new Date(2025, 0, 1 + k), day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  for (let o = 0; o < 12 * (d.getMonth() >= 9 ? 2 : 1); o++) {
+   const c = cust[Math.floor(r() * cust.length)]; inv++;
+   for (let j = 1 + Math.floor(r() * 4); j > 0; j--) out.push({ invoice: String(inv), date: day, customer: c.id, product: "P" + String(Math.floor(r() * r() * 80)).padStart(3, "0"), quantity: String(Math.max(1, Math.round(6 * c.size * Math.pow(1 - r(), -1 / 2.5)))) });
+  }
+ }
+ useTable(out, ["invoice", "date", "customer", "product", "quantity"], "wholesaler example (made-up)");
+}
+
+// ---------------------------------------------------------------- events
+$("pick").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", e => loadFile(e.target.files[0]));
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => { e.preventDefault(); if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+$("exShop").addEventListener("click", exShop);
+$("exWhole").addEventListener("click", exWhole);
+$("change").addEventListener("click", () => { $("cols").hidden = !$("cols").hidden; });
+$("gYes").addEventListener("click", () => run("yes"));
+$("gNo").addEventListener("click", () => run("no"));
+$("gUnsure").addEventListener("click", () => run(null));
+$("again").addEventListener("click", () => { table = null; P = null; $("file").value = ""; $("result").hidden = true; $("setup").hidden = true; $("start").hidden = false; window.scrollTo({ top: 0 }); });
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(summaryText()); $("copyMsg").textContent = "Copied. Paste it into an email or message."; } catch { $("copyMsg").textContent = "Couldn't copy here. Select the text on the page instead."; } });
+}
+</script>
+</body>
+</html>
