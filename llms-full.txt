@@ -9,6 +9,8 @@ Source: https://jhonpoolcastro.com/ (text copied from the site, January 2027; hi
 
 Page: https://jhonpoolcastro.com/
 
+Skip to content
+
 # Jhon Pool Castro
 
 Credit risk, measured in the tails.
@@ -17,20 +19,20 @@ Former credit officer · M.S. candidate in Applied Economics, University of San 
 
 Looking for a Summer 2027 internship in commercial or corporate banking, or credit analysis.
 
-Credit Officer in vehicle lending, La Paz (2022–24) · FP&A Intern at Kimberly-Clark · Business Leadership Intern in Wisconsin (2025–26) · Research Assistant at USF (now)
-
 Resume (PDF)
+Sample credit memo
 Email me
 LinkedIn
-GitHub
 
 ## Sample credit work
 
-US small-business credit memo: a $350,000 term loan for a fictional Wisconsin bakery. 2.10× debt service coverage; recommendation: approve with conditions. The spread, covenants, collateral and stress tests.
+US small-business credit memo. A made-up Wisconsin bakery asks for a $350,000 term loan. Debt service coverage is 2.10×, and I recommend approving it with conditions.
 
-Credit memo (PDF, 5 pages) for a synthetic market-vendor applicant: the 5 Cs, the financial spread with every assumption, proposed terms.
+Credit memo (PDF, 5 pages). Written for a made-up market vendor in El Alto, Bolivia, with the 5 Cs, the spread and every assumption behind it.
 
-Underwriting dashboard (live demo): debt service coverage 1.98× against a policy floor of 1.25, debt-to-income and a sales −20% stress test.
+Underwriting dashboard (live demo). The same vendor at 1.98× debt service coverage against a 1.25 floor, with debt-to-income and a test of a 20% drop in sales.
+
+The Bolivia memo and dashboard come from Perfil Credit Bolivia, a prototype I built. The code is public.
 
 ## Experience
 
@@ -53,14 +55,20 @@ Led the bakery team, overseeing daily operations and inventory rotation.
 
 ### Online poker player · self-employed, full-time
 
-Played full-time before the Wisconsin internship, after playing part-time alongside the credit job since 2022: more than 500,000 hands in all, under fixed bankroll rules (at least 50 buy-ins per stake, moving down below 30). The statistics are in Poker Variance Lab.
+Played full-time for part of 2025, before the Wisconsin internship. I had played part-time since 2022, alongside the credit job.
 
 -
 Jun 2022 – Nov 2024
 
 ### Credit Officer · Motoki Ltda. (family business), La Paz, Bolivia
 
-Evaluated about 10 vehicle-loan applicants a week, reviewing financial statements and tax returns in a largely informal economy. Loans of USD 10,000–30,000 (in bolivianos), mostly for minibuses used as work vehicles and usually secured by the vehicle itself. Identified assets that borrowers with limited financial literacy could pledge as collateral, closed 2 to 5 financed sales a month depending on the season, and followed up on late payments by phone. Also handled the related vehicle sales.
+- Evaluated about 10 vehicle-loan applicants a week from their financial statements and tax returns, in a mostly informal economy.
+
+- Loans of USD 10,000–30,000 (paid in bolivianos), mostly for minibuses used as work vehicles and usually secured by the vehicle.
+
+- Found assets that borrowers with little financial training could pledge as collateral.
+
+- Closed 2 to 5 financed sales a month, depending on the season, and called borrowers who paid late. I also handled the vehicle sales.
 
 -
 Nov 2021 – Feb 2022
@@ -74,49 +82,25 @@ All projects →
 
 -
 
-### Sample credit memo: a US small-business loan
-
-2.10×
-
-debt service coverage of a fictional Wisconsin bakery; 1.44× with sales −20% and owner distributions cut
-
-A $350,000 term loan for a fictional Wisconsin bakery, written for a credit committee: the financial spread, debt service coverage after owner distributions, collateral with advance rates, covenants, stress tests and what the memo cannot see. Synthetic numbers.
-
-Credit analysis Memo
-
--
-
-### Perfil Credit Bolivia
-
-1.98×
-
-debt-service coverage ratio (DSCR) of the demo vendor
-
-A prototype of consent-based underwriting for market vendors in El Alto, Bolivia. The vendor shares QR sales, costs and debts with one lender, with a PIN; the lender gets the DSCR, debt-to-income, a sales −20% stress test and a five-page credit memo. Synthetic data; the QR sales records are simulated.
-
-TypeScript PostgreSQL Demo Code
-
--
-
 ### Can I trust the average loss?
 
 167 years
 
 of loss data before a standard backtest has an 80% chance of catching a wrong, thin-tailed capital model (simulated loan book)
 
-The same average loan loss can hide very different bad years: loss tails, concentration, a small-business borrower and pricing, with a tool for lenders. Part 2 of my study of Taleb’s Statistical Consequences of Fat Tails.
+Two loan books can have the same average loss and very different bad years. The tool lets a lender see why, through loss tails, concentration and pricing. It is part 2 of my study of Taleb’s Statistical Consequences of Fat Tails.
 
 Python SQL JavaScript Tool Write-up Code
 
 -
 
-### Does access to credit drive growth?
+### Does access to credit drive growth? (on GitHub)
 
 ≈ 0
 
 effect of credit expansion on growth in Latin America, 1990–2023
 
-The US vs. six Latin American economies on World Bank data. Across seven specifications the effect in Latin America is indistinguishable from zero. An association study, not a causal estimate.
+I compared the US with six Latin American economies on World Bank data. In all seven specifications the effect in Latin America is indistinguishable from zero. It is an association study, so it can’t show cause and effect.
 
 Python Code
 
@@ -128,21 +112,15 @@ $125 a year
 
 value of joining a VPP for a San Francisco household with no export credit; $0 with full wholesale credit
 
-Do virtual power plants create value for households? The value comes from market access, not from coordinating the batteries. I built the R model and my classmate the Python one, separately; they agree on 110 of 110 rows on real 2026 California and New York prices.
+Do virtual power plants create value for households? The value comes from market access, not from coordinating the batteries. I built the R model and my classmate built the Python one on our own. They agree on all 110 rows of real 2026 California and New York prices.
 
 Python R Code
 
 -
 
-### Signal or luck? Poker Variance Lab
+### All projects →
 
-500,000+
-
-hands of my own online play, tested for skill vs. luck
-
-What a poker win rate can and can’t prove: confidence intervals, Monte Carlo drawdowns, risk of ruin, and a SQL analysis of the 10,000 public hands played by the poker AI Pluribus.
-
-Python SQL Code
+Eight projects with charts, code and write-ups: the credit work above, research, and a few side projects.
 
 More code and notebooks are on GitHub.
 
@@ -169,7 +147,7 @@ Forage virtual job simulation: J.P. Morgan Investment Banking · HarvardX: Data 
 
 ## Skills and languages
 
-Tools: Excel (planning and budgeting), R (regression, time series, a linear-programming model), Python (pandas, statsmodels, Monte Carlo, with tests), SQL (SQLite, DuckDB, PostgreSQL), Git and GitHub. I build with AI coding agents (Claude Code and Codex): I write the spec and the expected test values, the agents write most of the code, and I check every result against tests or a second, independent model.
+Tools: Excel (planning and budgeting), R (regression, time series, a linear-programming model), Python (pandas, statsmodels, Monte Carlo, with tests), SQL (SQLite, DuckDB, PostgreSQL), Git and GitHub. I use AI coding agents (Claude Code and Codex). I write the spec and the expected test values, the agents write most of the code, and I check every result against the tests or against a second model built separately.
 
 Languages: Spanish (native), English (C1, Pearson Test of English General).
 
@@ -177,45 +155,15 @@ Full history and dates: resume (PDF) and LinkedIn.
 
 ## How I think about risk
 
-In lending a few ideas decide most of the outcome: a loan book has to be sized for its bad year, not its average one; a few large borrowers, or one shock they all share, can do more damage than many small defaults; and collateral and covenant headroom are what keep a lender in the game.
+In lending, a few ideas decide most of the outcome. A loan book has to survive its bad year, and the average year says little about that. A few large borrowers, or one shock they all share, can do more damage than many small defaults. Collateral and covenant headroom are what keep a lender in the game.
 
-I learned the first of them at the poker table, from Nassim Nicholas Taleb’s idea of ruin: ruin is permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
-
-His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck, which assumptions fail in the tails, and what being wrong would cost. I want to keep asking the same questions in finance.
+I learned the first one playing poker, from Nassim Nicholas Taleb’s idea of ruin. Ruin is permanent, so no edge is worth risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
 
 ## Interests
 
-- Poker Variance, sample size and risk of ruin, learned over 500,000 hands (see Experience). It led to my Poker Variance Lab.
-
 - Generative art Fractal portraits after Francis Bacon, drawn in code with p5.js.
 
-- Reading on probability and risk For fun, not for class: how rare, extreme events change what averages can tell you.
-
-## Latest
-
--
-
-### Part 2 for lenders: Can I trust the average loss?
-
-Project, January 1, 2027
-
-A browser tool for lenders and a write-up: the same average loan loss can hide very different bad years (simulated loan books, backtests, concentration and pricing).
-
--
-
-### Perfil Credit Bolivia: public demo and code
-
-Project, December 27, 2026
-
-A consent-based underwriting prototype for market vendors, with an online demo in English and Spanish and a five-page credit memo (synthetic data).
-
--
-
-### Presented the VPP value study in class
-
-Research, December 15, 2026
-
-With a classmate: two separately built models (R and Python) on real 2026 California and New York prices. Joining a virtual power plant is worth about $125 a year to a San Francisco household with no export credit.
+- Reading on probability and risk On my own time: how rare, extreme events change what an average can tell you.
 
 ## Contact
 

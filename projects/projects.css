@@ -80,7 +80,9 @@ input[type=range] { width: 100%; accent-color: var(--red); height: 44px; }
 .cards a.cta { background: var(--red); }
 .cards a.cta:hover { background: #b00d28; }
 .cards a.cta .k, .cards a.cta p, .cards a.cta .meta { color: #fff; }
-@media (max-width: 40rem) { .hero { padding-bottom: 28px; } #swan { max-height: 140px; } }
+@media (max-width: 40rem) { .hero { padding-bottom: 28px; } #swan { max-height: 110px; } .cards a { min-height: 0; } }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; color: #14161a; padding: 8px 14px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: 8px; }
 
 /* steps (pivot timeline) */
 .steps { list-style: none; padding: 0; margin: 0; }
