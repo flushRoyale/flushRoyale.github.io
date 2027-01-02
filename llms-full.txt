@@ -169,95 +169,149 @@ Sample credit memo · fictional borrower · synthetic numbers · January 2027
 
 # Example Bakery Co.: a $350,000 equipment and refinance term loan.
 
-A two-location wholesale and retail bakery in Wisconsin asks for a 7-year loan to buy ovens and a delivery van and to refinance a 12% equipment note. This is the memo I would write for a credit committee. The business and every number are invented.
+A Wisconsin bakery with two stores and a growing wholesale business asks for a 7-year loan to buy two ovens and a delivery van and to pay off a 12% equipment note. I wrote this memo the way I would for a credit committee. The business and every number are made up.
 
 Recommendation: approve with conditions
 
-2.10× debt service coverage after owner distributions, FY2026 (policy minimum 1.25×)
+2.10× debt service coverage after all owner distributions, FY2026 (policy minimum 1.25×)
 
-1.3× total debt to EBITDA after the loan (covenant maximum 3.0×)
+1.44× funded debt to EBITDA at closing, line of credit included (covenant maximum 3.0×)
 
-1.44× coverage if sales fall 20%, with distributions suspended
+18% drop in sales the loan can absorb before coverage falls below 1.25×, with discretionary draws stopped
 
-## Request and purpose
+## Request
 
-Amount and terms: $350k term loan, 7 years, fixed 8.5%, monthly payments of about $5,543. Annual debt service including the line of credit: about $71k.
+Loan: $350k term loan, 7 years, 8.5% fixed, fully amortizing, about $5,543 a month ($66.5k a year).
 
-Use of funds: $220k for two deck ovens and a refrigerated delivery van (wholesale growth), $130k to refinance an equipment note at 12%.
+| Sources and uses ($k) | Amount
 
-Borrower: family-owned LLC, founded 2014, two retail locations and wholesale accounts with regional grocery stores. The owner-manager guarantees the loan personally.
+| Two deck ovens (wholesale capacity) | 150.0
 
-## Financial spread
+| Refrigerated delivery van | 70.0
 
-Fiscal years ending December, $ thousands. Synthetic.
+| Pay off the 12% equipment note | 130.0
 
-| Year | Revenue | Gross margin | Operating costs | EBITDA | Owner distributions
+| Total uses = new term loan | 350.0
 
-| 2024 | $1,420k | 42% | $430k | $166k | $90k
+The owner puts no cash into the purchase and keeps $98k of cash, about 20 days of sales, as a buffer. Refinancing the 12% note saves about $4.5k of interest a year. A 10% down payment ($22k) is a reasonable alternative if the committee prefers it.
 
-| 2025 | $1,610k | 43% | $470k | $222k | $100k
+Borrower: family-owned LLC, founded 2014. Wholesale to regional grocery stores is 55% of sales. The owner-manager works in the business full time and guarantees the loan personally.
 
-| 2026 | $1,780k | 44% | $505k | $278k | $110k
+Statements: FY2024 and FY2025 reviewed by a CPA. FY2026 is company-prepared because the year closed a few weeks ago; I would match it to the 2026 tax return once filed.
 
-Revenue grew 25% in two years, mostly from wholesale. Gross margin improved from 42% to 44% as volume spread fixed baking costs. Cash available for debt service in FY2026: EBITDA $278k minus maintenance capex $20k minus distributions $110k = $148k, against $71k of debt service: 2.10×.
+## Income statement
+
+Fiscal years ending December, $ thousands. Ratios use unrounded figures.
+
+| | FY2024 | FY2025 | FY2026
+
+| Revenue | 1,420 | 1,610 | 1,780
+
+| of which wholesale | 639 | 805 | 979
+
+| Ingredients and packaging (48% of sales) | 682 | 773 | 854
+
+| Fixed production costs (bakers, oven upkeep) | 142 | 145 | 142
+
+| Gross profit | 596 | 692 | 783
+
+| gross margin | 42.0% | 43.0% | 44.0%
+
+| Operating costs (FY2026: owner salary $85k, rent for both stores $96k) | 430 | 470 | 505
+
+| EBITDA | 166.4 | 222.3 | 278.2
+
+| Depreciation | 60 | 60 | 60
+
+| Interest | 29 | 27 | 22
+
+| Net income (pass-through, before the owner's taxes) | 78 | 136 | 196
+
+| Owner distributions | 90 | 100 | 110
+
+| for the owner's income taxes (about 30%) | 23 | 41 | 59
+
+| discretionary draws | 67 | 59 | 51
+
+Sales grew 25% in two years, almost all from wholesale. Margin rose from 42% to 44% because production costs are mostly fixed and more volume spreads them. That works in reverse too, and the stress tests below use it.
+
+## Balance sheet and debt
+
+$ thousands. Pro forma = FY2026 plus the new loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, and renews every year.
+
+| | FY2025 | FY2026 | Pro forma
+
+| Cash | 20 | 98 | 98
+
+| Accounts receivable | 86 | 95 | 95
+
+| Inventory | 36 | 40 | 40
+
+| Prepaid expenses | 7 | 8 | 8
+
+| Equipment and leasehold improvements, net | 280 | 240 | 460
+
+| Total assets | 429 | 481 | 701
+
+| Accounts payable and accrued expenses | 74 | 80 | 80
+
+| Line of credit | 55 | 50 | 50
+
+| Equipment note, 12% | 165 | 130 | –
+
+| New term loan, 8.5% | – | – | 350
+
+| Total liabilities | 294 | 260 | 480
+
+| Owner’s equity | 135 | 221 | 221
+
+| Ratio | FY2026 | Pro forma
+
+| Funded debt to EBITDA | 0.65× | 1.44×
+
+| Total liabilities to net worth | 1.17× | 2.17×
+
+| Current ratio | 1.43 | 1.43
+
+| Receivable days (on wholesale sales) | 35 | 35
+
+| Inventory days | 15 | 15
+
+| Debt schedule | Balance before | Balance after | Rate | Annual service after
+
+| Line of credit ($150k limit) | 50 | 50 | 8.00% float | 4.0
+
+| Equipment note (paid off) | 130 | – | 12.0% fixed | –
+
+| New term loan | – | 350 | 8.5% fixed | 66.5
+
+| Total | 180 | 400 | | 70.5
+
+## Debt service coverage
+
+Coverage = (EBITDA − unfinanced capex − all owner distributions) ÷ scheduled principal and interest on all debt.
+
+FY2026 on the new debt: $278.2k EBITDA − $20.0k maintenance capex − $110.0k distributions = $148.2k, against $70.5k of debt service: 2.10×. Before discretionary draws it is 2.83×. On the old debt ($56.7k a year) FY2026 coverage was 2.61×.
+
+Maintenance capex was $18k, $19k and $21k in the last three years. The new ovens carry a two-year warranty, so I kept $20k.
+
+Including rent for both stores, fixed charge coverage is ($278.2k + $96.0k rent − $20.0k − $110.0k) ÷ ($70.5k + $96.0k) = 1.47×.
 
 ## Stress tests
 
-Costs of goods move with sales; operating costs are fixed in the short run.
+Ingredients move with sales; production and operating costs do not. Owner taxes are recomputed at 30% of pro forma taxable income (depreciation $91k, interest $32k).
 
-| Scenario | EBITDA | Coverage | Passes 1.25×?
+| Scenario | EBITDA | Coverage | Debt to EBITDA | Passes?
 
-| Base case, FY2026 | $278k | 2.10× | yes
+| Base, FY2026 distributions ($110k) | 278.2 | 2.10× | 1.44× | yes
 
-| Rates +2 points on the line of credit and on a refinanced term loan | $278k | 1.95× | yes
+| Line of credit +2 points (the term loan is fixed) | 278.2 | 2.07× | 1.44× | yes
 
-| Sales −20%, distributions unchanged | $122k | -0.12× | no
+| Ingredient costs up 2 points of sales, distributions $110k | 242.6 | 1.60× | 1.65× | yes
 
-| Sales −20%, distributions suspended | $122k | 1.44× | yes
+| Sales −10%, draws continue …
 
-Operating leverage is the main risk: a 20% sales drop cuts EBITDA by 56%. Coverage stays above 1.25× only if the owner stops distributions, so the memo makes that a condition. Sales can fall about 8% before coverage after distributions reaches 1.25×.
-
-## Collateral
-
-Orderly liquidation values (advance rates) are assumptions.
-
-| Asset | Value | Advance rate | Lendable value
-
-| New ovens and delivery van (cost $220k) | $220k | 50% | $110k
-
-| Existing equipment (net book $180k) | $180k | 40% | $72k
-
-| Accounts receivable | $95k | 70% | $66k
-
-| Inventory (flour, butter, packaging) | $40k | 30% | $12k
-
-| Total | | | $260k
-
-Collateral covers about 74% of the loan, a shortfall of $90k. The loan relies on cash flow first; the owner's personal guarantee partly mitigates the shortfall, but I cannot size it without a personal financial statement. If the committee wants less exposure and the borrower meets SBA eligibility, including the credit-elsewhere test, the SBA 7(a) program guarantees up to 75% of loans above $150,000.
-
-## The five Cs
-
-- Character: twelve years in business, clean payment history on the equipment note and the line of credit (synthetic).
-
-- Capacity: 2.10× coverage after distributions, 3.66× before; thin under stress unless distributions stop.
-
-- Capital: debt to EBITDA 1.3× after the loan; the owner has reinvested part of each year's earnings.
-
-- Collateral: about 74% coverage at liquidation values, plus a personal guarantee.
-
-- Conditions: flour and butter prices are volatile; the largest grocery customer buys about 35% of wholesale volume (concentration).
-
-## Recommendation
-
-Approve $350k for 7 years at 8.5% fixed, secured by a first lien on the financed equipment and a blanket lien on business assets, with the owner's personal guarantee.
-
-- Covenants: debt service coverage at least 1.25× and total debt to EBITDA at most 3.0×, tested on annual statements.
-
-- Owner distributions limited whenever coverage falls below 1.50×.
-
-- Annual financial statements within 120 days; a quarterly sales report for the largest wholesale customer.
-
-What this memo cannot see: the real contract terms with the grocery customer, the lease renewal dates, and the owner's personal finances behind the guarantee. Those are the first questions for the borrower.
+(Shortened here; the full page is at the link above.)
 
 ---
 
