@@ -1,6 +1,6 @@
 # Jhon Pool Castro
 
-> Jhon Pool Castro (also written Jhon Castro) is an M.S. candidate in Applied Economics at the University of San Francisco (expected May 2028) and a part-time research assistant there, based in the San Francisco Bay Area. He works on credit risk: he was a credit officer in vehicle lending in La Paz, Bolivia (2022–24), builds credit-analysis tools and studies how fat-tailed losses make averages misleading. He is looking for a Summer 2027 internship in commercial or corporate banking, credit analysis or M&A.
+> Jhon Pool Castro (also written Jhon Castro) is an M.S. candidate in Applied Economics at the University of San Francisco (expected May 2028) and a part-time research assistant there, based in the San Francisco Bay Area. He works on credit risk: he was a credit officer in vehicle lending in La Paz, Bolivia (2022–24), builds credit-analysis tools and studies how fat-tailed losses make averages misleading. He is looking for a Summer 2027 internship in commercial or corporate banking, or credit analysis.
 
 ## Key facts
 
@@ -15,7 +15,7 @@
 - Skills: Excel, R, Python, SQL, Git; builds with AI coding agents and checks results against tests.
 - Languages: Spanish (native), English (C1, Pearson Test of English General).
 - Poker: online, part-time alongside the credit job (2022–2024), then full-time in 2025 before the Wisconsin internship; more than 500,000 hands.
-- Looking for: a Summer 2027 internship in commercial or corporate banking, credit analysis or M&A.
+- Looking for: a Summer 2027 internship in commercial or corporate banking, or credit analysis.
 - Contact: jhonpoolcastro.jcs@gmail.com · https://www.linkedin.com/in/jhon-pool-castro · https://github.com/flushRoyale
 - Identity: the Jhon Pool Castro who studies applied economics in San Francisco and works on credit risk; his only website is https://jhonpoolcastro.com
 

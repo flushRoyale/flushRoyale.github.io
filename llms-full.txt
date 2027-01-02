@@ -1,6 +1,6 @@
 # Jhon Pool Castro: full text of jhonpoolcastro.com
 
-> Jhon Pool Castro (also written Jhon Castro) is an M.S. candidate in Applied Economics at the University of San Francisco (expected May 2028) and a part-time research assistant there, based in the San Francisco Bay Area. He works on credit risk: he was a credit officer in vehicle lending in La Paz, Bolivia (2022–24), builds credit-analysis tools and studies how fat-tailed losses make averages misleading. He is looking for a Summer 2027 internship in commercial or corporate banking, credit analysis or M&A.
+> Jhon Pool Castro (also written Jhon Castro) is an M.S. candidate in Applied Economics at the University of San Francisco (expected May 2028) and a part-time research assistant there, based in the San Francisco Bay Area. He works on credit risk: he was a credit officer in vehicle lending in La Paz, Bolivia (2022–24), builds credit-analysis tools and studies how fat-tailed losses make averages misleading. He is looking for a Summer 2027 internship in commercial or corporate banking, or credit analysis.
 
 Source: https://jhonpoolcastro.com/ (text copied from the site, January 2027; hidden and interactive-only parts left out). Short version: https://jhonpoolcastro.com/llms.txt
 
@@ -13,14 +13,11 @@ Page: https://jhonpoolcastro.com/
 
 Credit risk, measured in the tails.
 
-M.S. candidate in Applied Economics, University of San Francisco
+Former credit officer · M.S. candidate in Applied Economics, University of San Francisco
 
-Looking for a Summer 2027 internship in commercial or corporate banking, credit analysis or M&A.
+Looking for a Summer 2027 internship in commercial or corporate banking, or credit analysis.
 
-I study applied economics at USF and build large language model (LLM) chatbots that explain credit, interest and risk.
-
-US experience: Business Leadership Intern in Wisconsin (2025–26) and Research Assistant at USF (now).
-Before that, in Bolivia: Credit Officer (vehicle lending, 2022–24) and financial planning and analysis (FP&A) Intern at Kimberly-Clark (budgeting for three countries).
+Credit Officer in vehicle lending, La Paz (2022–24) · FP&A Intern at Kimberly-Clark · Business Leadership Intern in Wisconsin (2025–26) · Research Assistant at USF (now)
 
 Resume (PDF)
 Email me
@@ -28,16 +25,64 @@ LinkedIn
 GitHub
 
 ## Sample credit work
-How it was built →
+
+US small-business credit memo: a $350,000 term loan for a fictional Wisconsin bakery. 2.10× debt service coverage; recommendation: approve with conditions. The spread, covenants, collateral and stress tests.
 
 Credit memo (PDF, 5 pages) for a synthetic market-vendor applicant: the 5 Cs, the financial spread with every assumption, proposed terms.
 
 Underwriting dashboard (live demo): debt service coverage 1.98× against a policy floor of 1.25, debt-to-income and a sales −20% stress test.
 
-US small-business credit memo (sample): a fictional Wisconsin bakery asking for a term loan, with the spread, covenants and stress tests.
+## Experience
+
+-
+Sep 2026 – present
+
+### Research Assistant · University of San Francisco, part-time
+
+Develop and test LLM-based chatbots that explain financial concepts such as compound interest, credit, and risk to people from different socio-economic backgrounds. The research question is how a large language model could affect the lives of microfinance entrepreneurs; the project is at an early stage and has no results to report yet.
+
+-
+Nov 2025 – Mar 2026
+
+### Business Leadership Intern · Piggly Wiggly, Wisconsin
+
+Led the bakery team, overseeing daily operations and inventory rotation.
+
+-
+2025
+
+### Online poker player · self-employed, full-time
+
+Played full-time before the Wisconsin internship, after playing part-time alongside the credit job since 2022: more than 500,000 hands in all, under fixed bankroll rules (at least 50 buy-ins per stake, moving down below 30). The statistics are in Poker Variance Lab.
+
+-
+Jun 2022 – Nov 2024
+
+### Credit Officer · Motoki Ltda. (family business), La Paz, Bolivia
+
+Evaluated about 10 vehicle-loan applicants a week, reviewing financial statements and tax returns in a largely informal economy. Loans of USD 10,000–30,000 (in bolivianos), mostly for minibuses used as work vehicles and usually secured by the vehicle itself. Identified assets that borrowers with limited financial literacy could pledge as collateral, closed 2 to 5 financed sales a month depending on the season, and followed up on late payments by phone. Also handled the related vehicle sales.
+
+-
+Nov 2021 – Feb 2022
+
+### Finance FP&A Intern · Kimberly-Clark, Bolivia
+
+Supported planning and budgeting for Peru, Bolivia, and Argentina in Excel and updated the database and cost centers.
 
 ## Projects
-Project pages with charts and results →
+All projects →
+
+-
+
+### Sample credit memo: a US small-business loan
+
+2.10×
+
+debt service coverage of a fictional Wisconsin bakery; 1.44× with sales −20% and owner distributions cut
+
+A $350,000 term loan for a fictional Wisconsin bakery, written for a credit committee: the financial spread, debt service coverage after owner distributions, collateral with advance rates, covenants, stress tests and what the memo cannot see. Synthetic numbers.
+
+Credit analysis Memo
 
 -
 
@@ -61,7 +106,7 @@ of loss data before a standard backtest has an 80% chance of catching a wrong, t
 
 The same average loan loss can hide very different bad years: loss tails, concentration, a small-business borrower and pricing, with a tool for lenders. Part 2 of my study of Taleb’s Statistical Consequences of Fat Tails.
 
-Python SQL JavaScript Tool Walkthrough Write-up Part 1 Code
+Python SQL JavaScript Tool Write-up Code
 
 -
 
@@ -77,18 +122,6 @@ Python Code
 
 -
 
-### Signal or luck? Poker Variance Lab
-
-500,000+
-
-hands of my own online play, tested for skill vs. luck
-
-What a poker win rate can and can’t prove: confidence intervals, Monte Carlo drawdowns, risk of ruin, and a SQL analysis of the 10,000 public hands played by the poker AI Pluribus.
-
-Python SQL Code
-
--
-
 ### VPP value study (with a classmate)
 
 $125 a year
@@ -99,65 +132,19 @@ Do virtual power plants create value for households? The value comes from market
 
 Python R Code
 
-All project pages, with charts and results →
+-
+
+### Signal or luck? Poker Variance Lab
+
+500,000+
+
+hands of my own online play, tested for skill vs. luck
+
+What a poker win rate can and can’t prove: confidence intervals, Monte Carlo drawdowns, risk of ruin, and a SQL analysis of the 10,000 public hands played by the poker AI Pluribus.
+
+Python SQL Code
 
 More code and notebooks are on GitHub.
-
-## Latest
-
--
-
-### Part 2 for lenders: Can I trust the average loss?
-
-Project, January 1, 2027
-
-A browser tool for lenders and a write-up: the same average loan loss can hide very different bad years (simulated loan books, backtests, concentration and pricing).
-
--
-
-### Perfil Credit Bolivia: public demo and code
-
-Project, December 27, 2026
-
-A consent-based underwriting prototype for market vendors, with an online demo in English and Spanish and a five-page credit memo (synthetic data).
-
--
-
-### Presented the VPP value study in class
-
-Research, December 15, 2026
-
-With a classmate: two separately built models (R and Python) on real 2026 California and New York prices. Joining a virtual power plant is worth about $125 a year to a San Francisco household with no export credit.
-
-## Experience
-
--
-Sep 2026 – present
-
-### Research Assistant · University of San Francisco, part-time
-
-Develop and test LLM-based chatbots that explain financial concepts such as compound interest, credit, and risk to people from different socio-economic backgrounds. The research question is how a large language model could affect the lives of microfinance entrepreneurs; the project is at an early stage and has no results to report yet.
-
--
-Nov 2025 – Mar 2026
-
-### Business Leadership Intern · Piggly Wiggly, Wisconsin
-
-Led the bakery team, overseeing daily operations and inventory rotation.
-
--
-Jun 2022 – Nov 2024
-
-### Credit Officer · Motoki Ltda. (family business), La Paz, Bolivia
-
-Managed credit for vehicle loans of USD 10,000–30,000 (in bolivianos), mostly minibuses used as work vehicles and usually secured by the vehicle itself, and handled the related vehicle sales. Evaluated about 10 applicants a week by reviewing financial statements and tax returns in a largely informal economy, and closed 2 to 5 financed sales a month, depending on the season. Identified assets that borrowers with limited financial literacy could pledge as collateral, and followed up on late payments by phone.
-
--
-Nov 2021 – Feb 2022
-
-### Finance FP&A Intern · Kimberly-Clark, Bolivia
-
-Supported planning and budgeting for Peru, Bolivia, and Argentina in Excel and updated the database and cost centers.
 
 ## Education
 
@@ -188,21 +175,47 @@ Languages: Spanish (native), English (C1, Pearson Test of English General).
 
 Full history and dates: resume (PDF) and LinkedIn.
 
-## Poker and interests
+## How I think about risk
 
-- Poker I played online poker part-time alongside my credit job (2022–24), then full-time in 2025 before my internship in Wisconsin: more than 500,000 hands in all, under strict bankroll rules. It taught me variance, sample size and risk of ruin, and it led to my Poker Variance Lab.
+In lending a few ideas decide most of the outcome: a loan book has to be sized for its bad year, not its average one; a few large borrowers, or one shock they all share, can do more damage than many small defaults; and collateral and covenant headroom are what keep a lender in the game.
+
+I learned the first of them at the poker table, from Nassim Nicholas Taleb’s idea of ruin: ruin is permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
+
+His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck, which assumptions fail in the tails, and what being wrong would cost. I want to keep asking the same questions in finance.
+
+## Interests
+
+- Poker Variance, sample size and risk of ruin, learned over 500,000 hands (see Experience). It led to my Poker Variance Lab.
 
 - Generative art Fractal portraits after Francis Bacon, drawn in code with p5.js.
 
 - Reading on probability and risk For fun, not for class: how rare, extreme events change what averages can tell you.
 
-## How I think about risk
+## Latest
 
-I’m heavily influenced by Nassim Nicholas Taleb, and the idea that changed my play most was ruin. Ruin is permanent, so no edge justifies risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
+-
 
-In lending the same ideas decide most of the outcome: a loan book has to be sized for its bad year, not its average one; a few large borrowers, or one shock they all share, can do more damage than many small defaults; and collateral and covenant headroom are the bankroll that keeps a lender in the game.
+### Part 2 for lenders: Can I trust the average loss?
 
-His work on randomness and fat tails also shapes how I read results: I ask how much of an outcome could be luck, which assumptions fail in the tails, and what being wrong would cost. I want to keep asking the same questions in finance.
+Project, January 1, 2027
+
+A browser tool for lenders and a write-up: the same average loan loss can hide very different bad years (simulated loan books, backtests, concentration and pricing).
+
+-
+
+### Perfil Credit Bolivia: public demo and code
+
+Project, December 27, 2026
+
+A consent-based underwriting prototype for market vendors, with an online demo in English and Spanish and a five-page credit memo (synthetic data).
+
+-
+
+### Presented the VPP value study in class
+
+Research, December 15, 2026
+
+With a classmate: two separately built models (R and Python) on real 2026 California and New York prices. Joining a virtual power plant is worth about $125 a year to a San Francisco household with no export credit.
 
 ## Contact
 

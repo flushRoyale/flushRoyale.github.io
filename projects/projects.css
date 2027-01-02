@@ -3,11 +3,11 @@
   color-scheme: light dark;
   --red: #c8102e;
   --ink: light-dark(#14161a, #eceef1);
-  --bg: light-dark(#ffffff, #14161a);
+  --bg: light-dark(#ffffff, #0d1117);
   --band: light-dark(#f4f1ec, #1d2026);
   --mut: light-dark(#4b4f57, #a9aeb6);
   --line: light-dark(#e6e1d9, #2c3038);
-  --dark: #14161a;
+  --dark: #0d1117;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -38,8 +38,8 @@ img { max-width: 100%; height: auto; display: block; }
 .hero svg { width: 100%; }
 /* the black swan made of smaller black swans (same as the GitHub profile header) */
 #swan .ghost { fill: #000; opacity: .16; }
-#swan .b { fill: #0b0b0b; opacity: 0; animation: swan 10s ease-in-out infinite; }
-@keyframes swan { 0% { opacity: 0 } 6%, 78% { opacity: 1 } 90%, 100% { opacity: 0 } }
+#swan .b { fill: #0b0b0b; opacity: 0; animation: swan .6s ease-out forwards; }  /* fades in once and stays */
+@keyframes swan { to { opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { #swan .b { animation: none; opacity: 1; } }
 
 /* big numbers */
@@ -76,6 +76,11 @@ input[type=range] { width: 100%; accent-color: var(--red); height: 44px; }
 .cards h2 { font: 800 25px/1.12 "Archivo", sans-serif; margin: 0; }
 .cards p { margin: 0; color: #c9ccd2; font-size: 15px; }
 .cards .meta { margin-top: auto; font-size: 14px; color: #9aa0a8; }
+.cards .k { font: 600 13px "Public Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #9aa0a8; }
+.cards a.cta { background: var(--red); }
+.cards a.cta:hover { background: #b00d28; }
+.cards a.cta .k, .cards a.cta p, .cards a.cta .meta { color: #fff; }
+@media (max-width: 40rem) { .hero { padding-bottom: 28px; } #swan { max-height: 140px; } }
 
 /* steps (pivot timeline) */
 .steps { list-style: none; padding: 0; margin: 0; }
