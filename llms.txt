@@ -9,12 +9,12 @@
 - Photo: https://jhonpoolcastro.com/assets/jhon-pool-castro.jpg
 - Now: M.S. in Applied Economics (STEM-designated), University of San Francisco, Aug 2026 – May 2028 (expected). Research Assistant at USF since Sep 2026 (part-time): LLM chatbots that explain credit, interest and risk.
 - US experience: Business Leadership Intern, Piggly Wiggly, Wisconsin (Nov 2025 – Mar 2026). Led the bakery team.
-- Credit Officer, Motoki Ltda. (family business), La Paz, Bolivia (2022–2024): vehicle loans of USD 10,000–30,000, about 10 applicants a week, 2 to 5 financed sales a month.
+- Credit Officer, Motoki Ltda. (family business), La Paz, Bolivia (Jun 2022 – Nov 2024): vehicle loans of USD 10,000–30,000, about 10 applicants a week, 2 to 5 financed sales a month.
 - Finance FP&A Intern, Kimberly-Clark, Bolivia (Nov 2021 – Feb 2022): planning and budgeting for Peru, Bolivia and Argentina.
 - Degree: Bachelor's in Business Creation and Development (Licenciatura), Universidad Católica Boliviana "San Pablo", La Paz, 2018–2023.
 - Skills: Excel, R, Python, SQL, Git; builds with AI coding agents and checks results against tests.
 - Languages: Spanish (native), English (C1, Pearson Test of English General).
-- Poker: played online professionally 2022–2024, more than 500,000 hands.
+- Poker: online, part-time alongside the credit job (2022–2024), then full-time in 2025 before the Wisconsin internship; more than 500,000 hands.
 - Looking for: a Summer 2027 internship in commercial or corporate banking, credit analysis or M&A.
 - Contact: jhonpoolcastro.jcs@gmail.com · https://www.linkedin.com/in/jhon-pool-castro · https://github.com/flushRoyale
 - Identity: the Jhon Pool Castro who studies applied economics in San Francisco and works on credit risk; his only website is https://jhonpoolcastro.com
@@ -24,22 +24,22 @@
 - [Home](https://jhonpoolcastro.com/): profile, sample credit work, projects, experience, education, skills and contact.
 - [Resume (PDF)](https://jhonpoolcastro.com/assets/Jhon_Castro_CV.pdf): one-page resume.
 - [Sample credit memo: a US small-business term loan (fictional)](https://jhonpoolcastro.com/projects/us-credit-memo/): A sample credit memo by Jhon Pool Castro for a fictional Wisconsin bakery asking for a $350,000 term loan: financial spread, debt service coverage, covenants, collateral, stress tests and a recommendation. All numbers are synthetic.
-- [Perfil Credit Bolivia](https://jhonpoolcastro.com/projects/perfil-credit-bolivia/): Perfil Credit Bolivia by Jhon Pool Castro: an MVP where a market vendor in El Alto shares verified QR sales, costs and debts with one lender, confirmed with a PIN, and the lender gets a cash-flow analysis and a credit memo. TypeScript and PostgreSQL, synthetic data.
+- [Perfil Credit Bolivia](https://jhonpoolcastro.com/projects/perfil-credit-bolivia/): Perfil Credit Bolivia by Jhon Pool Castro: an MVP where a market vendor in El Alto shares her QR sales (simulated in the demo), costs and debts with one lender, confirmed with a PIN, and the lender gets a cash-flow analysis and a credit memo. TypeScript and PostgreSQL, synthetic data.
 - [Can I trust the average loss?](https://jhonpoolcastro.com/projects/fat-tails/lending/): Upload a list of loans and see, in plain English, what the average yearly loss hides: the bad year, concentration in a few borrowers, and questions for your credit team. Runs in your browser.
 - [Can I trust the average loss? (Part 2 write-up)](https://jhonpoolcastro.com/projects/fat-tails/lending/writeup/): Part 2 write-up: the same average loan loss can hide very different bad years. Simulated loan books, backtests, concentration, a small-business borrower, pricing and capital.
 - [Can I trust the average?](https://jhonpoolcastro.com/projects/fat-tails/): Upload a spreadsheet of sales or orders and learn, in plain English, whether its averages can be trusted, what to use instead and what to ask. Built on research about fat tails; runs in your browser.
 - [Can I trust the average? (paper)](https://jhonpoolcastro.com/projects/fat-tails/paper/): Working paper draft: a fat-tail diagnostic for business data, as code, as an agent skill and as a plain-language report.
 - [Fat tails explorer](https://jhonpoolcastro.com/projects/fat-tails/explorer/): An interactive explainer of fat tails: drag the tail exponent of a Pareto distribution and watch the running average, kappa and the max-to-sum plot change.
-- [Signal or luck? Poker Variance Lab](https://jhonpoolcastro.com/projects/poker-variance-lab/): A risk study of a 500,000-hand professional poker record: confidence intervals for the win rate, Monte Carlo drawdowns, risk of ruin and a SQL analysis of the poker AI Pluribus. By Jhon Pool Castro.
-- [VPP value study: do virtual power plants create value for households?](https://jhonpoolcastro.com/projects/vpp-value-study/): Graduate course project by Jhon Pool Castro and a classmate: how AI changes the cost of producing reliable economic research, tested on a virtual power plant model built twice, in R and in Python.
+- [Signal or luck? Poker Variance Lab](https://jhonpoolcastro.com/projects/poker-variance-lab/): A risk study of a 500,000-hand online poker record: confidence intervals for the win rate, Monte Carlo drawdowns, risk of ruin and a SQL analysis of the poker AI Pluribus. By Jhon Pool Castro.
+- [VPP value study: do virtual power plants create value for households?](https://jhonpoolcastro.com/projects/vpp-value-study/): Graduate course project by Jhon Pool Castro and a classmate: do virtual power plants create value for households? About $125 a year in San Francisco with no export credit. Two models, built separately in R and in Python with AI coding agents, agree on 110 of 110 rows.
 - [Live Cash Trainer](https://jhonpoolcastro.com/projects/poker-trainer/): A live no-limit hold'em cash-game trainer by Jhon Pool Castro: flop, turn and river drills, full hands, opponent tendencies and tough spots, graded only by rules with a stated source. React and TypeScript, with a smaller public demo.
 - [Fractal portraits after Bacon](https://jhonpoolcastro.com/projects/ai-art/): Generative portraits in p5.js inspired by Francis Bacon, from a curve (y = x⁶) to animated Koch-curve self-portraits. Five pieces you can run live. By Jhon Pool Castro.
-- [Projects](https://jhonpoolcastro.com/projects/): Projects by Jhon Pool Castro, M.S. Applied Economics at USF: consent-based credit underwriting for Bolivian market vendors, a risk study of a 500,000-hand poker record, an AI and research-production study on virtual power plants, and generative fractal portraits.
+- [Projects](https://jhonpoolcastro.com/projects/): Projects by Jhon Pool Castro, M.S. Applied Economics at USF: a sample US small-business credit memo, consent-based credit underwriting for Bolivian market vendors, a loan-loss tool for lenders, a risk study of a 500,000-hand poker record, a study of what virtual power plants are worth to households, and generative fractal portraits.
 - [Credit memo PDF (synthetic applicant)](https://jhonpoolcastro.com/perfil-credit-bolivia/memo.pdf): five-page credit memo from the Perfil demo.
 - [Underwriting dashboard demo](https://jhonpoolcastro.com/perfil-credit-bolivia/en/lender-application.html): live demo with synthetic data.
 
 ## Optional
 
-- [Full text of the home page and project list](https://jhonpoolcastro.com/llms-full.txt)
+- [Full text of the home page and project pages](https://jhonpoolcastro.com/llms-full.txt)
 - [LinkedIn](https://www.linkedin.com/in/jhon-pool-castro)
 - [GitHub](https://github.com/flushRoyale)

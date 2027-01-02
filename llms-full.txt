@@ -146,7 +146,7 @@ Nov 2025 – Mar 2026
 Led the bakery team, overseeing daily operations and inventory rotation.
 
 -
-2022 – 2024
+Jun 2022 – Nov 2024
 
 ### Credit Officer · Motoki Ltda. (family business), La Paz, Bolivia
 
@@ -190,7 +190,7 @@ Full history and dates: resume (PDF) and LinkedIn.
 
 ## Poker and interests
 
-- Poker I played online poker professionally from 2022 to 2024: more than 500,000 hands, under strict bankroll rules. It taught me variance, sample size and risk of ruin, and it led to my Poker Variance Lab.
+- Poker I played online poker part-time alongside my credit job (2022–24), then full-time in 2025 before my internship in Wisconsin: more than 500,000 hands in all, under strict bankroll rules. It taught me variance, sample size and risk of ruin, and it led to my Poker Variance Lab.
 
 - Generative art Fractal portraits after Francis Bacon, drawn in code with p5.js.
 
@@ -724,7 +724,7 @@ Personal project · Python, SQL · 2026
 
 # 500,000 hands prove the edge. Not its size.
 
-From 2022 to 2024 I played online poker professionally: 500,000+ hands at about 4 big blinds per 100 hands (bb/100, the poker version of a return). This project asks what a risk manager would ask: how much was skill, how much was luck, and how much capital did that edge need?
+From 2022 to 2025 I played online poker, part-time alongside my credit job and then full-time in 2025: 500,000+ hands at about 4 big blinds per 100 hands (bb/100, the poker version of a return). This project asks what a risk manager would ask: how much was skill, how much was luck, and how much capital did that edge need?
 
 Code and full results
 
