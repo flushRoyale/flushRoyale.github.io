@@ -193,9 +193,9 @@ Loan requested: $350k term loan, 7 years, 8.5% fixed, fully amortizing, about $5
 
 | Total uses | 350.0
 
-Refinancing the note saves about $4.5k of interest a year. It also moves $130k onto a 7-year schedule, and that is where part of the coverage comes from: left on its own schedule, the note would cost about $52k a year and coverage on the request would be about 1.5×. The refinanced equipment has about 6 years of life left; the blanket lien and the guarantee cover the last year.
+Refinancing cuts the rate on the $130k from 12% to 8.5%, about $4k less interest in the first year, though the longer schedule means more interest over the life of the loan. It also moves $130k onto a 7-year schedule, and that is where part of the coverage comes from: left on its own schedule, the note would cost about $52k a year and coverage on the request would be about 1.5×. The refinanced equipment has about 6 years of life left; the blanket lien and the guarantee cover the last year.
 
-Why the ovens: two grocery chains have signed letters of intent for about $180k a year of wholesale bread starting in mid-2027. The current ovens run at capacity on weekdays. I gave no credit for the new sales in the coverage numbers. If they come in, the largest customer falls from 19% to about 17.5% of sales.
+Why the ovens: two grocery chains have signed letters of intent for about $180k a year of wholesale bread starting in mid-2027. The current ovens run at capacity on weekdays. I gave no credit for the new sales in the coverage numbers. If they come in, the largest customer falls from 19.25% to about 17.5% of sales.
 
 The van: it replaces a delivery contractor paid $38k in FY2026. A driver, fuel and insurance will cost about $34k, so I left EBITDA unchanged.
 
@@ -245,7 +245,7 @@ Sales grew 25% in two years, almost all from wholesale. Retail was flat and fell
 
 ## Balance sheet and debt
 
-$ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, and renews every year. Its limit drops from $150k to $75k to match its borrowing base.
+$ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, and renews every year. Its limit drops from $150k to $65k, its borrowing base.
 
 | | FY2025 | FY2026 | Pro forma
 
@@ -291,15 +291,11 @@ $ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and t
 
 | Debt schedule (request) | Before | After | Rate | Annual service after
 
-| Line of credit ($75k limit) | 50 | 50 | 8.00% float | 4.0
+| Line of credit ($65k limit) | 50 | 50 | 8.00% float | 4.0
 
 | Equipment note (paid off) | 130 | – | 12.0% fixed | –
 
-| New term loan | – | 350 | 8.5% fixed | 66.5
-
-| Total | 180 | 400 | | 70.5
-
-## Debt service …
+| New term …
 
 (Shortened here; the full page is at the link above.)
 
