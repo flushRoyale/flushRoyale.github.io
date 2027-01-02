@@ -26,7 +26,7 @@ LinkedIn
 
 ## Sample credit work
 
-US small-business credit memo. A made-up Wisconsin bakery asks for a $350,000 term loan. Debt service coverage is 2.10×, and I recommend approving it with conditions.
+US small-business credit memo. A made-up Wisconsin bakery asks for a $350,000 term loan. Coverage is 2.10×, but losing its largest customer would sink it, so I recommend a smaller $310,000 loan with $40,000 from the owner.
 
 Credit memo (PDF, 5 pages). I wrote it for a made-up market vendor in El Alto, Bolivia. It covers the 5 Cs and the spread and lists its assumptions.
 
@@ -169,75 +169,77 @@ Sample credit memo · fictional borrower · synthetic numbers · January 2027
 
 # Example Bakery Co.: a $350,000 equipment and refinance term loan.
 
-A Wisconsin bakery with two stores and a growing wholesale business asks for a 7-year loan to buy two ovens and a delivery van and to pay off a 12% equipment note. I wrote this memo the way I would for a credit committee. The business and every number are made up.
+A Wisconsin bakery with two stores and a growing wholesale business asks for a 7-year loan to buy two ovens and a delivery van and to pay off a 12% equipment note. The business and every number are made up.
 
-Recommendation: approve with conditions
+Recommendation: approve $310k with conditions
 
-2.10× debt service coverage after all owner distributions, FY2026 (policy minimum 1.25×)
+2.10× debt service coverage on the $350k request, FY2026, after all owner distributions (policy minimum 1.25×)
 
-1.44× funded debt to EBITDA at closing, line of credit included (covenant maximum 3.0×)
+1.44× funded debt to EBITDA at closing on the request, line of credit included (covenant maximum 3.0×)
 
-18% drop in sales the loan can absorb before coverage falls below 1.25×, with discretionary draws stopped
+1.27× coverage if the largest customer leaves, on the recommended $310k loan with $40k from the owner (1.13× on the request)
 
 ## Request
 
-Loan: $350k term loan, 7 years, 8.5% fixed, fully amortizing, about $5,543 a month ($66.5k a year).
+Loan requested: $350k term loan, 7 years, 8.5% fixed, fully amortizing, about $5,543 a month ($66.5k a year).
 
-| Sources and uses ($k) | Amount
+| Uses ($k) | Amount
 
-| Two deck ovens (wholesale capacity) | 150.0
+| Two deck ovens for the wholesale kitchen at the larger store | 150.0
 
 | Refrigerated delivery van | 70.0
 
-| Pay off the 12% equipment note | 130.0
+| Pay off the 12% equipment note (no prepayment penalty; matures 2029) | 130.0
 
-| Total uses = new term loan | 350.0
+| Total uses | 350.0
 
-The owner puts no cash into the purchase and keeps $98k of cash, about 20 days of sales, as a buffer. Refinancing the 12% note saves about $4.5k of interest a year. A 10% down payment ($22k) is a reasonable alternative if the committee prefers it.
+The oven quote includes delivery, installation and the electrical work. Refinancing the note saves about $4.5k of interest a year. The refinanced $130k moves to a 7-year schedule on equipment with about 6 years of life left; the blanket lien and the guarantee cover the last year.
+
+The van replaces a delivery contractor paid $38k in FY2026. A driver, fuel and insurance will cost about $34k, so I left EBITDA unchanged and did not count the saving.
 
 Borrower: family-owned LLC, founded 2014. Wholesale to regional grocery stores is 55% of sales. The owner-manager works in the business full time and guarantees the loan personally.
 
-Statements: FY2024 and FY2025 reviewed by a CPA. FY2026 is company-prepared because the year closed a few weeks ago; I would match it to the 2026 tax return once filed.
+Statements: FY2024 and FY2025 reviewed by a CPA. FY2026 is company-prepared because the year closed a few weeks ago.
 
 ## Income statement
 
-Fiscal years ending December, $ thousands. Ratios use unrounded figures.
+Fiscal years ending December, $ thousands.
 
 | | FY2024 | FY2025 | FY2026
 
-| Revenue | 1,420 | 1,610 | 1,780
+| Revenue | 1,420.0 | 1,610.0 | 1,780.0
 
-| of which wholesale | 639 | 805 | 979
+| of which wholesale | 639.0 | 805.0 | 979.0
 
-| Ingredients and packaging (48% of sales) | 682 | 773 | 854
+| Ingredients and packaging (48% of sales) | 681.6 | 772.8 | 854.4
 
-| Fixed production costs (bakers, oven upkeep) | 142 | 145 | 142
+| Fixed production costs (bakers, oven upkeep) | 142.0 | 144.9 | 142.4
 
-| Gross profit | 596 | 692 | 783
+| Gross profit | 596.4 | 692.3 | 783.2
 
 | gross margin | 42.0% | 43.0% | 44.0%
 
-| Operating costs (FY2026: owner salary $85k, rent for both stores $96k) | 430 | 470 | 505
+| Operating costs (FY2026: owner salary $85k, rent for both stores $96k) | 430.0 | 470.0 | 505.0
 
 | EBITDA | 166.4 | 222.3 | 278.2
 
-| Depreciation | 60 | 60 | 60
+| Depreciation | 60.0 | 60.0 | 60.0
 
-| Interest | 29 | 27 | 22
+| Interest | 28.8 | 26.5 | 21.9
 
-| Net income (pass-through, before the owner's taxes) | 78 | 136 | 196
+| Net income (pass-through, before the owner’s taxes) | 77.6 | 135.8 | 196.3
 
-| Owner distributions | 90 | 100 | 110
+| Owner distributions | 90.0 | 100.0 | 110.0
 
-| for the owner's income taxes (about 30%) | 23 | 41 | 59
+| for the owner’s income taxes (30%) | 23.3 | 40.7 | 58.9
 
-| discretionary draws | 67 | 59 | 51
+| discretionary draws | 66.7 | 59.3 | 51.1
 
-Sales grew 25% in two years, almost all from wholesale. Margin rose from 42% to 44% because production costs are mostly fixed and more volume spreads them. That works in reverse too, and the stress tests below use it.
+Sales grew 25% in two years, almost all from wholesale. Margin rose from 42% to 44% because production costs are mostly fixed, so more volume spreads them. The same fixed costs cut margin quickly when sales fall, which the stress tests use.
 
 ## Balance sheet and debt
 
-$ thousands. Pro forma = FY2026 plus the new loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, and renews every year.
+$ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, and renews every year.
 
 | | FY2025 | FY2026 | Pro forma
 
@@ -259,7 +261,11 @@ $ thousands. Pro forma = FY2026 plus the new loan, the new equipment and the pay
 
 | Equipment note, 12% | 165 | 130 | –
 
+| due within a year | 35 | 39 | –
+
 | New term loan, 8.5% | – | – | 350
+
+| due within a year | – | – | 38
 
 | Total liabilities | 294 | 260 | 480
 
@@ -269,15 +275,15 @@ $ thousands. Pro forma = FY2026 plus the new loan, the new equipment and the pay
 
 | Funded debt to EBITDA | 0.65× | 1.44×
 
-| Total liabilities to net worth | 1.17× | 2.17×
+| Total liabilities to net worth | 1.18× | 2.17×
 
-| Current ratio | 1.43 | 1.43
+| Current ratio (current debt included) | 1.43 | 1.43
 
 | Receivable days (on wholesale sales) | 35 | 35
 
-| Inventory days | 15 | 15
+| Inventory days (on cost of goods) | 15 | 15
 
-| Debt schedule | Balance before | Balance after | Rate | Annual service after
+| Debt schedule | Before | After | Rate | Annual service after
 
 | Line of credit ($150k limit) | 50 | 50 | 8.00% float | 4.0
 
@@ -291,25 +297,15 @@ $ thousands. Pro forma = FY2026 plus the new loan, the new equipment and the pay
 
 Coverage = (EBITDA − unfinanced capex − all owner distributions) ÷ scheduled principal and interest on all debt.
 
-FY2026 on the new debt: $278.2k EBITDA − $20.0k maintenance capex − $110.0k distributions = $148.2k, against $70.5k of debt service: 2.10×. Before discretionary draws it is 2.83×. On the old debt ($56.7k a year) FY2026 coverage was 2.61×.
+FY2026 on the requested debt: $278.2k EBITDA − $20.0k maintenance capex − $110.0k distributions = $148.2k, against $70.5k of debt service: 2.10×. Before discretionary draws, using FY2026’s actual taxes, it is 2.83×. Maintenance capex was $18k, $19k and $20k in the last three years.
 
-Maintenance capex was $18k, $19k and $21k in the last three years. The new ovens carry a two-year warranty, so I kept $20k.
+| Coverage of the new debt service, by year | FY2024 | FY2025 | FY2026
 
-Including rent for both stores, fixed charge coverage is ($278.2k + $96.0k rent − $20.0k − $110.0k) ÷ ($70.5k + $96.0k) = 1.47×.
+| Requested $350k ($70.5k a year) | 0.80× | 1.45× | 2.10×
 
-## Stress tests
+| Recommended $310k ($62.9k a year) | 0.90× | 1.63× | 2.36×
 
-Ingredients move with sales; production and operating costs do not. Owner taxes are recomputed at 30% of pro forma taxable income (depreciation $91k, interest $32k).
-
-| Scenario | EBITDA | Coverage | Debt to EBITDA | Passes?
-
-| Base, FY2026 distributions ($110k) | 278.2 | 2.10× | 1.44× | yes
-
-| Line of credit +2 points (the term loan is fixed) | 278.2 | 2.07× | 1.44× | yes
-
-| Ingredient costs up 2 points of sales, distributions $110k | 242.6 | 1.60× | 1.65× | yes
-
-| Sales −10%, draws continue …
+The case rests on FY2026, which nobody has reviewed yet. FY2025, which a CPA reviewed, covers the requested debt only 1.45×, and FY2024 would not have covered it at all. The jump comes from $340k of new wholesale sales in two years. That is …
 
 (Shortened here; the full page is at the link above.)
 
