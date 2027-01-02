@@ -13,9 +13,9 @@ Skip to content
 
 # Jhon Pool Castro
 
-Credit risk, measured in the tails.
+Vehicle-loan credit officer, 2022–2024. Now an M.S. student in applied economics.
 
-Former credit officer · M.S. candidate in Applied Economics, University of San Francisco
+M.S. in Applied Economics, University of San Francisco, expected May 2028
 
 Looking for a Summer 2027 internship in commercial or corporate banking, or credit analysis.
 
@@ -28,7 +28,7 @@ LinkedIn
 
 US small-business credit memo. A made-up Wisconsin bakery asks for a $350,000 term loan. Debt service coverage is 2.10×, and I recommend approving it with conditions.
 
-Credit memo (PDF, 5 pages). Written for a made-up market vendor in El Alto, Bolivia, with the 5 Cs, the spread and every assumption behind it.
+Credit memo (PDF, 5 pages). I wrote it for a made-up market vendor in El Alto, Bolivia. It covers the 5 Cs and the spread and lists its assumptions.
 
 Underwriting dashboard (live demo). The same vendor at 1.98× debt service coverage against a 1.25 floor, with debt-to-income and a test of a 20% drop in sales.
 
@@ -86,9 +86,9 @@ All projects →
 
 167 years
 
-of loss data before a standard backtest has an 80% chance of catching a wrong, thin-tailed capital model (simulated loan book)
+of loss history a standard backtest needs before it has an 80% chance of flagging a capital model that understates tail losses (simulated loan book)
 
-Two loan books can have the same average loss and very different bad years. The tool lets a lender see why, through loss tails, concentration and pricing. It is part 2 of my study of Taleb’s Statistical Consequences of Fat Tails.
+Two loan books can have the same average loss and very different bad years. Give the tool a loan book and it shows how bad a bad year can get and how much of it comes from a few borrowers. It is part 2 of my study of Taleb’s Statistical Consequences of Fat Tails.
 
 Python SQL JavaScript Tool Write-up Code
 
@@ -106,21 +106,9 @@ Python Code
 
 -
 
-### VPP value study (with a classmate)
-
-$125 a year
-
-value of joining a VPP for a San Francisco household with no export credit; $0 with full wholesale credit
-
-Do virtual power plants create value for households? The value comes from market access, not from coordinating the batteries. I built the R model and my classmate built the Python one on our own. They agree on all 110 rows of real 2026 California and New York prices.
-
-Python R Code
-
--
-
 ### All projects →
 
-Eight projects with charts, code and write-ups: the credit work above, research, and a few side projects.
+All eight projects with code and write-ups, including a study of what virtual power plants are worth to households and a few side projects.
 
 More code and notebooks are on GitHub.
 
@@ -131,7 +119,7 @@ Aug 2026 – May 2028 (expected)
 
 ### University of San Francisco
 
-Master of Science in Applied Economics (STEM-designated). A program with training in econometrics, causal inference, and data science.
+Master of Science in Applied Economics (STEM-designated). Courses include econometrics, causal inference and data science.
 
 -
 2018 – 2023
@@ -143,7 +131,7 @@ Bachelor’s in Business Creation and Development (Licenciatura), School of Prod
 -
 Training and honors
 
-Forage virtual job simulation: J.P. Morgan Investment Banking · HarvardX: Data Science: Probability and Visualization · AI Saturdays La Paz: Machine Learning track (2021), with a Demo Day project on machine learning for productivity decisions in the textile industry · LinuxFoundationX: Blockchain · Falling Walls Lab Bolivia 2020: finalist, pitched a 3D-printing business concept.
+Forage virtual job simulation: J.P. Morgan Investment Banking · HarvardX: Data Science: Probability and Visualization · AI Saturdays La Paz: Machine Learning track (2021), with a Demo Day project on machine learning for productivity decisions in the textile industry.
 
 ## Skills and languages
 
@@ -155,15 +143,15 @@ Full history and dates: resume (PDF) and LinkedIn.
 
 ## How I think about risk
 
-In lending, a few ideas decide most of the outcome. A loan book has to survive its bad year, and the average year says little about that. A few large borrowers, or one shock they all share, can do more damage than many small defaults. Collateral and covenant headroom are what keep a lender in the game.
+I think a loan book has to survive its bad year, and the average year says little about that. A few large borrowers, or one shock they all share, can do more damage than many small defaults. Collateral and covenant room give a lender time to act when a borrower starts to struggle.
 
-I learned the first one playing poker, from Nassim Nicholas Taleb’s idea of ruin. Ruin is permanent, so no edge is worth risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
+I learned the first part playing poker, from Nassim Nicholas Taleb’s writing on ruin: I never took a bet that could wipe out my bankroll. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.
 
 ## Interests
 
 - Generative art Fractal portraits after Francis Bacon, drawn in code with p5.js.
 
-- Reading on probability and risk On my own time: how rare, extreme events change what an average can tell you.
+- Reading on probability and risk I read about rare events and risk in my own time.
 
 ## Contact
 
@@ -221,7 +209,7 @@ Costs of goods move with sales; operating costs are fixed in the short run.
 
 | Base case, FY2026 | $278k | 2.10× | yes
 
-| Rate +2 points (if repriced) | $278k | 1.95× | yes
+| Rates +2 points on the line of credit and on a refinanced term loan | $278k | 1.95× | yes
 
 | Sales −20%, distributions unchanged | $122k | -0.12× | no
 
@@ -245,7 +233,7 @@ Orderly liquidation values (advance rates) are assumptions.
 
 | Total | | | $260k
 
-Collateral covers about 74% of the loan, a shortfall of $90k. The loan relies on cash flow first; the shortfall is covered by the owner's personal guarantee, or the bank could use the SBA 7(a) program, which guarantees up to 75% of loans above $150,000.
+Collateral covers about 74% of the loan, a shortfall of $90k. The loan relies on cash flow first; the owner's personal guarantee partly mitigates the shortfall, but I cannot size it without a personal financial statement. If the committee wants less exposure and the borrower meets SBA eligibility, including the credit-elsewhere test, the SBA 7(a) program guarantees up to 75% of loans above $150,000.
 
 ## The five Cs
 

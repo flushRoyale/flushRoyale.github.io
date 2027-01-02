@@ -230,7 +230,7 @@
   .pc-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .pc-links a { position: relative; z-index: 1; font-weight: 600; display: inline-flex; align-items: center; min-height: 28px; }
   @media (pointer: coarse) { .pc-links a { min-height: 44px; } }
-  .pc.more { justify-content: center; background: var(--soft); margin-top: 0; }
+  .pc.more { justify-content: center; background: var(--soft); margin-top: 0; grid-column: 1 / -1; }
   .pc.more .d { margin-top: 8px; }
   @media (max-width: 30rem) { .pc-top { grid-template-columns: minmax(0, 1fr); } .pc .anim { display: none; } }
 
@@ -366,8 +366,8 @@
   <header class="banner">
     <div>
       <h1>Jhon Pool Castro</h1>
-      <p class="tagline">Credit risk, measured in the tails.</p>
-      <p class="role">Former credit officer &middot; M.S. candidate in Applied Economics, University of San Francisco</p>
+      <p class="tagline">Vehicle-loan credit officer, 2022&ndash;2024. Now an M.S. student in applied economics.</p>
+      <p class="role">M.S. in Applied Economics, University of San Francisco, expected May 2028</p>
       <p class="ask">Looking for a Summer 2027 internship in commercial or corporate banking, or credit analysis.</p>
       <p class="btns">
         <a class="btn solid" href="assets/Jhon_Castro_CV.pdf">Resume (PDF)</a>
@@ -391,7 +391,7 @@
         </a>
         <a class="sample" href="https://jhonpoolcastro.com/perfil-credit-bolivia/memo.pdf">
           <img src="projects/perfil-credit-bolivia/memo-page-1.jpg" width="900" height="1273" loading="lazy" alt="Page 1 of a five-page credit memo for a synthetic market-vendor applicant: applicant details, the recommendation and key figures against the lender's policy">
-          <span><b>Credit memo (PDF, 5 pages).</b> Written for a made-up market vendor in El Alto, Bolivia, with the 5 Cs, the spread and every assumption behind it.</span>
+          <span><b>Credit memo (PDF, 5 pages).</b> I wrote it for a made-up market vendor in El Alto, Bolivia. It covers the 5 Cs and the spread and lists its assumptions.</span>
         </a>
         <a class="sample" href="https://jhonpoolcastro.com/perfil-credit-bolivia/en/lender-application.html">
           <img src="projects/perfil-credit-bolivia/dashboard.jpg" width="1280" height="658" loading="lazy" alt="The lender's underwriting dashboard for the synthetic applicant: debt service coverage 1.98 against a policy floor of 1.25, and a recommendation to approve">
@@ -435,12 +435,12 @@
             <div>
               <h3><a class="pc-main" href="projects/fat-tails/lending/">Can I trust the average loss?</a></h3>
               <p class="n">167 years</p>
-              <p class="nl">of loss data before a standard backtest has an 80% chance of catching a wrong, thin-tailed capital model (simulated loan book)</p>
+              <p class="nl">of loss history a standard backtest needs before it has an 80% chance of flagging a capital model that understates tail losses (simulated loan book)</p>
             </div>
             <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><path class="draw" d="M2.5,65.2 L5.1,63.3 L7.6,63.6 L10.2,62.7 L12.8,62.0 L15.3,62.8 L17.8,63.3 L20.4,61.2 L22.9,61.6 L25.5,62.0 L28.0,10.0 L30.6,14.4 L33.1,16.9 L35.7,20.1 L38.2,22.7 L40.8,25.4 L43.3,27.4 L45.9,28.2 L48.4,30.0 L51.0,31.2 L53.5,32.5 L56.1,34.0 L58.6,34.9 L61.2,35.9 L63.7,37.1 L66.3,38.2 L68.8,38.3 L71.4,39.2 L73.9,39.8 L76.5,39.8 L79.0,40.3 L81.6,39.8 L84.1,40.5 L86.7,40.8 L89.2,41.4 L91.8,40.7 L94.3,40.7 L96.9,41.3 L99.4,42.0 L102.0,42.5 L104.5,40.9 L107.1,41.4 L109.6,41.8 L112.2,35.2 L114.7,35.8 L117.3,36.4 L119.8,37.0 L122.4,37.5 L124.9,38.0 L127.5,37.8 L130.0,38.2 L132.6,37.9 L135.1,38.0 L137.7,32.8 L140.2,33.3 L142.8,33.9 L145.3,34.0 L147.9,33.0 L150.4,33.0 L153.0,33.5" stroke="currentColor" fill="none" stroke-width="2.5" pathLength="1"/>
 <text x="154" y="86" text-anchor="end" class="lbl">the average, as data arrive</text></svg>
           </div>
-          <p class="d">Two loan books can have the same average loss and very different bad years. The tool lets a lender see why, through loss tails, concentration and pricing. It is part 2 of my study of Taleb&rsquo;s <i>Statistical Consequences of Fat Tails</i>.</p>
+          <p class="d">Two loan books can have the same average loss and very different bad years. Give the tool a loan book and it shows how bad a bad year can get and how much of it comes from a few borrowers. It is part 2 of my study of Taleb&rsquo;s <i>Statistical Consequences of Fat Tails</i>.</p>
           <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#e38c00"></i>SQL</span><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></span><span class="pc-links"><a href="projects/fat-tails/lending/">Tool</a><a href="projects/fat-tails/lending/writeup/">Write-up</a><a href="https://github.com/flushRoyale/statistical-consequences-of-fat-tails" rel="noopener">Code</a></span></div>
         </li>
         <li class="pc">
@@ -455,23 +455,9 @@
           <p class="d">I compared the US with six Latin American economies on World Bank data. In all seven specifications the effect in Latin America is indistinguishable from zero. It is an association study, so it can&rsquo;t show cause and effect.</p>
           <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span></span><span class="pc-links"><a href="https://github.com/flushRoyale/credit-growth-latam" rel="noopener">Code</a></span></div>
         </li>
-        <li class="pc">
-          <div class="pc-top">
-            <div>
-              <h3><a class="pc-main" href="projects/vpp-value-study/">VPP value study (with a classmate)</a></h3>
-              <p class="n">$125 a year</p>
-              <p class="nl">value of joining a VPP for a San Francisco household with no export credit; $0 with full wholesale credit</p>
-            </div>
-            <svg class="anim" viewBox="-6 -4 166 96" aria-hidden="true" focusable="false"><path class="draw" d="M0.0,45.0 L7.5,42.4 L15.0,38.1 L22.5,31.7 L30.0,24.5 L37.5,19.1 L45.0,18.0 L52.5,22.4 L60.0,31.1 L67.5,41.5 L75.0,50.6 L82.5,56.3 L90.0,58.7 L97.5,59.3 L105.0,59.9 L112.5,61.9 L120.0,64.6 L127.5,66.1 L135.0,64.2 L142.5,57.8 L150.0,47.6" stroke="currentColor" fill="none" stroke-width="5" opacity=".35" pathLength="1"/>
-<path class="draw late" d="M0.0,45.0 L7.5,42.4 L15.0,38.1 L22.5,31.7 L30.0,24.5 L37.5,19.1 L45.0,18.0 L52.5,22.4 L60.0,31.1 L67.5,41.5 L75.0,50.6 L82.5,56.3 L90.0,58.7 L97.5,59.3 L105.0,59.9 L112.5,61.9 L120.0,64.6 L127.5,66.1 L135.0,64.2 L142.5,57.8 L150.0,47.6" stroke="#8b949e" fill="none" stroke-width="1.8" stroke-dasharray="1" pathLength="1"/>
-<text x="150" y="86" text-anchor="end" class="lbl">R and Python: 110/110</text></svg>
-          </div>
-          <p class="d">Do virtual power plants create value for households? The value comes from market access, not from coordinating the batteries. I built the R model and my classmate built the Python one on our own. They agree on all 110 rows of real 2026 California and New York prices.</p>
-          <div class="pc-foot"><span class="tags"><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="lang"><i style="background:#198CE7"></i>R</span></span><span class="pc-links"><a href="https://github.com/flushRoyale/vpp-value-study" rel="noopener">Code</a></span></div>
-        </li>
       <li class="pc more">
           <h3><a class="pc-main" href="projects/">All projects &rarr;</a></h3>
-          <p class="d">Eight projects with charts, code and write-ups: the credit work above, research, and a few side projects.</p>
+          <p class="d">All eight projects with code and write-ups, including a study of what virtual power plants are worth to households and a few side projects.</p>
         </li>
       </ul>
       <p class="note" id="gh-soon" hidden>Python and R notebooks are moving to GitHub. The link will appear here.</p>
@@ -483,12 +469,12 @@
       <ol class="rows">
         <li><p class="when">Aug 2026 &ndash; May 2028 (expected)</p><div>
           <h3>University of San Francisco</h3>
-          <p>Master of Science in Applied Economics (STEM-designated). A program with training in econometrics, causal inference, and data science.</p></div></li>
+          <p>Master of Science in Applied Economics (STEM-designated). Courses include econometrics, causal inference and data science.</p></div></li>
         <li><p class="when">2018 &ndash; 2023</p><div>
           <h3>Universidad Cat&oacute;lica Boliviana &ldquo;San Pablo&rdquo; <span class="org">&middot; La Paz, Bolivia</span></h3>
           <p>Bachelor&rsquo;s in Business Creation and Development (Licenciatura), School of Production and Competitiveness. Bilingual program with about half of the courses taught in English.</p></div></li>
         <li><p class="when">Training and honors</p><div>
-          <p>Forage virtual job simulation: J.P. Morgan Investment Banking &middot; HarvardX: Data Science: Probability and Visualization &middot; AI Saturdays La Paz: Machine Learning track (2021), with a Demo Day project on machine learning for productivity decisions in the textile industry &middot; LinuxFoundationX: Blockchain &middot; Falling Walls Lab Bolivia 2020: finalist, pitched a 3D-printing business concept.</p></div></li>
+          <p>Forage virtual job simulation: J.P. Morgan Investment Banking &middot; HarvardX: Data Science: Probability and Visualization &middot; AI Saturdays La Paz: Machine Learning track (2021), with a Demo Day project on machine learning for productivity decisions in the textile industry.</p></div></li>
       </ol>
     </section>
 
@@ -502,8 +488,8 @@
     <section id="risk">
       <h2 class="sh">How I think about risk</h2>
       <div class="risk">
-        <p>In lending, a few ideas decide most of the outcome. A loan book has to survive its bad year, and the average year says little about that. A few large borrowers, or one shock they all share, can do more damage than many small defaults. Collateral and covenant headroom are what keep a lender in the game.</p>
-        <p>I learned the first one playing poker, from Nassim Nicholas Taleb&rsquo;s idea of ruin. Ruin is permanent, so no edge is worth risking it. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.</p>
+        <p>I think a loan book has to survive its bad year, and the average year says little about that. A few large borrowers, or one shock they all share, can do more damage than many small defaults. Collateral and covenant room give a lender time to act when a borrower starts to struggle.</p>
+        <p>I learned the first part playing poker, from Nassim Nicholas Taleb&rsquo;s writing on ruin: I never took a bet that could wipe out my bankroll. I kept at least 50 buy-ins for a stake and moved down when I fell below 30.</p>
         <figure class="fig2" id="fig2" aria-labelledby="fig2-cap" hidden>
           <div class="f2" id="f2" role="img"></div>
           <figcaption id="fig2-cap"><strong>Figure 2.</strong> <span id="fig2-text"></span></figcaption>
@@ -521,7 +507,7 @@
       <h2 class="sh">Interests</h2>
       <ul class="skills">
         <li><b>Generative art</b><span><a href="projects/ai-art/">Fractal portraits after Francis Bacon</a>, drawn in code with p5.js.</span></li>
-        <li><b>Reading on probability and risk</b><span>On my own time: how rare, extreme events change what an average can tell you.</span></li>
+        <li><b>Reading on probability and risk</b><span>I read about rare events and risk in my own time.</span></li>
       </ul>
     </section>
 
@@ -549,7 +535,7 @@
     linkedin: "https://www.linkedin.com/in/jhon-pool-castro",
     github: "https://github.com/flushRoyale",  // null hides every GitHub link
     url: "https://jhonpoolcastro.com/",  // this page's own address; also in the canonical link and JSON-LD in the head
-    variant: "trading"  // this page also serves as the Trading version, so updates pinned to "trading" show first
+    variant: "banking"
   };
 
   // ---------- Latest: the update log ----------
