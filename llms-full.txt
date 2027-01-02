@@ -173,11 +173,11 @@ A Wisconsin bakery with two stores and a growing wholesale business asks for a 7
 
 Recommendation: approve $310k with conditions
 
-2.10× debt service coverage on the $350k request, FY2026, after all owner distributions (policy minimum 1.25×)
+2.36× debt service coverage on the recommended $310k loan, FY2026, after all owner distributions (2.10× on the $350k request)
 
-1.44× funded debt to EBITDA at closing on the request, line of credit included (covenant maximum 3.0×)
+1.29× funded debt to EBITDA at closing, line of credit included (1.44× on the request; covenant maximum 3.0×)
 
-1.27× coverage if the largest customer leaves, on the recommended $310k loan with $40k from the owner (1.13× on the request)
+1.27× coverage if the largest customer leaves (1.13× on the request)
 
 ## Request
 
@@ -185,7 +185,7 @@ Loan requested: $350k term loan, 7 years, 8.5% fixed, fully amortizing, about $5
 
 | Uses ($k) | Amount
 
-| Two deck ovens for the wholesale kitchen at the larger store | 150.0
+| Two deck ovens for the wholesale kitchen at the larger store (quote includes $12k of installation) | 150.0
 
 | Refrigerated delivery van | 70.0
 
@@ -193,9 +193,11 @@ Loan requested: $350k term loan, 7 years, 8.5% fixed, fully amortizing, about $5
 
 | Total uses | 350.0
 
-The oven quote includes delivery, installation and the electrical work. Refinancing the note saves about $4.5k of interest a year. The refinanced $130k moves to a 7-year schedule on equipment with about 6 years of life left; the blanket lien and the guarantee cover the last year.
+Refinancing the note saves about $4.5k of interest a year. It also moves $130k onto a 7-year schedule, and that is where part of the coverage comes from: left on its own schedule, the note would cost about $52k a year and coverage on the request would be about 1.5×. The refinanced equipment has about 6 years of life left; the blanket lien and the guarantee cover the last year.
 
-The van replaces a delivery contractor paid $38k in FY2026. A driver, fuel and insurance will cost about $34k, so I left EBITDA unchanged and did not count the saving.
+Why the ovens: two grocery chains have signed letters of intent for about $180k a year of wholesale bread starting in mid-2027. The current ovens run at capacity on weekdays. I gave no credit for the new sales in the coverage numbers. If they come in, the largest customer falls from 19% to about 17.5% of sales.
+
+The van: it replaces a delivery contractor paid $38k in FY2026. A driver, fuel and insurance will cost about $34k, so I left EBITDA unchanged.
 
 Borrower: family-owned LLC, founded 2014. Wholesale to regional grocery stores is 55% of sales. The owner-manager works in the business full time and guarantees the loan personally.
 
@@ -209,7 +211,9 @@ Fiscal years ending December, $ thousands.
 
 | Revenue | 1,420.0 | 1,610.0 | 1,780.0
 
-| of which wholesale | 639.0 | 805.0 | 979.0
+| wholesale | 639.0 | 805.0 | 979.0
+
+| retail (two stores) | 781.0 | 805.0 | 801.0
 
 | Ingredients and packaging (48% of sales) | 681.6 | 772.8 | 854.4
 
@@ -223,6 +227,8 @@ Fiscal years ending December, $ thousands.
 
 | EBITDA | 166.4 | 222.3 | 278.2
 
+| EBITDA margin | 11.7% | 13.8% | 15.6%
+
 | Depreciation | 60.0 | 60.0 | 60.0
 
 | Interest | 28.8 | 26.5 | 21.9
@@ -235,11 +241,11 @@ Fiscal years ending December, $ thousands.
 
 | discretionary draws | 66.7 | 59.3 | 51.1
 
-Sales grew 25% in two years, almost all from wholesale. Margin rose from 42% to 44% because production costs are mostly fixed, so more volume spreads them. The same fixed costs cut margin quickly when sales fall, which the stress tests use.
+Sales grew 25% in two years, almost all from wholesale. Retail was flat and fell slightly in FY2026. Fixed production costs held steady while volume grew, because a dough sheeter bought in 2025 replaced an overnight baking shift. That lifted the margin from 42% to 44%, and it works in reverse when sales fall; see the stress tests.
 
 ## Balance sheet and debt
 
-$ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, and renews every year.
+$ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, renews every year, and is limited to a borrowing base.
 
 | | FY2025 | FY2026 | Pro forma
 
@@ -271,19 +277,19 @@ $ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and t
 
 | Owner’s equity | 135 | 221 | 221
 
-| Ratio | FY2026 | Pro forma
+| Ratio | FY2026 | Pro forma, request | Pro forma, recommended
 
-| Funded debt to EBITDA | 0.65× | 1.44×
+| Funded debt to EBITDA | 0.65× | 1.44× | 1.29×
 
-| Total liabilities to net worth | 1.18× | 2.17×
+| Total liabilities to net worth | 1.18× | 2.17× | 1.68×
 
-| Current ratio (current debt included) | 1.43 | 1.43
+| Current ratio (current debt included) | 1.43 | 1.43 | 1.47
 
-| Receivable days (on wholesale sales) | 35 | 35
+| Receivable days (on wholesale sales) | 35 | 35 | 35
 
-| Inventory days (on cost of goods) | 15 | 15
+| Inventory days (on cost of goods) | 15 | 15 | 15
 
-| Debt schedule | Before | After | Rate | Annual service after
+| Debt schedule (request) | Before | After | Rate | Annual service after
 
 | Line of credit ($150k limit) | 50 | 50 | 8.00% float | 4.0
 
@@ -295,17 +301,7 @@ $ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and t
 
 ## Debt service coverage
 
-Coverage = (EBITDA − unfinanced capex − all owner distributions) ÷ scheduled principal and interest on all debt.
-
-FY2026 on the requested debt: $278.2k EBITDA − $20.0k maintenance capex − $110.0k distributions = $148.2k, against $70.5k of debt service: 2.10×. Before discretionary draws, using FY2026’s actual taxes, it is 2.83×. Maintenance capex was $18k, $19k and $20k in the last three years.
-
-| Coverage of the new debt service, by year | FY2024 | FY2025 | FY2026
-
-| Requested $350k ($70.5k a year) | 0.80× | 1.45× | 2.10×
-
-| Recommended $310k ($62.9k a year) | 0.90× | 1.63× | 2.36×
-
-The case rests on FY2026, which nobody has reviewed yet. FY2025, which a CPA reviewed, covers the requested debt only 1.45×, and FY2024 would not have covered it at all. The jump comes from $340k of new wholesale sales in two years. That is …
+Coverage = (EBITDA − unfinanced capex − all owner distributions) ÷ scheduled principal and …
 
 (Shortened here; the full page is at the link above.)
 
