@@ -173,7 +173,7 @@ A Wisconsin bakery with two stores and a growing wholesale business asks for a 7
 
 Recommendation: approve $310k with conditions
 
-2.36× debt service coverage on the recommended $310k loan, FY2026, after all owner distributions (2.10× on the $350k request)
+2.36× debt service coverage on the recommended $310k loan in FY2026, not yet reviewed (1.63× in FY2025, CPA-reviewed; 2.10× on the $350k request)
 
 1.29× funded debt to EBITDA at closing, line of credit included (1.44× on the request; covenant maximum 3.0×)
 
@@ -215,7 +215,7 @@ Fiscal years ending December, $ thousands.
 
 | retail (two stores) | 781.0 | 805.0 | 801.0
 
-| Ingredients and packaging (48% of sales) | 681.6 | 772.8 | 854.4
+| Ingredients and packaging (modeled at 48% of sales) | 681.6 | 772.8 | 854.4
 
 | Fixed production costs (bakers, oven upkeep) | 142.0 | 144.9 | 142.4
 
@@ -245,7 +245,7 @@ Sales grew 25% in two years, almost all from wholesale. Retail was flat and fell
 
 ## Balance sheet and debt
 
-$ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, renews every year, and is limited to a borrowing base.
+$ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and the payoff of the note. The line of credit is with this bank, interest only, and renews every year. Its limit drops from $150k to $75k to match its borrowing base.
 
 | | FY2025 | FY2026 | Pro forma
 
@@ -267,7 +267,7 @@ $ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and t
 
 | Equipment note, 12% | 165 | 130 | –
 
-| due within a year | 35 | 39 | –
+| due within a year | 35 | 38 | –
 
 | New term loan, 8.5% | – | – | 350
 
@@ -281,17 +281,17 @@ $ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and t
 
 | Funded debt to EBITDA | 0.65× | 1.44× | 1.29×
 
-| Total liabilities to net worth | 1.18× | 2.17× | 1.68×
+| Total liabilities to net worth | 1.18× | 2.17× | 1.69×
 
 | Current ratio (current debt included) | 1.43 | 1.43 | 1.47
 
 | Receivable days (on wholesale sales) | 35 | 35 | 35
 
-| Inventory days (on cost of goods) | 15 | 15 | 15
+| Inventory days (on ingredients plus fixed production costs) | 15 | 15 | 15
 
 | Debt schedule (request) | Before | After | Rate | Annual service after
 
-| Line of credit ($150k limit) | 50 | 50 | 8.00% float | 4.0
+| Line of credit ($75k limit) | 50 | 50 | 8.00% float | 4.0
 
 | Equipment note (paid off) | 130 | – | 12.0% fixed | –
 
@@ -299,9 +299,7 @@ $ thousands. Pro forma = FY2026 plus the requested loan, the new equipment and t
 
 | Total | 180 | 400 | | 70.5
 
-## Debt service coverage
-
-Coverage = (EBITDA − unfinanced capex − all owner distributions) ÷ scheduled principal and …
+## Debt service …
 
 (Shortened here; the full page is at the link above.)
 
